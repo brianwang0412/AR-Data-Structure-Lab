@@ -1,0 +1,546 @@
+[
+  {
+    "project": "Chrome",
+    "test": "model CPU/WASM + OpenCV run on synthetic blank frame; explicitly NOT webcam acceptance",
+    "name": "opencv-api.json",
+    "data": {
+      "hands": 0,
+      "opencv": true,
+      "clahe": true
+    }
+  },
+  {
+    "project": "Edge",
+    "test": "model CPU/WASM + OpenCV run on synthetic blank frame; explicitly NOT webcam acceptance",
+    "name": "opencv-api.json",
+    "data": {
+      "hands": 0,
+      "opencv": true,
+      "clahe": true
+    }
+  },
+  {
+    "project": "Chrome",
+    "test": "real module Worker / CPU model / OpenCV / three preprocessing modes on synthetic frames",
+    "name": "worker-preprocessing-measurements.json",
+    "data": {
+      "results": [
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 1,
+          "processingMs": 555.2000000001863,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 2,
+          "processingMs": 130.09999999962747,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 3,
+          "processingMs": 141.39999999990687,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 4,
+          "processingMs": 139.39999999990687,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 5,
+          "processingMs": 142.70000000018626,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 6,
+          "processingMs": 151.5,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 7,
+          "processingMs": 145,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 8,
+          "processingMs": 454.79999999981374,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 9,
+          "processingMs": 180,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 10,
+          "processingMs": 184.20000000018626,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 11,
+          "processingMs": 145.10000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 12,
+          "processingMs": 143.10000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 13,
+          "processingMs": 221.60000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 14,
+          "processingMs": 147.20000000018626,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 15,
+          "processingMs": 139.20000000018626,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 16,
+          "processingMs": 192,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 17,
+          "processingMs": 177,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 18,
+          "processingMs": 134.89999999990687,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 19,
+          "processingMs": 159,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 20,
+          "processingMs": 153.6999999997206,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 21,
+          "processingMs": 148,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 22,
+          "processingMs": 161.1999999997206,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 23,
+          "processingMs": 146.20000000018626,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 24,
+          "processingMs": 129.8000000002794,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 25,
+          "processingMs": 175.3000000002794,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 26,
+          "processingMs": 138.79999999981374,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 27,
+          "processingMs": 122.90000000037253,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 28,
+          "processingMs": 144.10000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 29,
+          "processingMs": 132.60000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 30,
+          "processingMs": 121,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 31,
+          "processingMs": 126.60000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 32,
+          "processingMs": 125.39999999990687,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 33,
+          "processingMs": 197.29999999981374,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 34,
+          "processingMs": 162.5,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 35,
+          "processingMs": 170.3000000002794,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 36,
+          "processingMs": 143.60000000009313,
+          "cvHeapBytes": 134217728
+        }
+      ],
+      "cvStatus": "CLAHE available"
+    }
+  },
+  {
+    "project": "Edge",
+    "test": "real module Worker / CPU model / OpenCV / three preprocessing modes on synthetic frames",
+    "name": "worker-preprocessing-measurements.json",
+    "data": {
+      "results": [
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 1,
+          "processingMs": 470.5,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 2,
+          "processingMs": 117.90000000037253,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 3,
+          "processingMs": 124.10000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 4,
+          "processingMs": 120.70000000018626,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 5,
+          "processingMs": 103,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 6,
+          "processingMs": 140,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 7,
+          "processingMs": 127.79999999981374,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 8,
+          "processingMs": 123.3000000002794,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 9,
+          "processingMs": 131.39999999990687,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 10,
+          "processingMs": 125.10000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 11,
+          "processingMs": 120.8000000002794,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "None",
+          "hands": 0,
+          "frameId": 12,
+          "processingMs": 115.60000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 13,
+          "processingMs": 146.3000000002794,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 14,
+          "processingMs": 119.29999999981374,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 15,
+          "processingMs": 138.10000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 16,
+          "processingMs": 153.29999999981374,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 17,
+          "processingMs": 126.39999999990687,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 18,
+          "processingMs": 122.1999999997206,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 19,
+          "processingMs": 125.89999999990687,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 20,
+          "processingMs": 127.70000000018626,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 21,
+          "processingMs": 129.10000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 22,
+          "processingMs": 120.10000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 23,
+          "processingMs": 126,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "Gamma",
+          "hands": 0,
+          "frameId": 24,
+          "processingMs": 134.5,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 25,
+          "processingMs": 182.60000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 26,
+          "processingMs": 142.10000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 27,
+          "processingMs": 131.09999999962747,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 28,
+          "processingMs": 116.79999999981374,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 29,
+          "processingMs": 136.10000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 30,
+          "processingMs": 127.5,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 31,
+          "processingMs": 133.29999999981374,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 32,
+          "processingMs": 150.6999999997206,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 33,
+          "processingMs": 151.10000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 34,
+          "processingMs": 158.60000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 35,
+          "processingMs": 134.60000000009313,
+          "cvHeapBytes": 134217728
+        },
+        {
+          "mode": "CLAHE",
+          "hands": 0,
+          "frameId": 36,
+          "processingMs": 139.40000000037253,
+          "cvHeapBytes": 134217728
+        }
+      ],
+      "cvStatus": "CLAHE available"
+    }
+  }
+]

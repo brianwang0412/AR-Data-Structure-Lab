@@ -1,0 +1,826 @@
+{
+  "config": {
+    "configFile": "D:\\Image Processing\\Final Project\\playwright.config.ts",
+    "rootDir": "D:/Image Processing/Final Project/tests/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "Documentation/e2e-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "D:/Image Processing/Final Project/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Chrome",
+        "name": "Chrome",
+        "testDir": "D:/Image Processing/Final Project/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "D:/Image Processing/Final Project/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Edge",
+        "name": "Edge",
+        "testDir": "D:/Image Processing/Final Project/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node scripts/serve-dist.mjs",
+      "url": "http://127.0.0.1:4173/ar-lab/",
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "app.spec.ts",
+      "file": "app.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T21 subpath multi-page and all local assets load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1473,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:34:30.473Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-fd998d1872287bc6c3a5",
+          "file": "app.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "T03/T22 two pages match snapshots and isolated sessions, monitor requests no camera",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3348,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:34:33.478Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-b78be2f740b18ce407ea",
+          "file": "app.spec.ts",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "T23 safe HTML labels and atomic occupied slot rejection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1221,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:34:36.861Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-d9804a60b7cfb3d71115",
+          "file": "app.spec.ts",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "T22 camera permission denial is visible and retry is available",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 774,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:34:38.125Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-59cc7ce7e33b00adb4bd",
+          "file": "app.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "T22 popup block shows manual link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 763,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:34:38.938Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-c55f90ee73fd9f67f6c2",
+          "file": "app.spec.ts",
+          "line": 93,
+          "column": 1
+        },
+        {
+          "title": "model CPU/WASM + OpenCV run on synthetic blank frame; explicitly NOT webcam acceptance",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1844,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:34:39.759Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "opencv-api.json",
+                      "contentType": "application/json",
+                      "body": "eyJoYW5kcyI6MCwib3BlbmN2Ijp0cnVlLCJjbGFoZSI6dHJ1ZX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-edd90ee0b03b4c070d4c",
+          "file": "app.spec.ts",
+          "line": 107,
+          "column": 1
+        },
+        {
+          "title": "T21 subpath multi-page and all local assets load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2226,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:35:21.274Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-eb68194c913a03f5f6fc",
+          "file": "app.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "T03/T22 two pages match snapshots and isolated sessions, monitor requests no camera",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3799,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:35:24.778Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-d27593215a5d6f823349",
+          "file": "app.spec.ts",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "T23 safe HTML labels and atomic occupied slot rejection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1328,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:35:28.620Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-b1d6b1723cd2236e879c",
+          "file": "app.spec.ts",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "T22 camera permission denial is visible and retry is available",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1016,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:35:29.994Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-2df3553584bd1275605d",
+          "file": "app.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "T22 popup block shows manual link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 976,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:35:31.057Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-948d3e7a007754d11cda",
+          "file": "app.spec.ts",
+          "line": 93,
+          "column": 1
+        },
+        {
+          "title": "model CPU/WASM + OpenCV run on synthetic blank frame; explicitly NOT webcam acceptance",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2222,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:35:32.073Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "opencv-api.json",
+                      "contentType": "application/json",
+                      "body": "eyJoYW5kcyI6MCwib3BlbmN2Ijp0cnVlLCJjbGFoZSI6dHJ1ZX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-ee8d3d2f09c811276697",
+          "file": "app.spec.ts",
+          "line": 107,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "fallback.spec.ts",
+      "file": "fallback.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "explicit synthetic camera: worker initialization failure uses real throttled main-thread CPU fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5722,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:34:41.674Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0d319ffc9801079ff6c-811db2491fc07f8c3519",
+          "file": "fallback.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "explicit synthetic camera: worker initialization failure uses real throttled main-thread CPU fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6481,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:35:34.380Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0d319ffc9801079ff6c-a14f09f9ffdde14d1d29",
+          "file": "fallback.spec.ts",
+          "line": 2,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "gesture.spec.ts",
+      "file": "gesture.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "explicit MOCK: gesture UI priority commits exactly once, loss cancels drag",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9909,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:34:47.481Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-58b7100a0fbb7326d59c",
+          "file": "gesture.spec.ts",
+          "line": 137,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: dual-hand resize preview, both releases commit; token snap only commits on release",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10051,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:34:57.433Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-3588f59b4c579380e5be",
+          "file": "gesture.spec.ts",
+          "line": 203,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: gesture UI priority commits exactly once, loss cancels drag",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9586,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:35:40.928Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-8c601b3aa36c460a6b0c",
+          "file": "gesture.spec.ts",
+          "line": 137,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: dual-hand resize preview, both releases commit; token snap only commits on release",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9920,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:35:50.546Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-87af7f6c61af0bc996e4",
+          "file": "gesture.spec.ts",
+          "line": 203,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "worker.spec.ts",
+      "file": "worker.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real module Worker / CPU model / OpenCV / three preprocessing modes on synthetic frames",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10914,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:35:07.585Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-preprocessing-measurements.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJyZXN1bHRzIjogWwogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAxLAogICAgICAicHJvY2Vzc2luZ01zIjogNTU1LjIwMDAwMDAwMDE4NjMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMiwKICAgICAgInByb2Nlc3NpbmdNcyI6IDEzMC4wOTk5OTk5OTk2Mjc0NywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAzLAogICAgICAicHJvY2Vzc2luZ01zIjogMTQxLjM5OTk5OTk5OTkwNjg3LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIk5vbmUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDQsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMzkuMzk5OTk5OTk5OTA2ODcsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogNSwKICAgICAgInByb2Nlc3NpbmdNcyI6IDE0Mi43MDAwMDAwMDAxODYyNiwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiA2LAogICAgICAicHJvY2Vzc2luZ01zIjogMTUxLjUsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogNywKICAgICAgInByb2Nlc3NpbmdNcyI6IDE0NSwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiA4LAogICAgICAicHJvY2Vzc2luZ01zIjogNDU0Ljc5OTk5OTk5OTgxMzc0LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIk5vbmUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDksCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxODAsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTAsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxODQuMjAwMDAwMDAwMTg2MjYsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTEsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxNDUuMTAwMDAwMDAwMDkzMTMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTIsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxNDMuMTAwMDAwMDAwMDkzMTMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDEzLAogICAgICAicHJvY2Vzc2luZ01zIjogMjIxLjYwMDAwMDAwMDA5MzEzLAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkdhbW1hIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAxNCwKICAgICAgInByb2Nlc3NpbmdNcyI6IDE0Ny4yMDAwMDAwMDAxODYyNiwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTUsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMzkuMjAwMDAwMDAwMTg2MjYsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDE2LAogICAgICAicHJvY2Vzc2luZ01zIjogMTkyLAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkdhbW1hIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAxNywKICAgICAgInByb2Nlc3NpbmdNcyI6IDE3NywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTgsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMzQuODk5OTk5OTk5OTA2ODcsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDE5LAogICAgICAicHJvY2Vzc2luZ01zIjogMTU5LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkdhbW1hIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAyMCwKICAgICAgInByb2Nlc3NpbmdNcyI6IDE1My42OTk5OTk5OTk3MjA2LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkdhbW1hIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAyMSwKICAgICAgInByb2Nlc3NpbmdNcyI6IDE0OCwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMjIsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxNjEuMTk5OTk5OTk5NzIwNiwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMjMsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxNDYuMjAwMDAwMDAwMTg2MjYsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDI0LAogICAgICAicHJvY2Vzc2luZ01zIjogMTI5LjgwMDAwMDAwMDI3OTQsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiQ0xBSEUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDI1LAogICAgICAicHJvY2Vzc2luZ01zIjogMTc1LjMwMDAwMDAwMDI3OTQsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiQ0xBSEUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDI2LAogICAgICAicHJvY2Vzc2luZ01zIjogMTM4Ljc5OTk5OTk5OTgxMzc0LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkNMQUhFIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAyNywKICAgICAgInByb2Nlc3NpbmdNcyI6IDEyMi45MDAwMDAwMDAzNzI1MywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMjgsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxNDQuMTAwMDAwMDAwMDkzMTMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiQ0xBSEUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDI5LAogICAgICAicHJvY2Vzc2luZ01zIjogMTMyLjYwMDAwMDAwMDA5MzEzLAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkNMQUhFIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAzMCwKICAgICAgInByb2Nlc3NpbmdNcyI6IDEyMSwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMzEsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMjYuNjAwMDAwMDAwMDkzMTMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiQ0xBSEUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDMyLAogICAgICAicHJvY2Vzc2luZ01zIjogMTI1LjM5OTk5OTk5OTkwNjg3LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkNMQUhFIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAzMywKICAgICAgInByb2Nlc3NpbmdNcyI6IDE5Ny4yOTk5OTk5OTk4MTM3NCwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMzQsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxNjIuNSwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMzUsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxNzAuMzAwMDAwMDAwMjc5NCwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMzYsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxNDMuNjAwMDAwMDAwMDkzMTMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfQogIF0sCiAgImN2U3RhdHVzIjogIkNMQUhFIGF2YWlsYWJsZSIKfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-897bd8cb56b566817c8a",
+          "file": "worker.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "real module Worker / CPU model / OpenCV / three preprocessing modes on synthetic frames",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9540,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T09:36:00.538Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-preprocessing-measurements.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJyZXN1bHRzIjogWwogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAxLAogICAgICAicHJvY2Vzc2luZ01zIjogNDcwLjUsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMiwKICAgICAgInByb2Nlc3NpbmdNcyI6IDExNy45MDAwMDAwMDAzNzI1MywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAzLAogICAgICAicHJvY2Vzc2luZ01zIjogMTI0LjEwMDAwMDAwMDA5MzEzLAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIk5vbmUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDQsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMjAuNzAwMDAwMDAwMTg2MjYsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogNSwKICAgICAgInByb2Nlc3NpbmdNcyI6IDEwMywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiA2LAogICAgICAicHJvY2Vzc2luZ01zIjogMTQwLAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIk5vbmUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDcsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMjcuNzk5OTk5OTk5ODEzNzQsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogOCwKICAgICAgInByb2Nlc3NpbmdNcyI6IDEyMy4zMDAwMDAwMDAyNzk0LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIk5vbmUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDksCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMzEuMzk5OTk5OTk5OTA2ODcsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTAsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMjUuMTAwMDAwMDAwMDkzMTMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTEsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMjAuODAwMDAwMDAwMjc5NCwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAxMiwKICAgICAgInByb2Nlc3NpbmdNcyI6IDExNS42MDAwMDAwMDAwOTMxMywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTMsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxNDYuMzAwMDAwMDAwMjc5NCwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTQsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMTkuMjk5OTk5OTk5ODEzNzQsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDE1LAogICAgICAicHJvY2Vzc2luZ01zIjogMTM4LjEwMDAwMDAwMDA5MzEzLAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkdhbW1hIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAxNiwKICAgICAgInByb2Nlc3NpbmdNcyI6IDE1My4yOTk5OTk5OTk4MTM3NCwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTcsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMjYuMzk5OTk5OTk5OTA2ODcsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDE4LAogICAgICAicHJvY2Vzc2luZ01zIjogMTIyLjE5OTk5OTk5OTcyMDYsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDE5LAogICAgICAicHJvY2Vzc2luZ01zIjogMTI1Ljg5OTk5OTk5OTkwNjg3LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkdhbW1hIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAyMCwKICAgICAgInByb2Nlc3NpbmdNcyI6IDEyNy43MDAwMDAwMDAxODYyNiwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMjEsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMjkuMTAwMDAwMDAwMDkzMTMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDIyLAogICAgICAicHJvY2Vzc2luZ01zIjogMTIwLjEwMDAwMDAwMDA5MzEzLAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkdhbW1hIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAyMywKICAgICAgInByb2Nlc3NpbmdNcyI6IDEyNiwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMjQsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMzQuNSwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMjUsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxODIuNjAwMDAwMDAwMDkzMTMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiQ0xBSEUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDI2LAogICAgICAicHJvY2Vzc2luZ01zIjogMTQyLjEwMDAwMDAwMDA5MzEzLAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkNMQUhFIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAyNywKICAgICAgInByb2Nlc3NpbmdNcyI6IDEzMS4wOTk5OTk5OTk2Mjc0NywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMjgsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMTYuNzk5OTk5OTk5ODEzNzQsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiQ0xBSEUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDI5LAogICAgICAicHJvY2Vzc2luZ01zIjogMTM2LjEwMDAwMDAwMDA5MzEzLAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkNMQUhFIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAzMCwKICAgICAgInByb2Nlc3NpbmdNcyI6IDEyNy41LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkNMQUhFIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAzMSwKICAgICAgInByb2Nlc3NpbmdNcyI6IDEzMy4yOTk5OTk5OTk4MTM3NCwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMzIsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxNTAuNjk5OTk5OTk5NzIwNiwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMzMsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxNTEuMTAwMDAwMDAwMDkzMTMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiQ0xBSEUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDM0LAogICAgICAicHJvY2Vzc2luZ01zIjogMTU4LjYwMDAwMDAwMDA5MzEzLAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkNMQUhFIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAzNSwKICAgICAgInByb2Nlc3NpbmdNcyI6IDEzNC42MDAwMDAwMDAwOTMxMywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMzYsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMzkuNDAwMDAwMDAwMzcyNTMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfQogIF0sCiAgImN2U3RhdHVzIjogIkNMQUhFIGF2YWlsYWJsZSIKfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-2a2203487c700eb9a2dc",
+          "file": "worker.spec.ts",
+          "line": 2,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T09:34:27.220Z",
+    "duration": 103335.457,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

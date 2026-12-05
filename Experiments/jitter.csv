@@ -1,0 +1,1 @@
+trial_id,timestamp_ms,hand_id,raw_x_px,raw_y_px,filtered_x_px,filtered_y_px,frame_id,capture_timestamp_ms,render_timestamp_ms
