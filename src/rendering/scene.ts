@@ -5,6 +5,7 @@ import { isArray, isList } from '../core/types';
 import { sequence } from '../domain/model';
 import { teachingState } from '../teaching/session';
 import { screenToNdc, segmentDistance } from '../interaction/mapping';
+import { createFlatGlyphs } from './glyphs';
 export interface Hit {
   structureId: string;
   nodeId?: string;
@@ -20,6 +21,9 @@ interface Item {
   hit: Hit;
   radius: number;
   points?: THREE.Vector3[];
+  flat?: boolean;
+  direction?: THREE.Vector3;
+  borderColor?: string;
 }
 export class LabRenderer {
   renderer: THREE.WebGLRenderer;
@@ -27,10 +31,14 @@ export class LabRenderer {
   camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
   private items: Item[] = [];
   private group = new THREE.Group();
-  private sphere = new THREE.SphereGeometry(0.27, 16, 12);
-  private box = new THREE.BoxGeometry(0.9, 0.9, 0.6);
-  private cone = new THREE.ConeGeometry(0.09, 0.22, 8);
+  private glyphs = createFlatGlyphs();
+  private disc = this.glyphs.disc;
+  private rectangle = this.glyphs.rectangle;
+  private arrowhead = this.glyphs.arrowhead;
+  private discBorder = this.glyphs.discBorder;
+  private rectangleBorder = this.glyphs.rectangleBorder;
   private materials = new Map<string, THREE.MeshBasicMaterial>();
+  private borders = new Map<string, THREE.LineBasicMaterial>();
   private ray = new THREE.Raycaster();
   private plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
   private controls?: OrbitControls;
@@ -41,6 +49,49 @@ export class LabRenderer {
   private animation = 0;
   private resizeObserver: ResizeObserver;
   private current: Scene | null = null;
+  private previewOffset: { id: string; x: number; y: number } | null = null;
+  highlight(structureId: string | null) {
+    this.highlightWhere((item) => item.hit.structureId === structureId);
+  }
+  highlightHit(hit: Hit) {
+    this.highlightWhere(
+      (item) =>
+        item.hit.structureId === hit.structureId &&
+        (hit.index !== undefined
+          ? item.hit.index === hit.index
+          : hit.nodeId
+            ? item.hit.nodeId === hit.nodeId
+            : hit.edgeId
+              ? item.hit.edgeId === hit.edgeId
+              : true),
+    );
+  }
+  private highlightWhere(matches: (item: Item) => boolean) {
+    for (const item of this.items) {
+      const active = matches(item);
+      item.label?.classList.toggle('target-highlight', active);
+      if (item.borderColor && item.object.children[1] instanceof THREE.LineSegments)
+        item.object.children[1].material = this.border(active ? '#ffe384' : item.borderColor);
+    }
+  }
+  previewMove(structureId: string | null, x = 0, y = 0) {
+    const previous = this.previewOffset;
+    const translate = (id: string, dx: number, dy: number) => {
+      const vectors = new Set<THREE.Vector3>();
+      for (const item of this.items.filter((i) => i.hit.structureId === id)) {
+        vectors.add(item.object.position);
+        vectors.add(item.position);
+        for (const p of item.points ?? []) vectors.add(p);
+      }
+      for (const p of vectors) {
+        p.x += dx;
+        p.y += dy;
+      }
+    };
+    if (previous) translate(previous.id, -previous.x, -previous.y);
+    this.previewOffset = structureId ? { id: structureId, x, y } : null;
+    if (structureId) translate(structureId, x, y);
+  }
   fps = 0;
   private frames = 0;
   private frameTime = performance.now();
@@ -75,22 +126,36 @@ export class LabRenderer {
     this.resize();
     this.loop();
   }
-  private mat(color: string, wireframe = false) {
-    const key = color + wireframe;
+  private mat(color: string, faint = false) {
+    const key = color + faint;
     let mat = this.materials.get(key);
     if (!mat) {
       mat = new THREE.MeshBasicMaterial({
         color,
         transparent: true,
-        opacity: wireframe ? 0.65 : 0.9,
-        wireframe,
+        opacity: faint ? 0.15 : 0.9,
+        side: THREE.DoubleSide,
         depthTest: false,
       });
       this.materials.set(key, mat);
     }
     return mat;
   }
+  private border(color: string) {
+    let material = this.borders.get(color);
+    if (!material) {
+      material = new THREE.LineBasicMaterial({
+        color,
+        transparent: true,
+        opacity: 0.95,
+        depthTest: false,
+      });
+      this.borders.set(color, material);
+    }
+    return material;
+  }
   private clear() {
+    this.previewOffset = null;
     for (const i of this.items) {
       i.label?.remove();
       if (i.object instanceof THREE.Line) {
@@ -120,7 +185,7 @@ export class LabRenderer {
     for (const t of state.tokens)
       this.mesh(
         `token:${t.id}`,
-        this.sphere,
+        this.disc,
         new THREE.Vector3(t.position.x, t.position.y, t.position.z),
         '#e7b7ff',
         `token ${t.label || '∅'}`,
@@ -136,16 +201,35 @@ export class LabRenderer {
     text: string,
     hit: Hit,
     radius: number,
-    wire = false,
+    outline = false,
   ) {
-    const obj = new THREE.Mesh(geometry, this.mat(color, wire));
+    const obj = new THREE.Group();
+    obj.add(new THREE.Mesh(geometry, this.mat(color, outline)));
+    obj.add(
+      new THREE.LineSegments(
+        geometry === this.disc ? this.discBorder : this.rectangleBorder,
+        this.border(color),
+      ),
+    );
     obj.position.copy(p);
+    obj.quaternion.copy(this.camera.quaternion);
     this.group.add(obj);
     const label = document.createElement('div');
     label.className = 'scene-label';
+    if (hit.nodeId && hit.index !== undefined) label.classList.add('cell-value');
     label.textContent = text;
+    this.positionLabel(label, p);
     this.labels.append(label);
-    this.items.push({ key, object: obj, label, position: p, hit, radius });
+    this.items.push({
+      key,
+      object: obj,
+      label,
+      position: p,
+      hit,
+      radius,
+      flat: true,
+      borderColor: color,
+    });
     return obj;
   }
   private structure(s: Structure, state: Scene) {
@@ -153,14 +237,14 @@ export class LabRenderer {
     const anchor = base.clone().add(new THREE.Vector3(0, 0.85, 0));
     this.mesh(
       `container:${s.id}`,
-      this.box,
+      this.rectangle,
       anchor,
       '#31d9ed',
       `${s.name} · ${s.kind} ${isArray(s) ? `A${s.row} / Row ${s.row}` : ''} · ${s.size}/${s.capacity}`,
       { structureId: s.id },
       0.4,
       true,
-    ).scale.set(2, 0.35, 0.3);
+    ).scale.set(2, 0.35, 1);
     const positions = new Map<string, THREE.Vector3>();
     const seq = sequence(s);
     if (isArray(s)) {
@@ -168,7 +252,7 @@ export class LabRenderer {
         const p = base.clone().add(new THREE.Vector3(i * 1.05, 0, 0));
         this.mesh(
           `slot:${s.id}:${i}`,
-          this.box,
+          this.rectangle,
           p,
           '#29808d',
           `A${s.row}[${i}]${s.slots[i] === null ? ' · ∅' : ''}`,
@@ -223,10 +307,10 @@ export class LabRenderer {
                 : '';
       this.mesh(
         n.id,
-        this.sphere,
+        this.disc,
         p,
         color,
-        `${n.label || '∅'}${n.value !== n.label ? ` = ${n.value}` : ''}${indicator}${n.staging ? ' [staging]' : ''} ${st === 'Default' ? '' : st}${n.manualLit ? ' ●' : ''}${n.note ? ` · ${n.note}` : ''}`,
+        `${isArray(s) ? (n.value === '' ? '""' : n.value) : `${n.label || '∅'}${n.value !== n.label ? ` = ${n.value}` : ''}`}${indicator}${n.staging ? ' [staging]' : ''} ${st === 'Default' ? '' : st}${n.manualLit ? ' ●' : ''}${!isArray(s) && n.note ? ` · ${n.note}` : ''}`,
         { structureId: s.id, nodeId: n.id, index: isArray(s) ? s.slots.indexOf(n.id) : undefined },
         0.3,
       );
@@ -271,6 +355,7 @@ export class LabRenderer {
       label.textContent = [e.port, e.label, e.note, e.manualLit ? '●' : '']
         .filter(Boolean)
         .join(' · ');
+      this.positionLabel(label, midpoint);
       this.labels.append(label);
       this.items.push({
         key: e.id,
@@ -284,13 +369,23 @@ export class LabRenderer {
       if (e.directed) {
         const tip = points.at(-1)!,
           prev = points.at(-2)!;
-        const arrow = new THREE.Mesh(this.cone, this.mat(color));
+        const arrow = new THREE.Mesh(this.arrowhead, this.mat(color));
         arrow.position.copy(tip);
         arrow.quaternion.setFromUnitVectors(
           new THREE.Vector3(0, 1, 0),
           tip.clone().sub(prev).normalize(),
         );
         this.group.add(arrow);
+        this.items.push({
+          key: `arrow:${e.id}`,
+          object: arrow,
+          position: tip.clone(),
+          hit: { structureId: s.id, edgeId: e.id },
+          radius: 0,
+          points: [],
+          flat: true,
+          direction: tip.clone().sub(prev),
+        });
       }
     }
   }
@@ -380,9 +475,16 @@ export class LabRenderer {
     this.animation = requestAnimationFrame(this.loop);
     this.controls?.update();
     for (const item of this.items) {
+      if (item.flat) {
+        item.object.quaternion.copy(this.camera.quaternion);
+        if (item.direction) {
+          const tip = this.project(item.position);
+          const from = this.project(item.position.clone().sub(item.direction));
+          item.object.rotateZ(Math.atan2(from.y - tip.y, tip.x - from.x) - Math.PI / 2);
+        }
+      }
       if (item.label) {
-        const p = this.project(item.position);
-        item.label.style.transform = `translate(${p.x}px,${p.y + 18}px) translate(-50%,0)`;
+        this.positionLabel(item.label, item.position);
       }
     }
     this.renderer.render(this.scene, this.camera);
@@ -393,15 +495,28 @@ export class LabRenderer {
       this.frameTime = performance.now();
     }
   };
+  private positionLabel(label: HTMLDivElement, position: THREE.Vector3) {
+    const p = this.project(position);
+    if (label.classList.contains('cell-value')) {
+      const right = new THREE.Vector3(0.4, 0, 0)
+        .applyQuaternion(this.camera.quaternion)
+        .add(position);
+      label.style.maxWidth = `${Math.max(8, Math.abs(this.project(right).x - p.x) * 2)}px`;
+      label.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-50%)`;
+    } else label.style.transform = `translate(${p.x}px,${p.y + 18}px) translate(-50%,0)`;
+  }
   dispose() {
     cancelAnimationFrame(this.animation);
     this.resizeObserver.disconnect();
     this.controls?.dispose();
     this.clear();
-    this.sphere.dispose();
-    this.box.dispose();
-    this.cone.dispose();
+    this.disc.dispose();
+    this.rectangle.dispose();
+    this.arrowhead.dispose();
+    this.discBorder.dispose();
+    this.rectangleBorder.dispose();
     this.materials.forEach((m) => m.dispose());
+    this.borders.forEach((m) => m.dispose());
     this.renderer.dispose();
     this.renderer.domElement.remove();
     this.labels.remove();

@@ -9,6 +9,7 @@ export type Phase =
   | 'Commit'
   | 'Suspended';
 export class GestureFSM {
+  constructor(public staleAfter = 150) {}
   phase: Phase = 'Idle';
   target: string | null = null;
   mode = 'Select';
@@ -34,7 +35,7 @@ export class GestureFSM {
     if (
       !this.target ||
       this.phase === 'Suspended' ||
-      t - this.lastFrame > 150 ||
+      t - this.lastFrame > this.staleAfter ||
       epoch <= this.epoch
     )
       return false;
@@ -43,7 +44,7 @@ export class GestureFSM {
     return true;
   }
   stale(t: number) {
-    if (this.target && t - this.lastFrame > 150 && this.phase !== 'Suspended') {
+    if (this.target && t - this.lastFrame > this.staleAfter && this.phase !== 'Suspended') {
       this.phase = 'Suspended';
       this.suspendedAt = t;
       return 'suspend';

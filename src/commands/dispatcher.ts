@@ -31,6 +31,23 @@ export class Store {
   private undoStack: Scene[] = [];
   private redoStack: Scene[] = [];
   listeners = new Set<() => void>();
+  /** Commit an already validated guided form as one undoable operation, never partially. */
+  commitDraft(draft: Scene, expectedRevision: number): CommandResult {
+    try {
+      requireRule(this.state.revision === expectedRevision, 'STALE', '場景已改變，請重新檢視摘要');
+      validateScene(draft);
+      this.undoStack.push(this.state);
+      this.undoStack = this.undoStack.slice(-30);
+      this.redoStack = [];
+      this.state = structuredClone(draft);
+      this.state.revision = expectedRevision + 1;
+      this.state.log = [...this.state.log, `${this.state.revision} guided form`].slice(-limits.log);
+      this.notify();
+      return { ok: true, code: 'OK', message: '已建立自訂結構' };
+    } catch (e) {
+      return { ok: false, code: 'INVALID', message: (e as Error).message };
+    }
+  }
   check(c: Command): CommandResult {
     try {
       const draft = structuredClone(this.state);

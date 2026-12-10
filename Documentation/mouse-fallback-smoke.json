@@ -1,0 +1,12 @@
+{
+  "timestampUtc": "2026-12-09T15:37:39.994Z",
+  "status": "PASS",
+  "preview": "Vite.preview http://127.0.0.1:4185/",
+  "stageCursor": "auto",
+  "buttonCursor": "pointer",
+  "inputCursor": "text",
+  "mouseClickedMenu": true,
+  "mouseCreatedContainers": 1,
+  "pageErrors": [],
+  "realGestureSelection": "NOT RUN / user-reported failure remains unresolved"
+}

@@ -1,0 +1,25 @@
+{
+  "timestampUtc": "2026-12-09T15:57:17.276Z",
+  "status": "PASS",
+  "preview": "http://127.0.0.1:4185/",
+  "created": {
+    "containers": 1,
+    "size": 0,
+    "capacity": 8
+  },
+  "renamed": true,
+  "setValue": "42",
+  "capacity": 4,
+  "mark": true,
+  "unmark": false,
+  "layers": {
+    "skeleton": 120,
+    "menu": 100,
+    "pointerEvents": "none"
+  },
+  "fistBlockSha256": "06ce379f4ea4d6ec56dcd01bd85da3b03bfa5f1fb4d51d2c560dcdbdcb4697c0",
+  "pageErrors": [],
+  "camera": "NOT RUN",
+  "realPinch": "NOT RUN",
+  "fistDrag": "USER REPORTED PASS; source block unchanged"
+}

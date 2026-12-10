@@ -1,0 +1,24 @@
+{
+  "timestampUtc": "2026-12-10T05:25:52.290Z",
+  "status": "PASS",
+  "preview": "http://127.0.0.1:4185/",
+  "keys": {
+    "start": "Control+Alt+C",
+    "stop": "Control+Alt+X"
+  },
+  "nativeArrayEdit": {
+    "index": 1,
+    "summarySize": 0,
+    "committedSize": 1,
+    "value": "42"
+  },
+  "editorFeedback": "triggered",
+  "valueAndIndexSeparated": true,
+  "monitorContainers": 2,
+  "monitorVideo": 0,
+  "fistBlockSha256": "06ce379f4ea4d6ec56dcd01bd85da3b03bfa5f1fb4d51d2c560dcdbdcb4697c0",
+  "pageErrors": [],
+  "camera": "NOT RUN",
+  "realHandGestures": "NOT RUN",
+  "visualData": "Native UI: DirectedGraph static preset and manually created FixedArray; no automatic traversal"
+}

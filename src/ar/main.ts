@@ -20,6 +20,10 @@ import { SnapManager, type Candidate } from '../interaction/snap';
 import { GestureFSM } from '../interaction/fsm';
 import { Authority } from '../synchronization/channel';
 import { exportScene, importScene } from '../persistence/json';
+import { handPose, PoseHold, FrameFreshness, MENU_HOLD_MS, type Pose } from '../vision/gestures';
+import { CreationForm } from '../ui/creationForm';
+import { ActionForm, type ActionField } from '../ui/actionForm';
+import { planArrayCellEdit } from '../interaction/arrayCell';
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const store = new Store();
 let mode = 'Select';
@@ -72,28 +76,83 @@ function resumeRenderer() {
 }
 const left = el('aside', '', 'sidebar'),
   right = el('aside', '', 'sidebar right');
-app.append(left, right);
+const menu = el('aside', '', 'gesture-menu');
+menu.setAttribute('aria-label', '操作選單');
+menu.hidden = true;
+let menuOpen = false;
+const menuHeading = el('div', '', 'menu-heading');
+menuHeading.append(
+  el('h2', '操作選單'),
+  button('關閉選單（F2）', () => setMenu(false)),
+  button('↑ 選單捲動', () => menu.scrollBy({ top: -240, behavior: 'smooth' })),
+  button('↓ 選單捲動', () => menu.scrollBy({ top: 240, behavior: 'smooth' })),
+);
+menu.append(menuHeading, left, right);
+app.append(menu);
 for (const sidebar of [left, right]) {
   const navigation = el('nav', '', 'grid scroll-nav');
   navigation.append(
-    button('↑ 捲動', () => sidebar.scrollBy({ top: -240, behavior: 'smooth' })),
-    button('↓ 捲動', () => sidebar.scrollBy({ top: 240, behavior: 'smooth' })),
+    button('↑ 捲動', () => menu.scrollBy({ top: -240, behavior: 'smooth' })),
+    button('↓ 捲動', () => menu.scrollBy({ top: 240, behavior: 'smooth' })),
   );
   sidebar.append(navigation);
 }
-const notice = el('div', '先 Start Camera，張開手掌後捏合操作。實體滑鼠可用於排錯。', 'notice');
-right.append(notice);
+const notice = el(
+  'div',
+  `Ctrl＋Alt＋C 啟動相機，Ctrl＋Alt＋X 停止。掌心朝前 ${MENU_HOLD_MS / 1000} 秒開選單；F2 也可開關。`,
+  'notice live-notice',
+);
+notice.setAttribute('role', 'status');
+app.append(notice);
+const gestureFeedback = el('div', '', 'gesture-feedback');
+app.append(gestureFeedback);
+const pinchNotice = el('div', '捏合選單：先張開兩指，對準按鈕捏合，再放開確認。', 'pinch-notice');
+pinchNotice.setAttribute('role', 'status');
+app.append(pinchNotice);
+const uiPinchHistory: { outcome: string; text: string; timeMs: number }[] = [];
+function uiPinchFeedback(text: string, outcome: string) {
+  pinchNotice.textContent = text;
+  pinchNotice.dataset.outcome = outcome;
+  uiPinchHistory.push({ outcome, text, timeMs: performance.now() });
+  if (uiPinchHistory.length > 20) uiPinchHistory.shift();
+  metrics.uiPinch = { outcome, text, history: [...uiPinchHistory] };
+}
+function uiName(target: HTMLElement) {
+  const label =
+    target instanceof HTMLInputElement || target instanceof HTMLSelectElement
+      ? target.labels?.[0]?.firstChild?.textContent
+      : target.textContent;
+  return (target.getAttribute('aria-label') || label || '選單項目').trim().slice(0, 60);
+}
 function message(text: string, error = false) {
   notice.textContent = text;
   notice.classList.toggle('error', error);
 }
 const modelPanel = panel('01 / 容器');
 const kind = select([...kinds]);
+const category = select(['Array', 'Linked List', 'Tree', 'Graph']);
+const categories: Record<string, readonly StructureKind[]> = {
+  Array: ['FixedArray', 'DynamicArray', 'Stack', 'Queue'],
+  'Linked List': ['SinglyList', 'DoublyList', 'CircularList'],
+  Tree: ['GeneralTree', 'BinaryTree', 'BST'],
+  Graph: ['UndirectedGraph', 'DirectedGraph'],
+};
+category.onchange = () => {
+  kind.replaceChildren();
+  for (const value of categories[category.value]) {
+    const option = el('option', value);
+    option.value = value;
+    kind.append(option);
+  }
+  kind.value = categories[category.value][0];
+};
+category.onchange(new Event('change'));
 const name = input('');
 const capacity = input('8', 'number');
 capacity.min = '1';
 capacity.max = '32';
 modelPanel.append(
+  field('大類', category),
   field('類型', kind),
   field('名稱（可留空）', name),
   field('容量 / 格數 1–32', capacity),
@@ -153,6 +212,76 @@ const creation = button('建立空容器', () =>
   }),
 );
 modelPanel.append(creation);
+const creationForm = new CreationForm(
+  store,
+  (scene) => {
+    if (renderingActive) renderer.update(scene ?? store.state);
+    preview = scene ? { mode: 'guided-form', structure: scene.structures.at(-1) } : null;
+  },
+  message,
+);
+const actionForm = new ActionForm(
+  (c) => store.check(c),
+  run,
+  () => store.state.revision,
+);
+menuHeading.after(creationForm.host, actionForm.host);
+modelPanel.append(
+  button('自訂資料（逐欄輸入）', () => {
+    if (actionForm.active || creationForm.active) {
+      message('請先完成目前草稿，或以 Esc 返回離開流程', true);
+      return;
+    }
+    cancel();
+    creationForm.start(kind.value as StructureKind);
+  }),
+  button('預設範例（先預覽）', () => {
+    if (actionForm.active || creationForm.active) {
+      message('請先完成目前草稿', true);
+      return;
+    }
+    const k = kind.value as StructureKind;
+    const data: Record<string, string> = {
+      name: `${k} 範例`,
+      capacity: '4',
+      count: '3',
+      value0: k === 'BST' ? '20' : 'A',
+      value1: k === 'BST' ? '10' : 'B',
+      value2: k === 'BST' ? '30' : 'C',
+      root: '1',
+      parent2: '1',
+      parent3: '1',
+      port2: 'L',
+      port3: 'R',
+      edges: '2',
+      from0: '1',
+      to0: '2',
+      from1: '2',
+      to1: '3',
+    };
+    for (let i = 0; i < 4; i++) data[`occupied${i}`] = i < 3 ? '有資料' : '空格';
+    cancel();
+    creationForm.start(k, data, true);
+  }),
+);
+function setMenu(open: boolean) {
+  if (open === menuOpen) return;
+  cancel();
+  menuOpen = open;
+  menu.hidden = !open;
+  app.classList.toggle('menu-open', open);
+  if (open) {
+    creationForm.resume();
+    actionForm.resume();
+    if (!creationForm.active && !actionForm.active)
+      menu.querySelector<HTMLButtonElement>('button')?.focus();
+  } else {
+    creationForm.pause();
+    actionForm.pause();
+    if (menu.contains(document.activeElement)) (document.activeElement as HTMLElement)?.blur();
+    if (renderingActive) renderer.update(store.state);
+  }
+}
 const tools = panel('03 / 手勢工具');
 const modeGrid = el('div', '', 'modes');
 const modeButtons = new Map<string, HTMLButtonElement>();
@@ -178,11 +307,13 @@ for (const text of [
     }
     if (text === 'DFS' || text === 'BFS') {
       run({ ...base(), type: 'teach', action: 'start', mode: text });
+      setMenu(false);
       return;
     }
     mode = text;
     modeButtons.forEach((b, k) => b.classList.toggle('active', k === mode));
     status.textContent = `${mode} · ${selected()?.name ?? '未選取容器'}`;
+    setMenu(false);
   });
   modeButtons.set(text, b);
   modeGrid.append(b);
@@ -193,7 +324,63 @@ left.append(tools);
 const actions = panel('物件操作');
 const actionGrid = el('div', '', 'grid');
 function action(text: string, type: string, extra: Partial<Command> = {}) {
-  actionGrid.append(button(text, () => run({ ...base(), ...extra, type })));
+  const b = button(text, () => guidedAction(text, { ...base(), ...extra, type }));
+  b.dataset.command = type;
+  actionGrid.append(b);
+}
+function guidedAction(title: string, c: Command) {
+  if (creationForm.active || actionForm.active) {
+    message('請先完成目前草稿', true);
+    return;
+  }
+  cancel();
+  const fields: ActionField[] = [];
+  const add = (key: keyof Command, title: string, value: string, number = false) =>
+    fields.push({ key, title, value, number });
+  const s = selected();
+  const object = s?.nodes.find((n) => n.id === c.nodeId) ?? s?.edges.find((e) => e.id === c.edgeId);
+  if (['add', 'insert', 'set', 'replace', 'edit', 'token'].includes(c.type) && !c.edgeId)
+    add(
+      'value',
+      '值 / BST 整數 key',
+      c.type === 'edit' && object && 'value' in object ? object.value : value.value,
+    );
+  if (c.type === 'edit') {
+    add('label', 'Label', object?.label ?? label.value);
+    add('note', '備註', object?.note ?? note.value);
+  }
+  if (c.type === 'rename') add('name', '容器名稱', name.value || s?.name || '');
+  if (c.type === 'capacity') add('capacity', '容量 1–32', capacity.value, true);
+  if (
+    s &&
+    (isArray(s) || (isList(s) && c.type === 'insert')) &&
+    ['insert', 'set', 'replace', 'swap', 'remove', 'extract'].includes(c.type)
+  )
+    add('index', 'Index', String(c.index ?? index.value), true);
+  if (c.type === 'swap') add('otherIndex', '另一索引', other.value, true);
+  if (c.type === 'connect') {
+    fields.push({
+      key: 'targetId',
+      title: '目標節點',
+      value: targetNode.value,
+      options: (s?.nodes ?? [])
+        .filter((n) => n.id !== c.nodeId)
+        .map((n) => ({ value: n.id, text: `${n.label} (${n.id})` })),
+    });
+    if (s?.kind === 'BinaryTree' || s?.kind === 'BST')
+      fields.push({
+        key: 'port',
+        title: '父子連接埠',
+        value: port.value,
+        options: ['L', 'R'].map((value) => ({ value, text: value })),
+      });
+  }
+  if (['clear', 'deleteStructure', 'remove', 'disconnect'].includes(c.type)) c.confirmed = true;
+  actionForm.start(
+    `${title} — ${s?.name ?? '自由資料'}${c.nodeId ? ` / 節點 ${s?.nodes.find((n) => n.id === c.nodeId)?.label}` : c.edgeId ? ' / 選取邊' : ''}${c.confirmed && s ? `（容器目前 ${s.nodes.length} 節點、${s.edges.length} 邊；刪除含受影響的相依資料）` : ''}`,
+    c,
+    fields,
+  );
 }
 action('新增 / Push / Enqueue', 'add', { index: undefined });
 action('建立 Root', 'add', { action: 'root' });
@@ -215,7 +402,11 @@ action('Clear 容器', 'clear');
 action('Delete 容器', 'deleteStructure');
 actionGrid.append(
   button('建立自由 token', () =>
-    run({ type: 'token', value: value.value, position: { x: 0, y: -2, z: 0 } }),
+    guidedAction('建立自由 token', {
+      type: 'token',
+      value: value.value,
+      position: { x: 0, y: -2, z: 0 },
+    }),
   ),
 );
 actions.append(actionGrid);
@@ -224,7 +415,7 @@ const targetNode = select([]);
 actions.append(
   field('Connect / Reparent 目標（捏合選單逐一切換）', targetNode),
   button('Connect 選取 → 目標', () =>
-    run({ ...base(), type: 'connect', targetId: targetNode.value }),
+    guidedAction('連接／重接', { ...base(), type: 'connect', targetId: targetNode.value }),
   ),
 );
 const extra = el('div', '', 'grid');
@@ -245,12 +436,14 @@ extra.append(
       message(`Access / Peek：${n.value}`);
     } else message('Empty / 索引無資料', true);
   }),
-  button('List 新增頭', () => run({ ...base(), type: 'add', index: 0 })),
-  button('List 新增尾', () => run({ ...base(), type: 'add', index: undefined })),
+  button('List 新增頭', () => guidedAction('List 新增頭', { ...base(), type: 'add', index: 0 })),
+  button('List 新增尾', () =>
+    guidedAction('List 新增尾', { ...base(), type: 'add', index: undefined }),
+  ),
   button('Insert Before', () => {
     const s = selected();
     if (s && isList(s))
-      run({
+      guidedAction('Insert Before', {
         ...base(),
         type: 'insert',
         index: s.order.indexOf(store.state.selection?.nodeId ?? ''),
@@ -259,7 +452,7 @@ extra.append(
   button('Insert After', () => {
     const s = selected();
     if (s && isList(s))
-      run({
+      guidedAction('Insert After', {
         ...base(),
         type: 'insert',
         index: s.order.indexOf(store.state.selection?.nodeId ?? '') + 1,
@@ -287,8 +480,10 @@ right.append(view);
 const renameButton = Array.from(actionGrid.querySelectorAll('button')).find(
   (b) => b.textContent === 'Rename 容器',
 )! as ActionButton;
-const rename = () => run({ ...base(), type: 'rename', name: name.value });
-renameButton.replaceWith(button('Rename 容器', rename));
+const rename = () => guidedAction('Rename 容器', { ...base(), type: 'rename', name: name.value });
+const renamedButton = button('Rename 容器', rename);
+renamedButton.dataset.command = 'rename';
+renameButton.replaceWith(renamedButton);
 const listPanel = panel('容器清單 / 選取'),
   list = el('div', '', 'grid');
 listPanel.append(list);
@@ -318,7 +513,7 @@ for (const [text, actionName] of [
   teachButtons.append(button(text, () => run({ ...base(), type: 'teach', action: actionName })));
 const teachingState = el('pre', '尚未開始教學');
 teachPanel.append(teachIntro, teachButtons, teachingState);
-app.append(teachPanel);
+right.append(teachPanel);
 const metricsPanel = panel('追蹤 / 濾波');
 const filter = select(['OneEuro', 'EMA', 'Raw']),
   preprocessing = select(['None', 'Gamma', 'CLAHE']);
@@ -340,6 +535,8 @@ metricsPanel.append(
   }),
 );
 left.append(metricsPanel);
+const orientation = select(['標準朝向', '反轉掌心／手背']);
+metricsPanel.append(field('朝向校正（真人核對後調整）', orientation));
 const camera = new CameraPipeline(onFrame, (text) => {
   if (/相機中斷|Worker 中斷|推論錯誤|Fallback 推論失敗|相機未啟動/.test(text)) {
     cancel();
@@ -353,21 +550,35 @@ filter.onchange = () => {
   cancel();
   hands.clear();
 };
-top.append(
-  button('Start Camera', () => {
-    cancel();
-    identity.reset();
-    hands.clear();
-    resumeRenderer();
-    void camera.start();
-  }),
-  button('Stop', () => {
-    camera.stop();
-    cancel();
-    pauseRenderer();
-    status.textContent = '相機已停止';
-  }),
-);
+let cameraStarting = false;
+let cameraStartEpoch = 0;
+function startCamera() {
+  if (cameraStarting || camera.active) return;
+  cameraStarting = true;
+  const epoch = ++cameraStartEpoch;
+  cancel();
+  identity.reset();
+  hands.clear();
+  resumeRenderer();
+  void camera.start().finally(() => {
+    if (epoch === cameraStartEpoch) cameraStarting = false;
+  });
+}
+function stopCamera() {
+  cameraStartEpoch++;
+  cameraStarting = false;
+  camera.stop();
+  cancel();
+  pauseRenderer();
+  status.textContent = '相機已停止';
+}
+const startCameraButton = button('Start Camera', startCamera);
+const stopCameraButton = button('Stop', stopCamera);
+startCameraButton.title = 'Ctrl＋Alt＋C';
+stopCameraButton.title = 'Ctrl＋Alt＋X';
+startCameraButton.setAttribute('aria-keyshortcuts', 'Control+Alt+C');
+stopCameraButton.setAttribute('aria-keyshortcuts', 'Control+Alt+X');
+top.append(startCameraButton, stopCameraButton);
 const sync = new Authority(
   () => store.state,
   () => ({ ...metrics, renderFps: renderer.fps }),
@@ -387,7 +598,7 @@ const openMonitor = button('Open Monitor', () => {
 });
 top.append(
   openMonitor,
-  button('收合', () => app.classList.toggle('collapsed')),
+  button('選單（F2）', () => setMenu(!menuOpen)),
 );
 right.append(
   monitorLink,
@@ -432,6 +643,45 @@ function refresh() {
         store.select({ structureId: s.id });
       }),
     );
+  const current = selected();
+  const treeOrGraph = current && (isTree(current) || current.kind.endsWith('Graph'));
+  for (const tool of ['DFS', 'BFS'])
+    modeButtons.get(tool)!.disabled = !treeOrGraph || !store.state.selection?.nodeId;
+  modeButtons.get('Resize')!.disabled = !current || !isArray(current);
+  modeButtons.get('Connect')!.disabled =
+    !current || !(treeOrGraph || isList(current)) || !store.state.selection?.nodeId;
+  for (const b of extra.querySelectorAll<HTMLButtonElement>('button'))
+    b.hidden = b.textContent !== 'Access / Peek' && (!current || !isList(current));
+  teachPanel.hidden = !treeOrGraph;
+  targetNode.parentElement!.hidden = !current || !(treeOrGraph || isList(current));
+  if (current) {
+    for (const n of current.nodes)
+      list.append(
+        button(`選節點 ${n.label} (${n.value})`, () =>
+          store.select({ structureId: current.id, nodeId: n.id }),
+        ),
+      );
+    for (const e of current.edges)
+      list.append(
+        button(
+          `選邊 ${current.nodes.find((n) => n.id === e.fromId)?.label} ${e.directed ? '→' : '—'} ${current.nodes.find((n) => n.id === e.toId)?.label} ${e.port ?? ''}`,
+          () => store.select({ structureId: current.id, edgeId: e.id }),
+        ),
+      );
+  }
+  for (const b of actionGrid.querySelectorAll<HTMLButtonElement>('button[data-command]')) {
+    const type = b.dataset.command;
+    b.hidden =
+      !current ||
+      (['swap', 'set', 'replace', 'insert'].includes(type!) &&
+        !(isArray(current) || (type === 'insert' && isList(current)))) ||
+      (type === 'capacity' && !(isArray(current) || ['Stack', 'Queue'].includes(current.kind))) ||
+      (type === 'reverse' && current.kind !== 'DirectedGraph') ||
+      (['disconnect', 'connect'].includes(type!) &&
+        !(isTree(current) || isList(current) || current.kind.endsWith('Graph')));
+    if (b.textContent === '建立 Root' || b.textContent === '新增 staging')
+      b.hidden = !current || !(isTree(current) || isList(current));
+  }
   renderInspector(inspector, store.state);
   const previousTarget = targetNode.value;
   targetNode.replaceChildren();
@@ -455,8 +705,26 @@ const fsm = new GestureFSM(),
   identity = new HandIdentity();
 const hands = new Map<
   string,
-  { pinch: Pinch; fx: SignalFilter; fy: SignalFilter; last: number; x: number; y: number }
+  {
+    pinch: Pinch;
+    hold: PoseHold;
+    fistFrames: number;
+    openArmed: boolean;
+    fx: SignalFilter;
+    fy: SignalFilter;
+    last: number;
+    x: number;
+    y: number;
+  }
 >();
+const freshness = new FrameFreshness();
+let grab: {
+  owner: string;
+  structureId: string;
+  origin: Position;
+  hand: Position;
+  revision: number;
+} | null = null;
 let captured: {
   hit: Hit | null;
   ui: ActionButton | null;
@@ -479,12 +747,29 @@ let lastFrame = 0,
   lastCapture = 0;
 const latencies: number[] = [];
 let pointerDebug = false;
+function isArrayCellCapture(c: typeof captured) {
+  return !!(
+    c?.hit &&
+    c.hit.index !== undefined &&
+    (c.mode === 'Select' || c.mode === 'Edit') &&
+    store.state.structures.some((s) => s.id === c.hit!.structureId && isArray(s))
+  );
+}
 function cancel() {
+  if (captured?.ui) {
+    captured.ui.classList.remove('gesture-pressed');
+    uiPinchFeedback(
+      `按鈕選取已取消：${uiName(captured.ui)}。請先張開兩指，再重新捏合。`,
+      'cancelled',
+    );
+  }
   fsm.cancel();
   snap.reset();
   captured = null;
   resize = null;
   preview = null;
+  grab = null;
+  if (renderingActive) renderer.previewMove(null);
   for (const h of hands.values()) h.pinch.suspend();
 }
 function hasInputFocus() {
@@ -501,11 +786,22 @@ function uiAt(x: number, y: number) {
     element?.closest('aside,header,footer')) as ActionButton | null;
 }
 function start(x: number, y: number, owner: string, epoch: number) {
-  if (hasInputFocus()) {
+  if (hasInputFocus() && !menuOpen) {
     message('輸入中：Enter 離開欄位後再使用手勢');
     return;
   }
   const ui = uiAt(x, y);
+  if (menuOpen && !insideMenu(x, y)) return;
+  if (menuOpen && !ui) return;
+  if (ui && (!ui.gestureAction || ui.disabled)) {
+    uiPinchFeedback(
+      ui.disabled
+        ? `此按鈕目前無法操作：${uiName(ui)}。請先選取適用的容器或節點。`
+        : '目前指向選單空白區，請對準可操作的按鈕。',
+      ui.disabled ? 'disabled' : 'no-target',
+    );
+    return;
+  }
   const hit = ui ? null : renderer.hit(x, y);
   if (fsm.phase === 'Suspended') return;
   captured = {
@@ -519,8 +815,16 @@ function start(x: number, y: number, owner: string, epoch: number) {
     revision: store.state.revision,
   };
   fsm.capture(ui ? 'ui' : JSON.stringify(hit ?? { empty: true }), mode, performance.now(), epoch);
-  if (hit?.structureId && !ui)
+  if (ui) {
+    ui.classList.add('gesture-pressed');
+    uiPinchFeedback(`已鎖定：${uiName(ui)}。在同一個按鈕內放開兩指確認。`, 'locked');
+  }
+  if (hit?.structureId && !ui) {
+    if (hit.index !== undefined) index.value = String(hit.index);
     store.select({ structureId: hit.structureId, nodeId: hit.nodeId, edgeId: hit.edgeId });
+    if (isArrayCellCapture(captured))
+      uiPinchFeedback(`已鎖定索引 ${hit.index}。在同一格內放開兩指以編輯內容。`, 'locked');
+  }
 }
 function update(x: number, y: number) {
   if (!captured) return;
@@ -580,7 +884,21 @@ function update(x: number, y: number) {
 }
 function release(x: number, y: number, owner: string, epoch: number) {
   const c = captured;
-  if (!c || c.owner !== owner || !fsm.release(performance.now(), epoch)) return;
+  if (!c) {
+    if (menuOpen && !grab)
+      uiPinchFeedback('放開時沒有有效的按鈕鎖定。請先張開兩指，再對準按鈕捏合。', 'no-capture');
+    return;
+  }
+  if (c.owner !== owner) return;
+  // A valid release result is itself a fresh observation. Suspended still cannot commit.
+  if (c.ui || isArrayCellCapture(c)) fsm.update(performance.now());
+  if (!fsm.release(performance.now(), epoch)) {
+    if (c.ui || isArrayCellCapture(c)) {
+      cancel();
+      uiPinchFeedback('放開未被確認，這次選取已取消。請張開兩指後重試。', 'cancelled');
+    }
+    return;
+  }
   if (store.state.revision !== c.revision) {
     cancel();
     message('場景已改變，預覽取消', true);
@@ -591,7 +909,15 @@ function release(x: number, y: number, owner: string, epoch: number) {
   preview = null;
   snap.reset();
   if (c.ui) {
-    if (uiAt(x, y) === c.ui) c.ui.gestureAction?.();
+    c.ui.classList.remove('gesture-pressed');
+    if (!c.ui.isConnected || c.ui.disabled || !c.ui.gestureAction) {
+      uiPinchFeedback('原按鈕已變更或目前不可操作，這次不會執行。', 'cancelled');
+    } else if (uiAt(x, y) !== c.ui) {
+      uiPinchFeedback(`已取消：放開時已離開「${uiName(c.ui)}」。`, 'cancelled');
+    } else {
+      uiPinchFeedback(`已觸發：${uiName(c.ui)}。執行結果請看畫面提示。`, 'triggered');
+      c.ui.gestureAction();
+    }
     return;
   }
   const hit = c.hit;
@@ -602,6 +928,18 @@ function release(x: number, y: number, owner: string, epoch: number) {
     edgeId: hit?.edgeId,
     index: hit?.index ?? Number(index.value),
   };
+  if ((c.mode === 'Select' || c.mode === 'Edit') && hit?.index !== undefined) {
+    const array = store.state.structures.find((s) => s.id === hit.structureId);
+    if (array && isArray(array)) {
+      const end = uiAt(x, y) ? null : renderer.hit(x, y);
+      if (end?.structureId !== hit.structureId || end.index !== hit.index) {
+        message('格位編輯已取消：請在同一索引格內放開兩指。', true);
+        return;
+      }
+      editArrayCell(hit);
+      return;
+    }
+  }
   if (c.mode === 'Move' && hit) {
     if (hit.tokenId) {
       run({
@@ -631,13 +969,16 @@ function release(x: number, y: number, owner: string, epoch: number) {
     run({ ...command, type: 'connect', targetId: target.nodeId });
   else if (c.mode === 'Mark' || c.mode === 'Unmark')
     run({ ...command, type: c.mode === 'Mark' ? 'mark' : 'unmark' });
-  else if (c.mode === 'Delete')
-    run({
+  else if (c.mode === 'Delete') {
+    setMenu(true);
+    guidedAction('刪除選取物件', {
       ...command,
       type: hit?.nodeId ? 'remove' : hit?.edgeId ? 'disconnect' : 'deleteStructure',
     });
-  else if (c.mode === 'Edit') run({ ...command, type: 'edit' });
-  else if (c.mode === 'Create') {
+  } else if (c.mode === 'Edit') {
+    setMenu(true);
+    guidedAction('編輯選取物件', { ...command, type: 'edit' });
+  } else if (c.mode === 'Create') {
     if (selected())
       run({
         ...base(),
@@ -659,18 +1000,43 @@ function release(x: number, y: number, owner: string, epoch: number) {
       });
   }
 }
+function editArrayCell(hit: Hit) {
+  if (creationForm.active || actionForm.active) {
+    message('目前有未完成的表單，請先完成或返回後再編輯格位。', true);
+    return;
+  }
+  const array = store.state.structures.find((s) => s.id === hit.structureId);
+  const slot = hit.index;
+  if (!array || !isArray(array) || slot === undefined || slot < 0 || slot >= array.capacity) return;
+  let plan: ReturnType<typeof planArrayCellEdit>;
+  try {
+    plan = planArrayCellEdit(array, slot);
+  } catch (error) {
+    message((error as Error).message, true);
+    return;
+  }
+  setMenu(true);
+  actionForm.start(
+    `編輯 ${array.name} / A${array.row}[${slot}]${plan.occupied ? '' : '（空格新增）'}`,
+    plan.command,
+    [{ key: 'value', title: `索引 ${slot} 的內容`, value: plan.value }],
+  );
+  uiPinchFeedback(
+    `已開啟 ${array.name}[${slot}] 的內容編輯。Enter 檢視摘要，再 Enter 套用。`,
+    'triggered',
+  );
+  message(`已鎖定 ${array.name}[${slot}]，輸入內容後按 Enter 檢視摘要，再按 Enter 套用。`);
+}
 function onFrame(frame: VisionFrame) {
-  if (
-    frame.frameId <= lastFrame ||
-    frame.captureTimestampMs <= lastCapture ||
-    performance.now() - frame.captureTimestampMs > 500
-  ) {
+  const arrival = performance.now();
+  if (!freshness.accept(frame.frameId, frame.captureTimestampMs, arrival, frame.processingMs)) {
     frame.frame.close();
     cancel();
     return;
   }
   lastFrame = frame.frameId;
   lastCapture = frame.captureTimestampMs;
+  fsm.staleAfter = freshness.timeoutMs;
   const ctx = frameCanvas.getContext('2d')!;
   frameCanvas.width = frame.width;
   frameCanvas.height = frame.height;
@@ -698,6 +1064,12 @@ function onFrame(frame: VisionFrame) {
     active: boolean;
     event: string | null;
     epoch: number;
+    armed: boolean;
+    fistArmed: boolean;
+    pose: Pose;
+    palm: { x: number; y: number };
+    held: Pose | null;
+    valid: boolean;
   }[] = [];
   if (assigned.ambiguous) {
     cancel();
@@ -709,6 +1081,9 @@ function onFrame(frame: VisionFrame) {
     if (!state) {
       state = {
         pinch: new Pinch(Number(enter.value), Number(exit.value)),
+        hold: new PoseHold(),
+        fistFrames: 0,
+        openArmed: false,
         fx: new SignalFilter(filter.value as FilterMode),
         fy: new SignalFilter(filter.value as FilterMode),
         last: 0,
@@ -717,10 +1092,18 @@ function onFrame(frame: VisionFrame) {
       };
       hands.set(hand.id, state);
     }
-    if (frame.captureTimestampMs - state.last > 150) {
+    if (frame.captureTimestampMs - state.last > freshness.timeoutMs) {
+      if (state.last) message('影格間隔過長，請張手重新武裝', true);
+      if (captured?.owner === hand.id || resize?.ids.includes(hand.id) || grab?.owner === hand.id) {
+        cancel();
+        message('有效影格不連續：取消預覽，請張手後重試', true);
+      }
       state.pinch.suspend();
       state.fx.reset();
       state.fy.reset();
+      state.hold.reset();
+      state.fistFrames = 0;
+      state.openArmed = false;
     }
     state.last = frame.captureTimestampMs;
     const p = hand.landmarks;
@@ -738,8 +1121,39 @@ function onFrame(frame: VisionFrame) {
       !assigned.ambiguous &&
       hand.score > 0.5 &&
       distance(p[5], p[17], frame.width, frame.height) > 25 &&
-      performance.now() - frame.captureTimestampMs < 150;
-    const event = state.pinch.update(pinchRatio(p, frame.width, frame.height), valid);
+      arrival - frame.captureTimestampMs <= 500;
+    const pose = valid
+      ? handPose(hand, frame.width, frame.height, orientation.selectedIndex === 1)
+      : 'unknown';
+    if (pose === 'fist' && (captured?.owner === hand.id || resize?.ids.includes(hand.id))) {
+      cancel();
+      state.openArmed = false;
+      message('握拳與捏合操作互斥：已取消預覽，請張手後重試', true);
+    }
+    const event = state.pinch.update(
+      pinchRatio(p, frame.width, frame.height),
+      valid && pose !== 'fist',
+    );
+    if (!valid) {
+      state.hold.reset();
+      state.openArmed = false;
+      state.fistFrames = 0;
+      if (captured?.owner === hand.id || resize?.ids.includes(hand.id) || grab?.owner === hand.id) {
+        cancel();
+        message('追蹤不可靠：已取消預覽，不會提交', true);
+      }
+    }
+    const palm = landmarkToScreen(
+      (p[0].x + p[5].x + p[9].x + p[13].x + p[17].x) / 5,
+      (p[0].y + p[5].y + p[9].y + p[13].y + p[17].y) / 5,
+      stage.clientWidth,
+      stage.clientHeight,
+      frame.width,
+      frame.height,
+    );
+    const held = state.hold.update(pose, frame.captureTimestampMs, freshness.timeoutMs);
+    if (pose === 'palm' || pose === 'back' || pose === 'open') state.openArmed = true;
+    state.fistFrames = pose === 'fist' ? state.fistFrames + 1 : 0;
     points.push({
       id: hand.id,
       x: state.x,
@@ -747,6 +1161,12 @@ function onFrame(frame: VisionFrame) {
       active: state.pinch.active,
       event,
       epoch: state.pinch.epoch,
+      armed: state.pinch.armed,
+      fistArmed: state.openArmed,
+      pose,
+      palm,
+      held,
+      valid,
     });
     sc.strokeStyle = state.pinch.active ? '#73ffac' : '#4ed9ed';
     sc.lineWidth = 1.5;
@@ -772,12 +1192,9 @@ function onFrame(frame: VisionFrame) {
       });
       sc.stroke();
     }
-    sc.beginPath();
-    sc.arc(state.x, state.y, 9, 0, Math.PI * 2);
-    sc.stroke();
     sc.fillStyle = '#d6fff7';
     sc.fillText(
-      `${hand.id} ${hand.handedness} ${state.pinch.active ? 'PINCH' : 'OPEN'}`,
+      `${hand.id} ${hand.handedness} ${state.pinch.active ? 'PINCH' : pose}`,
       state.x + 12,
       state.y,
     );
@@ -786,24 +1203,111 @@ function onFrame(frame: VisionFrame) {
       filtered: { x: state.x, y: state.y },
       ratio: pinchRatio(p, frame.width, frame.height),
       epoch: state.pinch.epoch,
+      pose,
+      holdProgress: state.hold.progress,
     };
   }
   for (const [id, h] of hands) {
     if (!present.has(id)) {
-      if (captured?.owner === id || resize?.ids.includes(id)) {
+      if (captured?.owner === id || resize?.ids.includes(id) || grab?.owner === id) {
         cancel();
         message('追蹤遺失：已取消預覽，不會提交', true);
       }
       h.pinch.suspend();
+      h.hold.reset();
+      h.openArmed = false;
+      h.fistFrames = 0;
       if (performance.now() - h.last > 1000) hands.delete(id);
     }
   }
   stage.dataset.frame = String(frame.frameId);
   stage.dataset.completed = String(++completedFrames);
   stage.dataset.gestures = JSON.stringify(points);
-  if (!assigned.ambiguous && !hasInputFocus()) {
+  for (const old of menu.querySelectorAll('.gesture-hover')) old.classList.remove('gesture-hover');
+  renderer.highlight(null);
+  if (captured?.hit?.index !== undefined) renderer.highlightHit(captured.hit);
+  if (menuOpen)
+    for (const p of points) {
+      if (insideMenu(p.x, p.y)) {
+        const target = uiAt(p.x, p.y);
+        if (target?.gestureAction && !target.disabled) target.classList.add('gesture-hover');
+      }
+    }
+  else if (!grab && !captured)
+    for (const p of points) {
+      const target = renderer.hit(p.x, p.y) ?? renderer.hit(p.palm.x, p.palm.y);
+      if (target?.structureId) renderer.highlightHit(target);
+    }
+  let menuChanged = false;
+  const outsidePinch = points.some((p) => p.event === 'start' && !insideMenu(p.x, p.y));
+  if (menuOpen && (outsidePinch || points.some((p) => p.held === 'back'))) {
+    setMenu(false);
+    menuChanged = true;
+  } else if (!menuOpen && points.some((p) => p.held === 'palm')) {
+    setMenu(true);
+    menuChanged = true;
+  }
+  const holding = [...hands.values()]
+    .filter((h) => h.hold.currentPose === (menuOpen ? 'back' : 'palm'))
+    .sort((a, b) => b.hold.progress - a.hold.progress)[0];
+  gestureFeedback.textContent =
+    holding && holding.hold.progress > 0
+      ? `${menuOpen ? '手背可關閉' : '掌心可開啟'}選單：${((holding.hold.progress * MENU_HOLD_MS) / 1000).toFixed(1)}／${MENU_HOLD_MS / 1000} 秒`
+      : grab
+        ? '握拳移動中；張手放置，Esc 取消'
+        : `掌心朝前 ${MENU_HOLD_MS / 1000} 秒開選單；對準結構握拳移動`;
+  if (!assigned.ambiguous && !menuChanged && !menuOpen && !hasInputFocus()) {
+    if (grab) {
+      const p = points.find((p) => p.id === grab!.owner);
+      if (!p?.valid || store.state.revision !== grab.revision) {
+        cancel();
+        message('移動取消：追蹤或場景已改變', true);
+      } else {
+        const current = renderer.world(p.palm.x, p.palm.y);
+        const x = current.x - grab.hand.x,
+          y = current.y - grab.hand.y;
+        renderer.previewMove(grab.structureId, x, y);
+        preview = { mode: 'FistMove', structureId: grab.structureId, x, y };
+        if (['palm', 'back', 'open'].includes(p.pose)) {
+          const g = grab;
+          cancel();
+          run({
+            type: 'move',
+            structureId: g.structureId,
+            position: { x: g.origin.x + x, y: g.origin.y + y, z: g.origin.z },
+          });
+        }
+      }
+    } else if (!captured && !resize) {
+      for (const p of points) {
+        const state = hands.get(p.id)!;
+        const hit = uiAt(p.palm.x, p.palm.y) ? null : renderer.hit(p.palm.x, p.palm.y);
+        if (hit?.structureId) renderer.highlight(hit.structureId);
+        if (state.openArmed && state.fistFrames >= 3 && hit?.structureId) {
+          const s = store.state.structures.find((s) => s.id === hit.structureId)!;
+          store.select({ structureId: s.id });
+          grab = {
+            owner: p.id,
+            structureId: s.id,
+            origin: { ...s.position },
+            hand: renderer.world(p.palm.x, p.palm.y),
+            revision: store.state.revision,
+          };
+          state.openArmed = false;
+          break;
+        }
+      }
+    }
+  }
+  if (!assigned.ambiguous && !menuChanged && !grab && (!hasInputFocus() || menuOpen)) {
     const active = points.filter((p) => p.active);
-    if (mode === 'Resize' && active.length === 2 && selected() && isArray(selected()!)) {
+    if (
+      !menuOpen &&
+      mode === 'Resize' &&
+      active.length === 2 &&
+      selected() &&
+      isArray(selected()!)
+    ) {
       if (!resize) {
         const s = selected()!;
         resize = {
@@ -824,7 +1328,7 @@ function onFrame(frame: VisionFrame) {
       message(`Resize preview ${resize.capacity} 格；兩手有效釋放才提交`);
     }
     if (resize) {
-      if (points.length !== 2) {
+      if (points.length !== 2 || points.some((p) => !p.valid)) {
         cancel();
       } else if (points.every((p) => !p.active) && points.some((p) => p.event === 'release')) {
         const r = resize;
@@ -858,6 +1362,7 @@ function onFrame(frame: VisionFrame) {
     hands: frame.hands.length,
     processingMs: frame.processingMs,
     softwareLatencyMs: latency,
+    resultTimeoutMs: freshness.timeoutMs,
     p95: sorted[Math.floor(sorted.length * 0.95)],
     mode: frame.mode,
     filter: filter.value,
@@ -865,10 +1370,10 @@ function onFrame(frame: VisionFrame) {
     fsm: fsm.phase,
   };
   status.textContent = `${mode} / ${frame.mode} · ${frame.hands.length} hands · ${renderer.fps.toFixed(0)} render FPS · ${latency.toFixed(0)} ms proxy · frame ${frame.frameId}`;
-  if (preview && typeof preview.x === 'number') {
+  if (preview && preview.mode !== 'FistMove' && typeof preview.x === 'number') {
     sc.strokeStyle = preview.invalid ? '#ff6877' : '#65ffbc';
     sc.setLineDash([5, 4]);
-    sc.strokeRect(Number(preview.x) - 22, Number(preview.y) - 22, 44, 44);
+    // Highlight the actual target; the normal interaction shows no free-floating cursor.
     sc.setLineDash([]);
     const target = preview.target as Candidate | null;
     if (target) {
@@ -914,8 +1419,56 @@ stage.addEventListener('pointerup', (e) => {
   release(e.clientX - r.left, e.clientY - r.top, 'mouse', 2);
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') cancel();
-  if (e.key === 'Enter' && hasInputFocus()) (document.activeElement as HTMLElement).blur();
+  if (e.isComposing || e.keyCode === 229 || e.defaultPrevented) return;
+  if (e.ctrlKey && e.altKey && !e.shiftKey && !e.metaKey) {
+    const key = e.code || `Key${e.key.toUpperCase()}`;
+    if (key === 'KeyC' || key === 'KeyX') {
+      e.preventDefault();
+      if (!e.repeat) {
+        if (key === 'KeyC') startCamera();
+        else stopCamera();
+      }
+      return;
+    }
+  }
+  if (e.key === 'F2') {
+    e.preventDefault();
+    setMenu(!menuOpen);
+    return;
+  }
+  if (e.key === 'Tab' && menuOpen) {
+    const available = [...menu.querySelectorAll<HTMLElement>('button,input,select,a')].filter(
+      (n) => n.getClientRects().length && !n.hasAttribute('disabled'),
+    );
+    const current = available.indexOf(document.activeElement as HTMLElement);
+    if (
+      current < 0 ||
+      (!e.shiftKey && current === available.length - 1) ||
+      (e.shiftKey && current === 0)
+    ) {
+      e.preventDefault();
+      available[e.shiftKey ? available.length - 1 : 0]?.focus();
+    }
+  }
+  if (creationForm.host.contains(e.target as Node) || actionForm.host.contains(e.target as Node))
+    return;
+  if (e.key === 'Escape') {
+    cancel();
+    if (menuOpen) setMenu(false);
+  }
+  if (
+    e.key === 'Enter' &&
+    hasInputFocus() &&
+    !(document.activeElement instanceof HTMLInputElement && document.activeElement.type === 'file')
+  ) {
+    e.preventDefault();
+    const fields = [...menu.querySelectorAll<HTMLElement>('input,select,button,a')].filter(
+      (n) => n.getClientRects().length && !n.hasAttribute('disabled'),
+    );
+    const next = fields[fields.indexOf(document.activeElement as HTMLElement) + 1];
+    next?.focus();
+    next?.scrollIntoView({ block: 'nearest' });
+  }
 });
 document.addEventListener('focusin', () => {
   if (hasInputFocus()) cancel();
@@ -925,18 +1478,39 @@ document.addEventListener('visibilitychange', () => {
   cancel();
 });
 setInterval(() => {
-  if (performance.now() - lastCapture > 150 && captured?.owner !== 'mouse') {
+  if (freshness.stale(performance.now()) && captured?.owner !== 'mouse') {
+    for (const h of hands.values()) h.hold.reset();
+    if (grab) {
+      cancel();
+      message('追蹤中斷：握拳移動已取消，未提交', true);
+    }
     if (resize) {
       cancel();
       message('雙手影格逾期：Resize 已取消', true);
     }
-    if (fsm.stale(performance.now())) {
+    const stale = fsm.stale(performance.now());
+    if (stale && (captured?.ui || isArrayCellCapture(captured))) {
+      // Cancel only the UI capture. Otherwise restored frames can leave UI stuck in Suspended.
+      cancel();
+      uiPinchFeedback('選取因等待影格逾時而取消；追蹤恢復後，張開兩指即可重新選取。', 'cancelled');
+    } else if (stale) {
       preview = null;
       for (const h of hands.values()) h.pinch.suspend();
     }
     if (fsm.phase === 'Idle') captured = null;
   }
 }, 50);
+function insideMenu(x: number, y: number) {
+  const s = stage.getBoundingClientRect(),
+    r = menu.getBoundingClientRect();
+  return (
+    menuOpen &&
+    x + s.left >= r.left &&
+    x + s.left <= r.right &&
+    y + s.top >= r.top &&
+    y + s.top <= r.bottom
+  );
+}
 window.addEventListener('beforeunload', () => {
   camera.stop();
   sync.close();

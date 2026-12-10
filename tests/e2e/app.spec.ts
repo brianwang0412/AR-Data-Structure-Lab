@@ -27,6 +27,7 @@ test('T03/T22 two pages match snapshots and isolated sessions, monitor requests 
   context,
 }) => {
   await page.goto('./');
+  await page.keyboard.press('F2');
   await page.getByRole('button', { name: '建立空容器', exact: true }).click();
   const url = (await page.locator('a.link').getAttribute('href'))!;
   const monitor = await context.newPage();
@@ -35,6 +36,7 @@ test('T03/T22 two pages match snapshots and isolated sessions, monitor requests 
   await expect(monitor.locator('summary')).toContainText('FixedArray');
   const other = await context.newPage();
   await other.goto('./');
+  await other.keyboard.press('F2');
   await other.locator('input').first().fill('ISOLATED');
   await other.getByRole('button', { name: '建立空容器', exact: true }).click();
   await page.waitForTimeout(250);
@@ -46,14 +48,20 @@ test('T03/T22 two pages match snapshots and isolated sessions, monitor requests 
 test('T23 safe HTML labels and atomic occupied slot rejection', async ({ page }) => {
   const payload = '<img src=x onerror="window.injected=1">';
   await page.goto('./');
+  await page.keyboard.press('F2');
   await page.getByLabel('名稱（可留空）').fill(payload);
   await page.getByRole('button', { name: '建立空容器', exact: true }).click();
   await page.getByLabel('值 / BST 整數 key').fill(payload);
   await page.getByRole('button', { name: 'Set 空格', exact: true }).click();
+  await page.keyboard.press('Enter'); // value
+  await page.keyboard.press('Enter'); // index
+  await page.keyboard.press('Enter'); // explicit summary confirmation
   await expect(page.locator('summary')).toContainText(payload);
   expect(await page.locator('img').count()).toBe(0);
   await page.getByRole('button', { name: 'Set 空格', exact: true }).click();
-  await expect(page.locator('.notice')).toContainText('OCCUPIED');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.guided-form:not([hidden])')).toContainText(/占用|OCCUPIED/);
   expect(await page.evaluate(() => 'injected' in window)).toBe(false);
 });
 test('T22 camera permission denial is visible and retry is available', async ({ page }) => {

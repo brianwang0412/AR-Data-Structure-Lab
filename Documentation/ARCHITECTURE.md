@@ -1,5 +1,13 @@
 # 架構與工程決策
 
+## 相機快捷鍵與平面圖像補充（2026-12-10）
+
+相機按鈕與 Ctrl＋Alt＋C／X 共用 startCamera / stopCamera。主頁避免重複啟動，CameraPipeline 的 generation 隔離過期 getUserMedia／worker／fallback 結果，不讓停止後遲到的舊請求影響新相機。只有主頁持有相機，Monitor 不增加權限。
+
+Array 格位在 Select／Edit 擷取並在同格釋放時，以 interaction/arrayCell.ts 規劃值編輯；空格與已占用格分開，Dynamic 禁止跳格。ActionForm 鎖定 command 與 revision、摘要後才提交。格位編輯捕捉與 UI 一樣，逾時立即取消後可重新張手，不留下 Suspended 死鎖；明確 Move／Resize 等模式不被覆蓋。
+
+rendering/glyphs.ts 提供共用 z=0 圓、矩形、三角箭頭及無斜線輪廓。renderer 使用面向鏡頭的平面圖像，保留投影、XYZ DTO、hit/snap 及 Monitor 視角；不新增光源、厚度或立體 wireframe。Array 值置於格內、索引在下，標籤／備註仍保存在 inspector。共用幾何與邊框材質在 renderer dispose 時釋放。
+
 ## 執行邊界
 
 AR 主頁唯一持有攝影機與 Store；Monitor 為獨立 HTML、唯讀 Observer。
@@ -7,6 +15,12 @@ AR 主頁唯一持有攝影機與 Store；Monitor 為獨立 HTML、唯讀 Observ
 
 `vision/` 將相機、同源模型、亮度前處理、特徵、穩定 ID、濾波分離；`workers/vision.worker.ts` 同步 CPU 推論與 OpenCV RGBA Mat 資源生命週期；`interaction/` 實作捏合 FSM、letterbox 鏡像、操作平面、螢幕距離 snap。
 `rendering/scene.ts` 重用球/格/箭頭 geometry 與材質，資料與選取/標記改變才重建視圖；逐幀只更新投影標籤與 render。邊更新時釋放線 geometry/material；停止相機終止 worker，頁面離開 dispose renderer。
+
+2026-12-09 新增 `vision/gestures.ts`：未鏡像幾何姿勢、每手 hold、分離結果抵達與擷取新鮮度。2026-12-10 依使用者要求將掌心／手背 hold 改為一秒，以 `MENU_HOLD_MS=1000` 共用於計時與 UI。`ui/creationForm.ts` 產生十二種結構的逐欄步驟，透過獨立 Store 建立完整草稿，`Store.commitDraft` 檢查 revision 後一次提交與 Undo。`ui/actionForm.ts` 引導既有命令輸入與摘要確認。草稿只在頁面記憶體內，收合保留，不進 JSON。
+
+選單的 DOM 容器攔截整個範圍；選單外捏合在場景命令之前消費。手勢選單開關不依賴輸入焦點，背景操作則在輸入／選單期間停用。握拳持有鎖定單一 hand ID 與 structure ID；renderer 的暫時平移包含格位、節點、邊、箭頭與標籤，沒有逐幀修改 Domain 或重建 Mesh。張手僅提交一次容器位置命令，失去追蹤則回復。
+
+骨架位於選單之上，但 Canvas 保持 pointer-events:none，不攔截 UI 命中。UI 捏合捕捉逾時會立即安全取消，不保留無法恢復的 Suspended 按鈕；場景 FSM 恢復窗及握拳移動邏輯保持原樣。UI 觸發與 Domain 成功分開提示，最近 20 筆 UI 診斷只存在主頁記憶體及本地 Monitor snapshot。
 
 ## 結構單一真相
 

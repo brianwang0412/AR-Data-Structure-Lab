@@ -27,6 +27,9 @@ export class CameraPipeline {
   private fallbackCv: any;
   private generation = 0;
   private capturing = false;
+  get active() {
+    return this.running;
+  }
   private abortInit: (() => void) | null = null;
   constructor(
     private receive: (frame: VisionFrame) => void,
@@ -58,15 +61,16 @@ export class CameraPipeline {
       this.running = true;
       const base = new URL(import.meta.env.BASE_URL, location.href).href;
       this.status('載入本地模型 / CPU WASM…');
-      await this.initWorker(base);
+      await this.initWorker(base, generation);
       if (generation !== this.generation) return;
       this.schedule();
     } catch (e) {
+      if (generation !== this.generation) return;
       this.stop();
       this.status(`相機未啟動：${String(e)}。請檢查權限、裝置占用後重試。`);
     }
   }
-  private async initWorker(base: string) {
+  private async initWorker(base: string, generation: number) {
     try {
       await new Promise<void>((resolve, reject) => {
         let initialized = false;
@@ -79,6 +83,7 @@ export class CameraPipeline {
           reject(Error('初始化已取消'));
         };
         this.worker.onerror = (e) => {
+          if (generation !== this.generation) return;
           clearTimeout(timer);
           if (!initialized) reject(Error(e.message));
           else {
@@ -88,7 +93,7 @@ export class CameraPipeline {
         };
         this.worker.onmessage = (e) => {
           const m = e.data;
-          if (!this.running) {
+          if (generation !== this.generation || !this.running) {
             m.frame?.close();
             return;
           }
@@ -122,16 +127,24 @@ export class CameraPipeline {
         this.worker.postMessage({ type: 'init', base });
       });
     } catch (e) {
-      if (!this.running) return;
+      if (generation !== this.generation || !this.running) return;
       this.worker?.terminate();
       this.worker = null;
       this.status(`Worker 不相容，使用節流主執行緒 fallback：${e}`);
-      this.fallback = await createTracker(base);
+      const fallback = await createTracker(base);
+      if (generation !== this.generation || !this.running) {
+        fallback.close();
+        return;
+      }
+      this.fallback = fallback;
       try {
-        this.fallbackCv = (await loadOpenCv(base)).cv;
-        this.enhancementReady = true;
+        const { cv } = await loadOpenCv(base);
+        if (generation === this.generation && this.running) {
+          this.fallbackCv = cv;
+          this.enhancementReady = true;
+        }
       } catch {
-        this.status('OpenCV 失敗，fallback 僅 Raw');
+        if (generation === this.generation) this.status('OpenCV 失敗，fallback 僅 Raw');
       }
     }
   }
