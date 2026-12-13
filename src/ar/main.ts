@@ -547,6 +547,7 @@ const orientation = select(['標準朝向', '反轉掌心／手背']);
 metricsPanel.append(field('朝向校正（真人核對後調整）', orientation));
 const camera = new CameraPipeline(onFrame, (text) => {
   if (/相機中斷|Worker 中斷|推論錯誤|Fallback 推論失敗|相機未啟動/.test(text)) {
+    window.arDesktop?.cameraStopped();
     clearHandMetrics(metrics);
     cancel();
     pauseRenderer();
@@ -571,7 +572,19 @@ function startCamera() {
   hands.clear();
   clearHandMetrics(metrics);
   resumeRenderer();
-  void camera.start().finally(() => {
+  void (async () => {
+    if (window.arDesktop && !(await window.arDesktop.requestCamera())) {
+      if (epoch === cameraStartEpoch) message('未取得相機授權，尚未啟動相機。', true);
+      return;
+    }
+    if (epoch !== cameraStartEpoch) return;
+    await camera.start();
+  })().catch(() => {
+    if (epoch === cameraStartEpoch) {
+      window.arDesktop?.cameraStopped();
+      message('桌面相機授權未完成，請重新啟動相機。', true);
+    }
+  }).finally(() => {
     if (epoch === cameraStartEpoch) cameraStarting = false;
   });
 }
@@ -579,6 +592,7 @@ function stopCamera() {
   cameraStartEpoch++;
   cameraStarting = false;
   camera.stop();
+  window.arDesktop?.cameraStopped();
   clearHandMetrics(metrics);
   cancel();
   pauseRenderer();
@@ -1641,3 +1655,4 @@ window.addEventListener('beforeunload', () => {
   sync.close();
   if (renderingActive) renderer.dispose();
 });
+window.arDesktop?.onMinimizeStop(stopCamera);

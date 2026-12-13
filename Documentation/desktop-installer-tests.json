@@ -1,0 +1,72 @@
+{
+  "scope": "Read-only final installer validation, not installation",
+  "uninstall": "NOT RUN",
+  "successfulInstallation": "NOT RUN",
+  "results": [
+    {
+      "name": "empty Unicode and spaces",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "new dedicated directory",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "occupied directory",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "regular file is not a directory",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "drive root",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "network path",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "too long",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "junction ancestor",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "silent installation disabled",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "validation without target fails closed",
+      "expected": 2,
+      "actual": 2,
+      "status": "PASS"
+    }
+  ],
+  "timestampUtc": "2026-12-13T08:34:23.8439019Z",
+  "registryUnchanged": true,
+  "noInstallationFilesCreated": true,
+  "sentinelUnchanged": true,
+  "setupSha256": "3c884e992412281be19e4079d9820c72684d5c4fcdc2eebf6e868ccd509e6e8f"
+}

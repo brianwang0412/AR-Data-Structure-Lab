@@ -1,0 +1,14 @@
+{
+  "timestampUtc": "2026-12-13T08:15:29.198Z",
+  "status": "PASS",
+  "executable": "release/win-unpacked/AR Data Structure Lab.exe",
+  "secondProcessExitCode": 0,
+  "observedWindowCount": 1,
+  "observedTitle": "AR Data Structure Lab — 未簽章測試版",
+  "observedDocument": "app://lab/index.html",
+  "observedHeading": "DATA STRUCTURE LAB",
+  "observedCameraStatus": "相機尚未啟動 · 空白場景",
+  "closedTestWindow": true,
+  "realCamera": "NOT RUN",
+  "installation": "NOT RUN"
+}

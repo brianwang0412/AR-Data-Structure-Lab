@@ -1,0 +1,16 @@
+{
+  "timestampUtc": "2026-12-13T08:09:25.002Z",
+  "status": "PASS",
+  "appRoot": "D:\\Image Processing\\Final Project\\release\\win-unpacked\\resources\\app.asar",
+  "results": [
+    "sandbox, isolated bridge, resource allowlist and external request denial",
+    "AR video denied before consent; explicit denial does not start camera",
+    "all 12 container types, native JSON download, validated import and invalid-import rollback",
+    "independent same-origin Monitor sync, no native bridge and denied camera",
+    "second OS process exits; existing AR and Monitor remain the only two windows",
+    "real Electron permission handlers, synthetic video device, real CPU/WASM Worker and local OpenCV",
+    "native minimize stop acknowledgement; restore never restarts camera; scene preserved"
+  ],
+  "rendererErrors": [],
+  "camera": "SYNTHETIC DEVICE; real webcam, real hands and manual two-window acceptance NOT RUN"
+}

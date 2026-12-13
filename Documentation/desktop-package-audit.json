@@ -1,0 +1,66 @@
+{
+  "timestampUtc": "2026-12-13T08:34:04.538Z",
+  "status": "PASS",
+  "artifacts": [
+    {
+      "file": "AR-Data-Structure-Lab-1.0.0-test.1-Setup.exe",
+      "bytes": 173550911,
+      "sha256": "3c884e992412281be19e4079d9820c72684d5c4fcdc2eebf6e868ccd509e6e8f"
+    },
+    {
+      "file": "win-unpacked/AR Data Structure Lab.exe",
+      "bytes": 250777600,
+      "sha256": "a55f9c30138cfe9b257457840a4225dbfb682bbbc60e41b8f3df68a8f212f1c8"
+    },
+    {
+      "file": "win-unpacked/resources/app.asar",
+      "bytes": 38585860,
+      "sha256": "0874ac8282981c0cf2bb42599ea197eb265a8c43d799283f0606260d3a8803fb"
+    }
+  ],
+  "webResourceCount": 18,
+  "expectedFuses": {
+    "RunAsNode": 48,
+    "EnableNodeOptionsEnvironmentVariable": 48,
+    "EnableNodeCliInspectArguments": 48,
+    "EnableEmbeddedAsarIntegrityValidation": 49,
+    "OnlyLoadAppFromAsar": 49,
+    "GrantFileProtocolExtraPrivileges": 48
+  },
+  "developmentFilesAbsent": true,
+  "packagedCodeMatchesCompiled": true,
+  "allWebHashesMatch": true,
+  "fistSha256": "9b54b13dc9c6dfe3d829fecf391b8402736a33a0c3d245129e6f74216ef8f3d5",
+  "files": [
+    "main.cjs",
+    "monitor-preload.cjs",
+    "package.json",
+    "preload.cjs",
+    "security.js",
+    "web-manifest.json",
+    "web",
+    "web/assets",
+    "web/assets/ar-B1Uy9lzg.js",
+    "web/assets/channel-CvD5kWo9.css",
+    "web/assets/channel-y6daHFNQ.js",
+    "web/assets/monitor-D_ieuIln.js",
+    "web/assets/vision.worker-oO8Mq8Jy.js",
+    "web/index.html",
+    "web/licenses",
+    "web/licenses/MediaPipe-LICENSE.txt",
+    "web/licenses/NOTICE.md",
+    "web/licenses/OpenCV-LICENSE.txt",
+    "web/licenses/Three-LICENSE.txt",
+    "web/licenses/assets.json",
+    "web/models",
+    "web/models/hand_landmarker.task",
+    "web/monitor.html",
+    "web/opencv",
+    "web/opencv/opencv.js",
+    "web/wasm",
+    "web/wasm/vision_wasm_internal.js",
+    "web/wasm/vision_wasm_internal.wasm",
+    "web/wasm/vision_wasm_nosimd_internal.js",
+    "web/wasm/vision_wasm_nosimd_internal.wasm"
+  ]
+}

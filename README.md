@@ -1,5 +1,7 @@
 # AR Data Structure Lab
 
+Windows 未簽章桌面測試版：安裝包位於 `release/`，可自選空白安裝目錄，使用端不需 Node.js。[安裝、相機權限、JSON 與建置說明](Documentation/DESKTOP.md)。實測結果與 NOT RUN 項目見下方驗收報告。
+
 依 `SDD.md v1.0` 建立的純前端 AR 資料結構教具。從空白場景開始，十二種結構共用原子命令；雙手 MediaPipe、OpenCV 亮度前處理、Three.js 透明場景；獨立唯讀 Monitor。DFS/BFS 完全手動，不產生或播放下一個拜訪節點。
 
 **驗收狀態：程式與自動化測試已建立；真人 Webcam、兩個實體 OS 視窗、指定筆電效能與研究實測仍為 NOT RUN。不得將 mock 截圖或測試當成真人成果。** 最新結果見 `Documentation/TEST-REPORT.md` 與 `Documentation/ACCEPTANCE.md`。

@@ -3,6 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "overrides": {
+    "tar": "8.1.8",
+    "@electron/asar": "4.3.4"
+  },
   "engines": {
     "node": ">=22.12.0"
   },
@@ -13,7 +17,11 @@
     "test:e2e": "node scripts/prepare-e2e.mjs && playwright test",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "assets": "node scripts/assets.mjs"
+    "assets": "node scripts/assets.mjs",
+    "desktop:compile": "tsc -p tsconfig.desktop.json",
+    "desktop:dir": "node scripts/desktop-build.mjs --dir",
+    "desktop:setup": "node scripts/desktop-build.mjs",
+    "desktop:test": "node scripts/desktop-smoke.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "0.10.22-rc.20250304",
@@ -23,6 +31,8 @@
     "@playwright/test": "1.56.1",
     "@types/node": "24.10.1",
     "@types/three": "0.180.0",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
     "prettier": "3.6.2",
     "typescript": "5.9.3",
     "vite": "7.3.8",

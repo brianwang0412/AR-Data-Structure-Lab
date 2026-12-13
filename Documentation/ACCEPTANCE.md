@@ -1,5 +1,21 @@
 # 驗收矩陣
 
+## Windows 桌面未簽章測試版（2026-12-13）
+
+| 要求 | 實際驗證 | 結果 |
+|---|---|---|
+| 保留原網站與十二種結構 | 網頁可獨立 build；Electron 載入實際 ASAR，十二種容器建立、JSON 匯出／匯入與非法匯入 rollback | PASS |
+| 單一 AR、獨立唯讀 Monitor | 第二程序退出、主視窗與 Monitor 同步；Monitor 無 bridge，video 權限拒絕 | PASS；真人雙窗操作 NOT RUN |
+| 最小化停止相機、還原不重啟 | 實際 Electron 最小化事件／合成相機、CPU/WASM Worker、停止 ACK、還原無新增影格、場景保留 | PASS；真人相機 NOT RUN |
+| 依使用者同意取得 video-only | 授權前拒絕、明確拒絕不啟動、同意後實際推論、audio 拒絕 | PASS（授權對話框由測試控制） |
+| 沙箱、最小權限、離線封裝 | renderer 無 Node；context isolation／sandbox；私有路徑與外連拒絕；ASAR 18 資源雜湊／fuses | PASS |
+| 封裝後 EXE 能啟動 | 實際正式安全開關 EXE 顯示 `app://lab/index.html`、AR 標題與相機未啟動狀態；重啟回到同一視窗 | PASS；未實際安裝 |
+| NSIS 自選位置 | 八種精確路徑（含新目錄、中文／空白、既有檔案、非空、根目錄、網路、過長、junction）＋禁止靜默安裝／缺少驗證目的地；登錄、sentinel、目的地不變 | PASS，最終包 10/10 只讀檢查 |
+| 成功安裝／解除安裝 | 不在開發電腦更動登錄／捷徑；靜態檢查清單式刪除、目錄連結檢查與 unknown file 保留 | NOT RUN（實際安裝／卸載） |
+| 正式簽章、真人功能／效能 | 本版明確為未簽章測試版；不把合成相機或瀏覽器 mock 當真人驗收 | NOT RUN |
+
+證據：desktop-runtime-tests.json、desktop-native-launch.json、desktop-package-audit.json、desktop-installer-tests.json。網頁／桌面 typecheck、84 unit、**單輪完整 112/112 e2e（Chrome 56＋Edge 56）**、最終 build 與兩項標準 preview PASS。簽章狀態 NotSigned，與使用者授權的測試版一致。下列各節保留歷史結果，不代表本輪仍有 e2e 失敗。
+
 ## Array 索引清單、標題選取與 Select/Edit（最新）
 
 | 要求 | 驗證 | 真人 |

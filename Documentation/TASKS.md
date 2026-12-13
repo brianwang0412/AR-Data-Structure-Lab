@@ -1,5 +1,16 @@
 # 開發任務清單
 
+## Windows 桌面測試安裝包
+
+- [x] 固定 Electron／electron-builder，查核建置依賴漏洞並修補高風險項目。
+- [x] 隔離沙箱、受限相機與 IPC、離線協定、單實例與雙視窗；實際 Electron／ASAR 整合測試 PASS。
+- [x] 最小化停止相機／預覽、還原不自動啟動、JSON 手動檔案流程；合成裝置、真實 Worker／WASM PASS。
+- [x] NSIS 自選空目錄、使用者權限、清單式卸載；最終安裝包八種路徑＋兩項防誤安裝檢查 10/10 PASS。實際卸載仍 NOT RUN。
+- [x] 實際打包未簽章 Setup.exe；出貨內容／fuses／SHA256、桌面整合與正式 EXE 顯示 PASS，release/SHA256SUMS.txt 已產生。
+- [x] typecheck／84 unit／112 項 Chrome＋Edge 單輪完整回歸／最終 build／兩項標準 preview PASS；原握拳核心雜湊相同。
+- [ ] 真人相機、手勢、成功安裝／卸載與正式簽章：NOT RUN（本版不簽章）。
+
+
 - [x] Array 清單依目前 slots 索引顯示 A1[0] (67)，依格位排序；不改資料 Label／ID。
 - [x] 標題命中使用實際平面框體與快取文字範圍；實際節點圖形仍優先，標題文字高於格位容錯區，保留選單遮擋；補小視窗與裁切案例。
 - [x] 使用者授權合併 Select／Edit 為 Select/Edit；標題只選容器，格位／節點／邊開編輯；保留 Stack／Queue 原 Edit 功能及握拳位移核心。

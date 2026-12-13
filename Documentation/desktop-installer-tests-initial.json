@@ -1,0 +1,52 @@
+{
+  "successfulInstallation": "NOT RUN",
+  "results": [
+    {
+      "status": "PASS",
+      "expected": 0,
+      "name": "empty Unicode and spaces",
+      "actual": 0
+    },
+    {
+      "status": "FAIL",
+      "expected": 0,
+      "name": "new dedicated directory",
+      "actual": 2
+    },
+    {
+      "status": "PASS",
+      "expected": 2,
+      "name": "occupied directory",
+      "actual": 2
+    },
+    {
+      "status": "PASS",
+      "expected": 2,
+      "name": "drive root",
+      "actual": 2
+    },
+    {
+      "status": "PASS",
+      "expected": 2,
+      "name": "network path",
+      "actual": 2
+    },
+    {
+      "status": "PASS",
+      "expected": 2,
+      "name": "too long",
+      "actual": 2
+    },
+    {
+      "status": "PASS",
+      "expected": 2,
+      "name": "junction ancestor",
+      "actual": 2
+    }
+  ],
+  "timestampUtc": "2026-12-13T08:12:47.9218220Z",
+  "sentinelUnchanged": true,
+  "registryUnchanged": true,
+  "noInstallationFilesCreated": true,
+  "uninstall": "NOT RUN"
+}

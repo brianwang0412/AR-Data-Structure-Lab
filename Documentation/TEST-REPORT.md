@@ -1,5 +1,32 @@
 # 測試與交付報告
 
+## 2026-12-13 Windows 桌面測試封裝（最新）
+
+實作 Electron 45.7.0／electron-builder 26.18.0／NSIS x64 測試安裝包；手動 JSON、單一 AR、最小化停止相機與還原後手動重啟。原網頁仍獨立建置，捏合／握拳核心未改。
+
+| 檢查 | 結果／證據 |
+|---|---|
+| 網頁 typecheck／unit | PASS，84 tests / 11 files；checks.json |
+| 桌面 strict TypeScript | `tsc -p tsconfig.desktop.json --noEmit` PASS |
+| 實際 Electron／ASAR | PASS；十二種結構、JSON、非法匯入、雙視窗同步、Monitor 權限拒絕、單實例、video-only、最小化停止與還原保持停止；desktop-runtime-tests.json |
+| 直接執行封裝 EXE | PASS；正式 fuses 啟用時 AR 主介面正常顯示、第二程序退出並顯示既有視窗；未開真人相機；desktop-native-launch.json |
+| 封裝內容 | PASS；18 項 web 資源雜湊、封裝程式等於編譯產物，無 root node_modules／test-support／source map，無 vendor demo app；desktop-package-audit.json |
+| 保留握拳 | 核心 SHA256 `9b54b13dc9c6dfe3d829fecf391b8402736a33a0c3d245129e6f74216ef8f3d5` 一致 |
+| 模型／WASM／OpenCV | 原 8 項來源與 dist 雜湊相同，check-assets PASS；官方 Electron ZIP SHA256 核對 PASS，desktop-electron-download.json |
+| 安裝路徑／防誤安裝 | 最終 Setup.exe **10/10 PASS**（八種精確路徑＋兩項防護），接受未建立的新目錄與空白中文目錄，拒絕檔案／非空／根目錄／網路／過長／junction；禁止 /S 安裝，缺少 /TARGET 的驗證也拒絕；desktop-installer-tests.json 含對應 Setup SHA256 |
+| 不改既有資料 | 最終驗證前後 HKCU 解除安裝項、sentinel 與空目錄均不變；不建立新安裝目錄；實際安裝／卸載 NOT RUN |
+| 完整 test:e2e | **單輪 112/112 PASS**（Chrome 56＋Edge 56，0 skipped／unexpected／flaky），e2e-results.json、checks.json；兩次 135 秒 MOCK tracking soak 也通過，不代表硬體效能驗收 |
+| 最終 build／preview | PASS；測試後重新 build，dist/test-support 不存在；smoke-dwell-preview、smoke-direct-edit 均以 Vite.preview 實測，無 pageerror，dwell-preview-smoke.json、direct-object-edit-smoke.json |
+| 簽章與校驗檔 | Setup.exe 與正式 EXE 的 Authenticode 為 NotSigned（測試版預期）；desktop-signatures.json、release/SHA256SUMS.txt |
+
+初次受限工具程序啟動 Electron 曾因工作目錄 ACL 造成 0x80000003；只對專案內產生的 Electron runtime 加必要讀取權限，改用正常桌面使用者權杖測試，sandbox 保持啟用。正式封裝 EXE 已實際顯示。安裝器編譯的命令引號／語系問題已修正；LZMA 曾被 builder 的 4 分鐘時限中止，改用 zlib 後完成建置。新目錄驗證改用 Win32 GetFullPathNameW；原 /D 測試參數會被 NSIS 清理或退回預設值，舊結果 desktop-installer-tests-initial.json **不可作為路徑驗收證據**。獨立同函式診斷先通過八種路徑，再以最終安裝包的 /VALIDATEONLY /TARGET 精確輸入完成 10/10 測試。這些失敗與診斷不冒充正式測試成功。
+
+Playwright 完成 112 項測試後，Windows 的測試 webServer 收尾等待未退出；確認已無測試 worker／瀏覽器後，只結束本輪 `cmd → node scripts/serve-dist.mjs` 的已核對程序樹，工具正常輸出 exit 0 與完整 JSON 報告。29.7 分鐘報告時間包含此收尾等待；未修改測試判定或省略案例，亦未停止使用者原本的網站伺服器。
+
+場景無自動儲存；最小化若 renderer 2.5 秒內未 ACK 停止相機，程式關閉以釋放相機，未匯出場景可能遺失。CSP 因既有 OpenCV/Emscripten 保留 unsafe-eval／WASM 例外，外連與非白名單程式碼仍禁止。正式網頁依賴 npm audit 0 項；建置依賴有 10 moderate、0 high／critical，相關開發依賴不出貨；這不等於全面稽核 Electron／Chromium 原生元件，不能宣稱零漏洞。實際安裝／卸載、另存／開啟檔案對話框的人工操作、SmartScreen／防毒相容、真人 Webcam／手勢、兩個實體視窗的人工操作與指定硬體效能一律 **NOT RUN**。本版不簽章。
+
+---
+
 ## 2026-12-13 Array 索引清單、標題命中與 Select/Edit（最新）
 
 本輪功能實作與自動化驗證已完成；**不是單輪 112 項全通過**。產品程式在最後完整套件與 token 補測間沒有變更，僅調整測試的重新武裝／安全取消處理及合成推論耗時。
