@@ -1,8 +1,45 @@
-node_modules/
-.tools/
-*.tgz
-test-results/
-playwright-report/
-desktop-dist/
-desktop/resources/generated/
-release/
+# Dependencies and local tool/download caches; restore dependencies with npm ci.
+/node_modules/
+/.tools/
+/*.tgz
+
+# Generated test output. Keep tests/ and Documentation/ test evidence in Git.
+/test-results/
+/playwright-report/
+/dist/test-support/
+
+# Reproducible desktop compilation and machine-specific NSIS file lists.
+/desktop-dist/
+/desktop/resources/generated/
+
+# Distribute Setup.exe through GitHub Releases (regular Git rejects >100 MiB).
+# Retain the artifact checksums in the repository.
+/release/*
+!/release/SHA256SUMS.txt
+
+# Local credentials and signing private keys; retain example environment files.
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pfx
+*.p12
+*.key
+
+# Local package-manager logs and operating-system metadata.
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Intentionally keep src/, desktop/, scripts/, tests/, public/, dist/,
+# Documentation/, Experiments/, package-lock.json, documents and launchers.
+/npm.cmd
+/功能發想.docx
+/啟動AR實驗室.cmd
+/停止AR實驗室.cmd
+/AGENTS.md
+/SDD.md
+/Documentation/
