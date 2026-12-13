@@ -1,5 +1,174 @@
 # 測試與交付報告
 
+## 2026-12-13 Array 索引清單、標題命中與 Select/Edit（最新）
+
+本輪功能實作與自動化驗證已完成；**不是單輪 112 項全通過**。產品程式在最後完整套件與 token 補測間沒有變更，僅調整測試的重新武裝／安全取消處理及合成推論耗時。
+
+| 最終實際檢查 | 結果與證據 |
+|---|---|
+| TypeScript／unit | PASS，81 tests / 10 files；checks.json |
+| 完整 test:e2e | 111 PASS／1 FAIL，112 項均實際執行；失敗為 Edge token 釋放前影格逾期，未提交；array-selection-final-full-e2e.json／array-selection-final-full-checks.json |
+| token 案例補測 | PASS，Chrome／Edge 各 1，2/2；e2e-results.json。新增等待雙手／單手 armed，取消須驗證容量、格位及 token 位置不變，再最多三次重新操作，最後必須真正 Resize／吸附提交 |
+| 合併覆蓋 | 112 個不同案例 ID 有最近通過結果；array-selection-validation.json，保留每項證據來源。不是單輪全套全綠；token 最新測試由原 5ms 改為 100ms 合成推論，**不宣稱原 5ms token 負載版本已通過** |
+| 正式 build／preview | PASS；測試後再 build，dist/test-support 不存在；原生鍵盤／摘要／節點與邊編輯／Select/Edit 按鈕通過，無 pageerror；dwell-preview-smoke.json／direct-object-edit-smoke.json |
+| 資源／原操作 | 8 項來源及 dist SHA256、git diff --check PASS；握拳位移／提交核心 SHA256 一致 |
+| 真人與效能 | 真實相機標題／捏合／握拳重測、實體雙 OS 視窗與指定筆電長時間卡頓改善 NOT RUN |
+
+公開模型與套件未變，沒有發布或 push。既有共用 chunk 約 570kB、超過 500kB 的提示仍在。tracking-soak-*.json 與一般 smoke JSON 為最近一次輸出；以下較早數字屬歷史執行紀錄，不能當成此次單輪全通過。
+
+清單原先使用節點 Label／value，重複值無法區分；改由 Array 目前 slots 產生 A1[index] (value)，按索引排序。Fixed／Dynamic 均涵蓋，交換／插入／shift／刪除／Undo 後由同一 refresh 更新，不修改 Node ID、Label、note 或手動標記。
+
+原標題採中心 24px 命中，與寬平面框及下方文字不符；尤其中心離開 viewport 後，仍可見的框／文字無法選。改用實際 billboard Mesh raycast 及快取文字範圍；實際節點圖形仍優先，可見標題文字不被格位擴大容錯區攔截，UI 遮擋仍由既有主頁路由處理。合成手勢驗證框體側邊、文字中央／邊緣及裁切標題選取容器，不開編輯、不改結構資料；真人 NOT RUN。
+
+依使用者授權，Select／Edit 合併為唯一 Select/Edit（含 FSM 初始值）；容器標題只選取，Array 格位及節點／邊進入原摘要編輯。Stack／Queue 原 Edit 的元素值編輯移入同一入口，仍不改 LIFO／FIFO、索引或拖曳規則。握拳位移／提交核心 SHA256 保持 9b54b13dc9c6dfe3d829fecf391b8402736a33a0c3d245129e6f74216ef8f3d5；本輪擴充命中範圍，不宣稱整段抓取資格區域完全無變動。
+
+初次 typecheck、81 unit / 10 files、build PASS。最終驗證以上表為準；指定筆電真實相機與長時間效能 NOT RUN，既有卡頓問題未宣稱解決。
+
+初次五項定向測試中，四項因測試的 getByLabel 精確匹配包含 select 選項文字而找不到欄位；改用既有測試通用的 combobox accessible name 後五項全部通過，沒有為此更改產品欄位名稱。
+
+第一輪全套為 108 PASS／4 FAIL，不能作為全通過。失敗包含 Chrome 負載下未選到節點、DoublyList 編輯重試讀到舊回饋，以及 Edge 握拳未提交／原選單捏合未觸發；畫面有影格逾期安全取消。原始紀錄已保存 array-selection-initial-checks.json、array-selection-initial-e2e.json。檢查發現標題 hit 每次讀取 DOM 尺寸的額外同步布局來源，改在建立／ResizeObserver 時量測尺寸快取，逐影格僅 raycast 與投影範圍計算；增加手部持續指向期間標題 getBoundingClientRect 次數為 0 的瀏覽器防退步檢查。尚不將這個來源斷言為所有影格逾期的唯一原因；產品追蹤時限、捏合與握拳核心不放寬。
+
+後續定向測試曾有 18/20、19/20 通過，均非全通過：編輯／握拳安全取消後，舊測試仍要求成功；短暫標題成功提示亦可能被下一個逾期提示覆蓋。修正測試為先等待實際 armed、僅在明確取消且結構資料未變時允許最多三次重新手勢，最後必須真正開表單／建立／移動成功。標題提示以 MutationObserver 觀察產品實際輸出紀錄，避免後續提示覆蓋，並保留容器選取、無表單、場景未變的斷言；不修改產品 DOM 來製造結果。
+
+常駐選單的握拳／Create／UI 回復複合案例採固定 100ms 合成推論，對應使用者先前回報的處理耗時，測試標記 synthetic-inference-ms；普通握拳案例與其他快速 mock 仍使用原 5ms。這不是實測 CPU 效能、不是放寬產品 watchdog；所有取消都必須驗證未提交，成功後仍核對位移、格位資料及 UI 遮擋。後續修正的 19/20 中，最後失敗點為搬動後的 Create，不能說成握拳位移失敗。
+
+完成上述修正後，當時 12 項跨瀏覽器定向測試全部 PASS（Chrome 6 + Edge 6）：標題三區域命中及無逐影格 DOM 量測、Stack／Queue 摘要、DoublyList 節點／邊、常駐選單握拳／Create／UI 回復、普通快速握拳預覽／放置／遺失回復。未將此前 18/20 或 19/20 列為全通過。
+
+第二輪全套中止前已回報 87 項 PASS，沒有報失敗，但因補查出小視窗的標題文字與索引 0 容錯範圍重疊而主動中止，不能列為全通過；已保存 array-selection-second-checks.json（只含當時完成的 typecheck／unit）。命中優先調整為：實際節點圖形 → 可見標題文字 → 格位等原容錯命中 → 標題平面框體；標題文字不再被未實際覆蓋文字的節點／格位擴大半徑攔截。新增 960×540、兩格同為 67、文字中央的案例，並保留 1280×720 框體邊緣、文字邊緣、裁切標題及普通 Array 格位編輯驗證。
+
+補小視窗後的初次格位對照為 5/6 PASS，唯一失敗是舊 pinchSlot 未等待 armed／未處理安全取消；正向格位改用既有的受限編輯重試，負向 Dynamic gap 仍實際捏合並斷言拒絕。最新六項對照全部 PASS（Chrome 3 + Edge 3）：雙解析度標題四區域、Fixed 格位編輯、Dynamic gap／append。最後完整套件重新執行，沒有把中止結果或 5/6 當成全通過。
+
+## 2026-12-12 手部監測資料累積修正（最新）
+
+修正前的 Chrome 定向測試已重現：零手結果仍有舊 hand-N，預期 0 實際 1。修正集中於監測資料生命週期：有效影格先移除上一影格的 hand-N，再寫入目前雙手；相機停止、重啟、錯誤與濾波重設亦清除。保留原平面快照格式與其他診斷欄位；不改手部識別、捏合、握拳位移／提交或物件命令。
+
+typecheck、78 unit / 9 files、初次 build PASS。新單元測試以 18,000 次模擬更新／36,000 個不同 ID 確認最多兩筆、序列化字串小於 200 字元。這是加速資料壓力測試，不是十分鐘真人相機測量。
+
+最終 typecheck、78 unit / 9 files、102 e2e（Chrome 51 + Edge 51，0 skipped / unexpected / flaky）、測試後 build、標準 preview 與 8 個來源／dist 資源 SHA256 全部 PASS。dist/test-support 已由正式 build 清除。證據 checks.json、e2e-results.json、dwell-preview-smoke.json、direct-object-edit-smoke.json；既有共用 chunk 大於 500kB 提示仍在。真實 Webcam 長時間卡頓改善與指定筆電熱／功耗／記憶體趨勢皆 **NOT RUN**。不可將合成推論延遲或軟體渲染 FPS 當成實機效能。
+
+Chrome 完整 51 項已通過。長測 136,129ms、330 個不同手部編號，最多兩筆 hand-N、錯誤筆數為 0，五秒採樣的 trackingMetrics 最大 660 UTF-8 bytes，場景不變。前 30 秒採樣平均 render FPS 11.7／proxy 129.4ms，後 30 秒 7.6／218.1ms：**資料累積已消除，但此合成相機＋SwiftShader＋Monitor 負載下仍有 FPS 下降；不能宣稱整體長時間卡頓已解決或真人 FPS 改善。** 真實 CPU 推論未包含於本長測（mock delay 固定 100ms），真實模型另由原 worker/fallback 測試涵蓋。
+
+過程中的修正前定向失敗及測試伺服器收尾中斷不計入通過；最後改用單獨啟動的專案測試伺服器執行完整套件，不改產品伺服器或全域環境。
+
+Edge 長測也通過：137,454ms、320 個不同編號，最多兩筆、錯誤筆數 0、採樣 trackingMetrics 最大 659 bytes，場景不變。前／後 30 秒採樣平均 render FPS 11.4 → 7.8，proxy 128.0 → 206.3ms。兩瀏覽器皆使用 headless SwiftShader、合成影像／landmarks、固定 100ms 假推論延遲與開啟的 Monitor；僅長測資料保留上限與功能連續性通過，**尚未證實整體卡頓改善幅度，沒有真人或相同長測條件的修正前後效能比較**。原始五秒採樣見 tracking-soak-Chrome.json／tracking-soak-Edge.json。
+
+握拳世界座標位移／preview／張手原子提交核心 SHA256 保持 9b54b13dc9c6dfe3d829fecf391b8402736a33a0c3d245129e6f74216ef8f3d5，原生 preview 的節點／邊摘要確認與鍵盤流程也通過。清理函式僅操作監測 DTO，不改 domain、手部追蹤／捏合 FSM 或物件命令。本輪新增 trackingMetrics.ts、tracking-metrics.test.ts、兩項跨瀏覽器回歸與長測；沒有調整套件、模型、推論參數、物件操作或伺服器設定。
+
+## 2026-12-12 主選單常駐與外側操作（最新）
+
+使用者新要求取代原「選單外捏合／選工具自動收合」。主選單開啟時依區域分流 UI 與場景；只有手背維持 1000ms、可信滑鼠點擊關閉／切換入口、F2 會關閉。一般 Esc 僅取消操作，關閉入口不接受停留、捏合或合成 click；F2 repeat 不重複切換。一般控制項仍保留停留／原捏合。
+
+外側可捏合編輯、Mark／Create／Move／Connect／Resize 及握拳搬動容器。UI 內不穿透，UI 內放開物件不提交，Resize 兩手須都在外側，握拳進入 UI 時取消回復。一般參數欄焦點不阻止外側抓取，抓取時清除其焦點；進行中的逐欄表單仍保護草稿，收合後沿用原暫存／版本驗證規則。
+
+依本次授權調整握拳啟用條件與 UI 交界判定，因此不再宣稱整個握拳區段的舊 06ce… 雜湊不變。修改前已擷取「世界座標位移計算 → previewMove → 張手原子提交」核心，SHA256 為 9b54b13dc9c6dfe3d829fecf391b8402736a33a0c3d245129e6f74216ef8f3d5，修改後相同；另以實際合成姿勢驗證常駐選單時的抓取／提交／回復。
+
+Chrome 七項定向測試通過：四項新增常駐／外側操作／UI 邊界案例，加上工具停留保持開啟、雙手控制交接、掌心／手背及草稿保留。舊有需完整場景的流程改成明確點擊關閉按鈕後操作，不假裝工具仍會自動關閉。
+
+最終實際結果：typecheck PASS；unit 76 tests / 8 files PASS；完整 e2e 98 tests（Chrome 49 + Edge 49，0 skipped / unexpected / flaky）PASS；build PASS，測試後再建置且 dist/test-support 不存在；8 項資源 SHA256、git diff --check PASS。證據 checks.json、e2e-results.json。
+
+標準 Vite.preview PASS：選工具及 Esc 保持選單，合成 click 不能關閉，原生滑鼠關閉與 F2 開啟正常；鍵盤表單／摘要、Tab 到 Undo、範例返回、區塊順序與無 pageerror 通過，見 dwell-preview-smoke.json 的 persistentMenuMouseAndKeyboard。原生節點／邊編輯及握拳位移／提交核心雜湊驗證通過，見 direct-object-edit-smoke.json 的 fistMoveKernelSha256。共用 Three.js chunk 約 568kB 的既有提示仍存在。
+
+真人新互動、實體雙 OS 視窗與效能仍 **NOT RUN**；合成姿勢與原生瀏覽器輸入不冒充實體手勢驗收。未更換套件、模型或 WASM，未發布或 push。
+
+## 2026-12-12 主選單全部控制項停留（最新）
+
+依使用者取消物件懸浮選單後的要求，只擴充既有主選單。DwellMenu 由僅命中 button 擴充為 button／select／input／textarea／a[href]／summary，並支援欄位 label 命中；沿用原 DwellSelector 的 1000ms、單一控制手、離開取消、觸發後鎖定、低信心／逾期取消及捏合優先。握拳及背景操作判斷不改。
+
+原生 select 仍為資料來源，DOM 選項清單僅提供手勢命中與鍵盤導航；開啟／取消不改值，選回同值不發出重設用 change，選定不同項目才同步 input／change。保留原 select 捏合輪換，包含其非 bubbling change 的捕捉同步。選項 Escape 不傳到表單或主選單；關閉、捲動、來源失效時取消進度／清單。輸入框聚焦，checkbox 沿用原切換，summary 原生展開，連結若受阻則聚焦供 Enter 開啟；file 僅聚焦並提示 Enter，不合成可信使用者啟動或假造系統選檔成功。
+
+七項 Chrome 定向合成手勢 e2e 通過：分類與種類及同值保留、取消／停用／方向鍵、原捏合同步、文字／數字／checkbox、表單 select 與摘要、summary／受阻連結、檔案聚焦後可信 Enter 發出 chooser 事件。初測兩個表單定位錯誤（精確 label 包含 option 文字、將建立欄位誤寫為格位編輯欄名）已修正測試定位，未改正式欄位名稱。
+
+| 最終實際檢查 | 結果／證據 |
+|---|---|
+| typecheck | PASS，exit 0 |
+| unit | PASS，76 tests / 8 files |
+| 完整 test:e2e | PASS，90 tests：Chrome 45 + Edge 45；0 skipped / unexpected / flaky，包含七項新增案例各跑兩個瀏覽器 |
+| build | PASS；測試後再建置，dist/test-support 不存在 |
+| 資源 SHA256 | PASS，8 項來源／dist 一致 |
+| 標準 Vite.preview | PASS，原生鍵盤／滑鼠表單、摘要／確認／取消、Tab 到 Undo、區塊順序、進度圈圖層與 pointer-events、原生控制項保留、無 pageerror |
+| 原編輯與握拳區段 | PASS，原生節點／邊編輯 smoke、ID 保留與摘要前不提交；握拳區段 SHA256 仍為 06ce379f4ea4d6ec56dcd01bd85da3b03bfa5f1fb4d51d2c560dcdbdcb4697c0 |
+| git diff --check | PASS |
+
+證據 checks.json、e2e-results.json、dwell-preview-smoke.json、direct-object-edit-smoke.json。已檢視 dwell-select-mock.png：選項在主選單範圍內，原選項值與勾選可見，骨架在清單上方；截圖明示 MOCK，不代表真人相機。系統選檔測試只驗證瀏覽器 filechooser 事件並以空檔案列表取消，未宣稱實體 OS 視窗已人工驗收。Three.js 共用 chunk 約 568kB 的既有建置提示仍存在。
+
+真人新控制項、實體 OS 選檔視窗、筆電效能及雙 OS 視窗仍 **NOT RUN**。未新增套件、模型、外部 API 或常駐後端，未發布或 push；未實作已取消的物件懸浮選單。
+
+## 2026-12-12 選單區塊順序（最新）
+
+依使用者確認，維持一份單欄選單，上下順序為容器 → 手勢工具 → 物件操作 → 容器清單／選取 → 輸入與確認；手勢工具改編號 02，輸入與確認改為 03。原操作平面、inspector、教學及監控連結保留；追蹤／濾波與場景移至最底部。
+
+以 append 移動既有 DOM 控制項，不重建按鈕，保留按鈕回呼、命令與手勢判斷；實際 DOM 與鍵盤 Tab 順序一致。標準 Vite.preview 核對全部八個 panel 的實際順序並檢視操作區／底部設定畫面。真人手勢／實體雙視窗／指定筆電效能仍 NOT RUN。
+
+首次全套回歸 74/76 通過，Chrome／Edge 的純鍵盤 Undo 案例均揭露原 Tab 焦點循環漏列 summary：場景移到 inspector 後方後，Tab 走到容器摘要會因不在 available 清單而跳回選單開頭，無法到達底部 Undo。已將原生可聚焦 summary 納入 Tab 循環，不改捏合／停留／握拳判定。原始證據 menu-order-initial-checks.json／menu-order-initial-e2e.json；既有鍵盤案例維持原斷言，另在標準 preview 檢查從摘要以 Tab 到達 Undo。
+
+最終實際結果：typecheck PASS；unit 76 tests / 8 files PASS；完整 e2e 76 tests（Chrome 38 + Edge 38，0 skipped / unexpected / flaky）PASS；build PASS，測試後再建置且 dist/test-support 不存在；8 項資源 SHA256 與 git diff --check PASS。證據 checks.json、e2e-results.json。
+
+標準 Vite.preview PASS：八個 panel 的實際 DOM 順序符合要求，從 inspector 摘要以 Tab 可到達 Undo；原生鍵盤建立、摘要確認、範例返回均通過且無 pageerror，見 dwell-preview-smoke.json。已檢視 menu-operations-preview.png、menu-settings-preview.png，確認單欄與底部設定。原生節點／邊編輯 smoke 與握拳區段雜湊檢查通過，原捏合、停留與握拳操作程式保持原樣。Three.js 共用 chunk 約 567kB 的既有建置提示仍存在，未宣稱真人辨識／效能通過；未更換套件或模型、未發布或 push。
+
+## 2026-12-12 預設範例返回選單（最新）
+
+原因：預設範例以 review=true 啟動，step 指向摘要；原本返回函式一律 step--，因此逐一返回所有資料欄位。現在保留範例預覽身分，摘要按「返回選單（Esc）」或 Esc 直接取消整份預覽，清除 draft／輸入控制／確認狀態、還原正式場景、隱藏表單並將焦點回到選單建立按鈕。沒有派送建立或撤銷命令。
+
+保留明確「編輯範例資料」入口，帶入範例內容從第一欄修改；自訂流程仍逐欄返回並保留值。新增原生瀏覽器回歸確認：按鈕與 Esc、選單收合／恢復、既有 inspector 與容器數不變、預覽圖像清除、自訂返回保留輸入；既有範例 BinaryTree 連接埠驗證改由明確編輯入口進入。
+
+最終實際結果：typecheck PASS；unit 76 tests / 8 files PASS；完整 e2e 76 tests（Chrome 38 + Edge 38，0 skipped / unexpected / flaky）PASS；build PASS，測試後再次建置且 dist/test-support 不存在；8 項資源 SHA256、git diff --check 均 PASS。證據 checks.json、e2e-results.json。
+
+標準 Vite.preview 原生鍵盤／滑鼠額外驗證返回按鈕與 Esc 都立即退出、清除預覽、不修改既有 inspector、恢復選單焦點；dwell-preview-smoke.json 的 presetButtonAndEscapeReturn=PASS，無 pageerror。原生節點／邊編輯與握拳區段雜湊 smoke 亦通過。Three.js 共用 chunk 約 567kB 的既有建置提示仍存在。
+
+真人返回手勢仍 **NOT RUN**。原捏合、停留與握拳拖曳程式未修改，未更換相依套件或模型，未發布或 push。
+
+## 2026-12-12 食指停留選單（最新）
+
+依使用者確認的 1A／2B 及 1A／2A：選單內所有可用按鈕以食指指尖停留 1000ms 觸發一次，進度圈跟隨指尖，移開立即取消；先進入有效按鈕的手持有唯一控制權，同時進入以穩定手 ID 排序。控制手換按鈕保留控制權並重算進度，另一手接替不得繼承時間。
+
+觸發後、表單換頁後或捏合結束後，必須離開原範圍才能重新操作；新確認按鈕若出現在另一隻等待手下方，也納入移開重選保護。刪除／清空仍經既有摘要確認，可重新停留、Enter 或捏合套用。只有選單按鈕納入，背景結構及輸入框不會自動被操作。捲動、內容／尺寸變動、失去焦點、追蹤遺失／歧義及逾期會取消；動畫／捲動後等待 250ms 穩定。停留時間完全依實際接收的有效影格，不以計時器補出追蹤或觸發。
+
+原捏合流程與定位不變，偵測捏合時取消停留；抓取／連接／Resize 中暫停停留。握拳操作區段 SHA256 保持 `06ce379f4ea4d6ec56dcd01bd85da3b03bfa5f1fb4d51d2c560dcdbdcb4697c0`。沒有新增套件或外部服務。
+
+首次完整回歸 72/74 通過，兩個瀏覽器均在同一新案例失敗：捏合前未完成張手武裝，或途中影格間隔逾期導致重新武裝。測試改為確認 armed，遇明確安全取消最多重新張手三次並記錄 annotation，不改正式門檻。後續亦發現該合成測試將食指與捏合中點混用：放開時指尖實際已離開狹窄按鈕，移回後再次停留屬合法的新操作。已調整測試座標，確保兩種定位都留在原按鈕內，再驗證不重複觸發。原始完整回歸證據保留 dwell-initial-checks.json／dwell-initial-e2e.json。此前初測少送出一個 FixedArray 空格欄位的 Enter 也已修正。未以測試重試或座標修正冒充真人成功率。
+
+新增單元測試涵蓋 999／1000ms、區域內移動與移開、替代按鈕防連按、雙手先後／同時及交接、控制手換按鈕、捏合／忙碌取消、追蹤無效／遺失／逾期／逆序，以及等待手下新確認按鈕保護。新 e2e 七項／瀏覽器：建立與防連按、工具及停用按鈕、逐欄與摘要、刪除確認、捏合互斥、雙手控制、捲動及遲到影格取消。
+
+第二次完整回歸 73/74 通過：新增七項在 Chrome／Edge 全部通過。剩餘原 Array 跨索引取消案例，實際先發生有效影格不連續並安全取消，沒有開表單或改錯格，但原測試只接受「同一索引」訊息而失敗。已接受這兩種合法取消原因，保留原本無表單、目標格未改變等狀態斷言；不改正式影格規則。證據 dwell-second-checks.json／dwell-second-e2e.json。停留時只突出目前計時按鈕的樣式亦加入實際 computed-style 單一高亮檢查。
+
+| 最終實際檢查 | 結果／證據 |
+|---|---|
+| typecheck | PASS，完整回歸及追加防護後均 exit 0 |
+| unit | PASS，最終 76 tests / 8 files；dwell-final-unit.txt |
+| 完整 test:e2e | PASS，74 tests：Chrome 37 + Edge 37，0 skipped / unexpected / flaky；checks.json／e2e-results.json |
+| 停留模組追加複測 | PASS，14 tests：Chrome 7 + Edge 7；dwell-final-e2e.txt |
+| build | PASS，最後再次建置；dist/test-support 不存在 |
+| check-assets | PASS，8 項來源／dist SHA256 一致 |
+| 標準 Vite.preview | PASS，圈層級 140 > 骨架 120、pointer-events=none、未開相機時圈隱藏、69 個初始選單按鈕共用原 action、原生鍵盤摘要與確認、無 pageerror；dwell-preview-smoke.json |
+| 原編輯備援與握拳區段 | PASS，原生節點／邊編輯 smoke 與原 ID／摘要確認；握拳區段雜湊相同，direct-object-edit-smoke.json |
+| git diff --check | PASS |
+
+驗證順序：完整 74 項回歸完成後，額外限制「只有有效追蹤的離開才能解除防連按鎖定」，避免低信心指尖跳出範圍後錯誤重新觸發。此單一控制器條件追加後，重跑完整 76 項 unit、typecheck／build，以及受影響停留模組 Chrome／Edge 各 7 項；建立案例實際注入低信心位置跳出、恢復後保持原按鈕，確認不會重複建立，最後有效移開再進入才可建立第二個容器。未宣稱在這個追加條件後重跑整套 74 項。
+
+已檢視 dwell-menu-mock.png：進度圈可見、停留按鈕僅一個黃色高亮（亦以 computed-style 驗證）、骨架在選單上方。截圖明示 MOCK CAMERA / LANDMARKS，不是實際相機成果。Three.js 共用 chunk 約 567kB 的既有建置提示仍存在。真人停留、與原手勢交互的實機重測、指定筆電效能、真實雙 OS 視窗仍 **NOT RUN**；未更換套件、模型、WASM，未發布或 push。
+
+## 2026-12-10 Select 直接編輯 Linked List／Tree／Graph（最新）
+
+八種結構在 Select 下對原節點／邊捏合放開，開啟既有 ActionForm；節點依序輸入值、Label、備註，邊依序輸入 Label、備註。逐欄 Enter，摘要再 Enter 套用。既有值、ID、端點在摘要階段不改；BST 值套用仍遵守原 Domain 重插及整數／不重複驗證。跨物件放開取消，追蹤遺失後可重新張手恢復。Array、明確工具模式及握拳拖曳不改語義。
+
+首次完整執行為 55/60 通過：四項新正向案例因軟體 WebGL 下影格不連續而安全取消，一項新案例的預設範例滑鼠點擊遇到選單捲動／動畫邊界。原始失敗證據保留 direct-edit-initial-checks.json／direct-edit-initial-e2e.json。修正測試的預設入口為原生鍵盤啟動；正向捏合遇到安全取消時，明確記錄 gesture-cancel-retry annotation 並最多重新張手三次，不改正式程式的逾時規則、不直接派送命令。這不代表一次捏合成功率或真人效能已通過。
+
+標準 Vite.preview 原生 UI smoke 已實際完成節點／邊兩種編輯，檢查摘要前資料不變、套用後原 ID 保留及無 pageerror；證據 direct-object-edit-smoke.json，已檢視 direct-object-edit-preview.png。未啟動真實相機，此項不代表真人捏合驗收。
+
+握拳操作區段 SHA256 仍為 `06ce379f4ea4d6ec56dcd01bd85da3b03bfa5f1fb4d51d2c560dcdbdcb4697c0`，與修改前相同；使用者先前實際成功的握拳操作未被改寫。真人新節點／邊捏合、指定筆電效能及兩個 OS 視窗仍 **NOT RUN**；原有未完成 SDD MUST 仍見文末。
+
+| 最終實際命令／檢查 | 結果 |
+|---|---|
+| typecheck | PASS，exit 0 |
+| test | PASS，65 tests / 7 files |
+| test:e2e | PASS，60 tests（Chrome 30 + Edge 30），0 skipped / unexpected / flaky；本次 gesture-cancel-retry annotation 為 0 |
+| build | PASS；e2e 後再建置，排除 dist/test-support |
+| check-assets | PASS，8 項來源／dist SHA256 一致 |
+| Vite.preview 原生 UI | PASS，節點／邊摘要與套用、ID 保留、握拳區段雜湊及無 pageerror |
+| git diff --check | PASS |
+
+最終證據為 checks.json、e2e-results.json、direct-object-edit-smoke.json。Three.js 共用 chunk 約 567kB 的既有建置提示仍存在；未以指定筆電測量載入／效能。
+
 ## 2026-12-10 相機快捷鍵、Array 格位編輯及 2D 圖像（最新）
 
 完成使用者採用的方案 2：Ctrl＋Alt＋C 啟動相機、Ctrl＋Alt＋X 停止，與原按鈕共用處理；避免重複啟動，停止後舊請求的遲到結果不會停止新相機。表單內可使用並保留草稿，組字／repeat 事件保持安全處理。

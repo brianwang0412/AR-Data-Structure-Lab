@@ -12,7 +12,7 @@ export class GestureFSM {
   constructor(public staleAfter = 150) {}
   phase: Phase = 'Idle';
   target: string | null = null;
-  mode = 'Select';
+  mode = 'Select/Edit';
   lastFrame = 0;
   private suspendedAt = 0;
   private epoch = 0;

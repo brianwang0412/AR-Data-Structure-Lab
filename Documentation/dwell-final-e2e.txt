@@ -1,0 +1,23 @@
+
+> ar-data-structure-lab@1.0.0 test:e2e
+> node scripts/prepare-e2e.mjs && playwright test --grep MOCK dwell --reporter=list
+
+
+Running 14 tests using 1 worker
+
+  ok  1 [Chrome] › tests\e2e\gesture.spec.ts:232:1 › explicit MOCK dwell: index-tip progress cancels on exit and creates exactly once while held (10.0s)
+  ok  2 [Chrome] › tests\e2e\gesture.spec.ts:278:1 › explicit MOCK dwell: tool switch closes menu and disabled buttons never count (5.2s)
+  ok  3 [Chrome] › tests\e2e\gesture.spec.ts:298:1 › explicit MOCK dwell: all form buttons work; replacement next button requires leaving (9.7s)
+  ok  4 [Chrome] › tests\e2e\gesture.spec.ts:330:1 › explicit MOCK dwell: Delete container requires a fresh dwell on summary confirmation (7.2s)
+  ok  5 [Chrome] › tests\e2e\gesture.spec.ts:357:1 › explicit MOCK dwell: pinch cancels progress, release selects once and stays blocked until exit (4.1s)
+  ok  6 [Chrome] › tests\e2e\gesture.spec.ts:394:1 › explicit MOCK dwell: first hand owns the only ring; waiting hand starts fresh on takeover (3.6s)
+  ok  7 [Chrome] › tests\e2e\gesture.spec.ts:425:1 › explicit MOCK dwell: scroll and lost tracking cancel progress without submitting (3.1s)
+  ok  8 [Edge] › tests\e2e\gesture.spec.ts:232:1 › explicit MOCK dwell: index-tip progress cancels on exit and creates exactly once while held (9.7s)
+  ok  9 [Edge] › tests\e2e\gesture.spec.ts:278:1 › explicit MOCK dwell: tool switch closes menu and disabled buttons never count (5.2s)
+  ok 10 [Edge] › tests\e2e\gesture.spec.ts:298:1 › explicit MOCK dwell: all form buttons work; replacement next button requires leaving (9.7s)
+  ok 11 [Edge] › tests\e2e\gesture.spec.ts:330:1 › explicit MOCK dwell: Delete container requires a fresh dwell on summary confirmation (7.4s)
+  ok 12 [Edge] › tests\e2e\gesture.spec.ts:357:1 › explicit MOCK dwell: pinch cancels progress, release selects once and stays blocked until exit (4.3s)
+  ok 13 [Edge] › tests\e2e\gesture.spec.ts:394:1 › explicit MOCK dwell: first hand owns the only ring; waiting hand starts fresh on takeover (3.7s)
+  ok 14 [Edge] › tests\e2e\gesture.spec.ts:425:1 › explicit MOCK dwell: scroll and lost tracking cancel progress without submitting (3.1s)
+
+  14 passed (1.5m)

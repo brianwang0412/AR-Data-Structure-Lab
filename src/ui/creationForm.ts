@@ -233,11 +233,13 @@ export class CreationForm {
   private error = el('p', '', 'form-error');
   private control: HTMLInputElement | HTMLSelectElement | null = null;
   private confirmation = false;
+  private presetReview = false;
   active = false;
   constructor(
     private store: Store,
     private showPreview: (scene: Scene | null) => void,
     private report: (message: string, error?: boolean) => void,
+    private onCancel: () => void = () => {},
   ) {
     this.host.hidden = true;
     this.host.addEventListener('keydown', (e) => {
@@ -257,6 +259,7 @@ export class CreationForm {
   start(kind: StructureKind, initial: Record<string, string> = {}, review = false) {
     this.kind = kind;
     this.data = { ...initial };
+    this.presetReview = review;
     this.step = review ? creationSteps(kind, this.data).length : 0;
     this.active = true;
     this.host.hidden = false;
@@ -280,10 +283,15 @@ export class CreationForm {
   private back() {
     this.save();
     this.showPreview(null);
-    if (this.step > 0) this.step--;
+    if (!this.presetReview && this.step > 0) this.step--;
     else {
       this.active = false;
       this.host.hidden = true;
+      this.draft = null;
+      this.control = null;
+      this.confirmation = false;
+      this.report(this.presetReview ? '已取消預設範例預覽，尚未建立容器。' : '已取消建立。');
+      this.onCancel();
       return;
     }
     this.render();
@@ -320,7 +328,12 @@ export class CreationForm {
     this.error = el('p', '', 'form-error');
     this.error.setAttribute('role', 'alert');
     this.host.replaceChildren(
-      el('h2', `自訂 ${this.kind} · 第 ${this.step + 1}／${steps.length + 1} 步`),
+      el(
+        'h2',
+        this.presetReview
+          ? `預設範例 ${this.kind} · 預覽`
+          : `自訂 ${this.kind} · 第 ${this.step + 1}／${steps.length + 1} 步`,
+      ),
     );
     const s = steps[this.step];
     if (s) {
@@ -358,7 +371,17 @@ export class CreationForm {
         this.error.textContent = String(e);
         this.host.append(this.error);
       }
+      if (this.presetReview)
+        this.host.append(
+          button('編輯範例資料', () => {
+            this.presetReview = false;
+            this.step = 0;
+            this.render();
+          }),
+        );
     }
-    this.host.append(button('返回上一步（Esc）', () => this.back()));
+    this.host.append(
+      button(this.presetReview ? '返回選單（Esc）' : '返回上一步（Esc）', () => this.back()),
+    );
   }
 }

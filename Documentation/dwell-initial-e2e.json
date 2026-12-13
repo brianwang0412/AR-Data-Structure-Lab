@@ -1,0 +1,2866 @@
+{
+  "config": {
+    "configFile": "D:\\Image Processing\\Final Project\\playwright.config.ts",
+    "rootDir": "D:/Image Processing/Final Project/tests/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "Documentation/e2e-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "D:/Image Processing/Final Project/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Chrome",
+        "name": "Chrome",
+        "testDir": "D:/Image Processing/Final Project/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "D:/Image Processing/Final Project/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Edge",
+        "name": "Edge",
+        "testDir": "D:/Image Processing/Final Project/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node scripts/serve-dist.mjs",
+      "url": "http://127.0.0.1:4173/ar-lab/",
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "app.spec.ts",
+      "file": "app.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T21 subpath multi-page and all local assets load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1635,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:40:55.687Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-fd998d1872287bc6c3a5",
+          "file": "app.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "T03/T22 two pages match snapshots and isolated sessions, monitor requests no camera",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5239,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:40:59.139Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-b78be2f740b18ce407ea",
+          "file": "app.spec.ts",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "T23 safe HTML labels and atomic occupied slot rejection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1914,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:41:04.398Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-d9804a60b7cfb3d71115",
+          "file": "app.spec.ts",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "T22 camera permission denial is visible and retry is available",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 578,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:41:06.330Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-59cc7ce7e33b00adb4bd",
+          "file": "app.spec.ts",
+          "line": 82,
+          "column": 1
+        },
+        {
+          "title": "T22 popup block shows manual link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 729,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:41:06.925Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-c55f90ee73fd9f67f6c2",
+          "file": "app.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "model CPU/WASM + OpenCV run on synthetic blank frame; explicitly NOT webcam acceptance",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1866,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:41:07.683Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "opencv-api.json",
+                      "contentType": "application/json",
+                      "body": "eyJoYW5kcyI6MCwib3BlbmN2Ijp0cnVlLCJjbGFoZSI6dHJ1ZX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-edd90ee0b03b4c070d4c",
+          "file": "app.spec.ts",
+          "line": 115,
+          "column": 1
+        },
+        {
+          "title": "T21 subpath multi-page and all local assets load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1845,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:43:58.979Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-eb68194c913a03f5f6fc",
+          "file": "app.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "T03/T22 two pages match snapshots and isolated sessions, monitor requests no camera",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4361,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:44:02.686Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-d27593215a5d6f823349",
+          "file": "app.spec.ts",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "T23 safe HTML labels and atomic occupied slot rejection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2063,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:44:07.072Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-b1d6b1723cd2236e879c",
+          "file": "app.spec.ts",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "T22 camera permission denial is visible and retry is available",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 601,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:44:09.152Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-2df3553584bd1275605d",
+          "file": "app.spec.ts",
+          "line": 82,
+          "column": 1
+        },
+        {
+          "title": "T22 popup block shows manual link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 890,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:44:09.772Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-948d3e7a007754d11cda",
+          "file": "app.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "model CPU/WASM + OpenCV run on synthetic blank frame; explicitly NOT webcam acceptance",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2069,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:44:10.681Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "opencv-api.json",
+                      "contentType": "application/json",
+                      "body": "eyJoYW5kcyI6MCwib3BlbmN2Ijp0cnVlLCJjbGFoZSI6dHJ1ZX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c31ff144dc4fee3acd0a-ee8d3d2f09c811276697",
+          "file": "app.spec.ts",
+          "line": 115,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "fallback.spec.ts",
+      "file": "fallback.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "explicit synthetic camera: worker initialization failure uses real throttled main-thread CPU fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5330,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:41:09.605Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0d319ffc9801079ff6c-811db2491fc07f8c3519",
+          "file": "fallback.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "explicit synthetic camera: worker initialization failure uses real throttled main-thread CPU fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5604,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:44:12.793Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0d319ffc9801079ff6c-a14f09f9ffdde14d1d29",
+          "file": "fallback.spec.ts",
+          "line": 2,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "gesture.spec.ts",
+      "file": "gesture.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "explicit MOCK dwell: index-tip progress cancels on exit and creates exactly once while held",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8888,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:41:15.004Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-bc91d1477e4582fd82dd",
+          "file": "gesture.spec.ts",
+          "line": 231,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK dwell: tool switch closes menu and disabled buttons never count",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5520,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:41:23.914Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-7f83b4069ee395a7ccb9",
+          "file": "gesture.spec.ts",
+          "line": 263,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK dwell: all form buttons work; replacement next button requires leaving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10443,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:41:29.455Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-8fa769a78a2f0d90f5cb",
+          "file": "gesture.spec.ts",
+          "line": 283,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK dwell: Delete container requires a fresh dwell on summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7421,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:41:39.916Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-6aa047fea00f2a24e076",
+          "file": "gesture.spec.ts",
+          "line": 315,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK dwell: pinch cancels progress, release selects once and stays blocked until exit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8120,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('summary')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('summary')\u001b[22m\n\u001b[2m    9 × locator resolved to 0 elements\u001b[22m\n\u001b[2m      - unexpected value \"0\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('summary')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('summary')\u001b[22m\n\u001b[2m    9 × locator resolved to 0 elements\u001b[22m\n\u001b[2m      - unexpected value \"0\"\u001b[22m\n\n    at D:\\Image Processing\\Final Project\\tests\\e2e\\gesture.spec.ts:276:41",
+                    "location": {
+                      "file": "D:\\Image Processing\\Final Project\\tests\\e2e\\gesture.spec.ts",
+                      "column": 41,
+                      "line": 276
+                    },
+                    "snippet": "  274 |   await hand(page, p.x, p.y, true);\n  275 |   await hand(page, p.x, p.y, false);\n> 276 |   await expect(page.locator('summary')).toHaveCount(1);\n      |                                         ^\n  277 |   await indexHands(page, [p]);\n  278 |   await page.waitForTimeout(1400);\n  279 |   await expect(page.locator('summary')).toHaveCount(1);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Image Processing\\Final Project\\tests\\e2e\\gesture.spec.ts",
+                        "column": 41,
+                        "line": 276
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('summary')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('summary')\u001b[22m\n\u001b[2m    9 × locator resolved to 0 elements\u001b[22m\n\u001b[2m      - unexpected value \"0\"\u001b[22m\n\n\n  274 |   await hand(page, p.x, p.y, true);\n  275 |   await hand(page, p.x, p.y, false);\n> 276 |   await expect(page.locator('summary')).toHaveCount(1);\n      |                                         ^\n  277 |   await indexHands(page, [p]);\n  278 |   await page.waitForTimeout(1400);\n  279 |   await expect(page.locator('summary')).toHaveCount(1);\n    at D:\\Image Processing\\Final Project\\tests\\e2e\\gesture.spec.ts:276:41"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:41:47.359Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Image Processing\\Final Project\\test-results\\gesture-explicit-MOCK-dwel-4ff5b-nd-stays-blocked-until-exit-Chrome\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Image Processing\\Final Project\\tests\\e2e\\gesture.spec.ts",
+                    "column": 41,
+                    "line": 276
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-69b181fdcf8b73ab6a04",
+          "file": "gesture.spec.ts",
+          "line": 342,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK dwell: first hand owns the only ring; waiting hand starts fresh on takeover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4845,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:41:58.670Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-0d12a42d5d27c6f1bc30",
+          "file": "gesture.spec.ts",
+          "line": 362,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK dwell: scroll and lost tracking cancel progress without submitting",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3353,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:42:04.585Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-fb19d2aa915f8288a1da",
+          "file": "gesture.spec.ts",
+          "line": 393,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: Select node edit cancels cross-target release and recovers after tracking loss",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5594,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:42:07.959Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-52bc25d39e5415375a3d",
+          "file": "gesture.spec.ts",
+          "line": 432,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: Select edits SinglyList edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "gesture-cancel-retry",
+                  "description": "已鎖定邊。在同一個物件上放開兩指以編輯。"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4923,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:42:13.576Z",
+                  "annotations": [
+                    {
+                      "type": "gesture-cancel-retry",
+                      "description": "已鎖定邊。在同一個物件上放開兩指以編輯。"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-6d12f4eb25734883cf75",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: Select edits DoublyList edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "gesture-cancel-retry",
+                  "description": "選取因等待影格逾時而取消；追蹤恢復後，張開兩指即可重新選取。"
+                },
+                {
+                  "type": "gesture-cancel-retry",
+                  "description": "已鎖定節點。在同一個物件上放開兩指以編輯。"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7189,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:42:18.520Z",
+                  "annotations": [
+                    {
+                      "type": "gesture-cancel-retry",
+                      "description": "選取因等待影格逾時而取消；追蹤恢復後，張開兩指即可重新選取。"
+                    },
+                    {
+                      "type": "gesture-cancel-retry",
+                      "description": "已鎖定節點。在同一個物件上放開兩指以編輯。"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-0fbc1dc0c786df265ac9",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: Select edits CircularList edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "gesture-cancel-retry",
+                  "description": "選取因等待影格逾時而取消；追蹤恢復後，張開兩指即可重新選取。"
+                },
+                {
+                  "type": "gesture-cancel-retry",
+                  "description": "選取因等待影格逾時而取消；追蹤恢復後，張開兩指即可重新選取。"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7527,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:42:25.725Z",
+                  "annotations": [
+                    {
+                      "type": "gesture-cancel-retry",
+                      "description": "選取因等待影格逾時而取消；追蹤恢復後，張開兩指即可重新選取。"
+                    },
+                    {
+                      "type": "gesture-cancel-retry",
+                      "description": "選取因等待影格逾時而取消；追蹤恢復後，張開兩指即可重新選取。"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-4340c8bec7d6bb7f5592",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: Select edits GeneralTree edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4219,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:42:33.270Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-c69ce92d9f6f984c5a96",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: Select edits BinaryTree edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3994,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:42:37.507Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-de8381d126264c8beafd",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: Select edits BST edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3898,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:42:41.518Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-0c38bb2ed05be1adde03",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: Select edits UndirectedGraph edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "gesture-cancel-retry",
+                  "description": "選取因等待影格逾時而取消；追蹤恢復後，張開兩指即可重新選取。"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4952,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:42:45.430Z",
+                  "annotations": [
+                    {
+                      "type": "gesture-cancel-retry",
+                      "description": "選取因等待影格逾時而取消；追蹤恢復後，張開兩指即可重新選取。"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-1cc84f0b999c360d0bee",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: Select edits DirectedGraph edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "gesture-cancel-retry",
+                  "description": "選取因等待影格逾時而取消；追蹤恢復後，張開兩指即可重新選取。"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4998,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:42:50.396Z",
+                  "annotations": [
+                    {
+                      "type": "gesture-cancel-retry",
+                      "description": "選取因等待影格逾時而取消；追蹤恢復後，張開兩指即可重新選取。"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-af0a7795cd41eb5e27ab",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: direct fixed Array pinch edits the locked index with summary, cancel, and identity preservation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4453,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:42:55.407Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-19e15c78b5df02a23e7d",
+          "file": "gesture.spec.ts",
+          "line": 598,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: direct Dynamic Array pinch refuses gaps and appends only at size",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3480,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:42:59.870Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-5edb1b09b9fa245958c1",
+          "file": "gesture.spec.ts",
+          "line": 694,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: direct Array edit can rearm after a delayed result without opening or committing a stale editor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3360,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:43:03.362Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-d827b0761b27671c7f58",
+          "file": "gesture.spec.ts",
+          "line": 730,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: camera shortcuts work inside forms, stop tracks, ignore repeat, and preserve drafts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1918,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:43:06.736Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-052844e15c4f9261bd86",
+          "file": "gesture.spec.ts",
+          "line": 764,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: stopping a pending camera start cannot let its late rejection stop a newer start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2228,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:43:08.673Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-6324df15bd9b34924d58",
+          "file": "gesture.spec.ts",
+          "line": 799,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: UI pinch recovers after a late result, then selects after PINCH to unknown release",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3406,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:43:10.920Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-c5cb1dd18170266cf3c4",
+          "file": "gesture.spec.ts",
+          "line": 826,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: gesture UI priority commits exactly once, loss cancels drag",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6724,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:43:14.356Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-58b7100a0fbb7326d59c",
+          "file": "gesture.spec.ts",
+          "line": 889,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: one-second palm/back menu, top-layer bounds, close while typing preserves draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7547,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:43:21.110Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-85b874810e03c2ecb803",
+          "file": "gesture.spec.ts",
+          "line": 978,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: fist moves the whole structure as preview; valid open commits once; loss rolls back",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4137,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:43:28.676Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-a562b6d43b54d416bbdc",
+          "file": "gesture.spec.ts",
+          "line": 1029,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: 100ms inference results sustain Resize; loss still cancels without committing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4296,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:43:32.826Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-a44dcca473f91c3f2f6f",
+          "file": "gesture.spec.ts",
+          "line": 1119,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: dual-hand resize preview, both releases commit; token snap only commits on release",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8364,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:43:37.137Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-3588f59b4c579380e5be",
+          "file": "gesture.spec.ts",
+          "line": 1170,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK dwell: index-tip progress cancels on exit and creates exactly once while held",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8227,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:44:18.463Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-47b7e2fcd75c98d92a3e",
+          "file": "gesture.spec.ts",
+          "line": 231,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK dwell: tool switch closes menu and disabled buttons never count",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5604,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:44:26.722Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-271218e464fa5affe3a0",
+          "file": "gesture.spec.ts",
+          "line": 263,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK dwell: all form buttons work; replacement next button requires leaving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10477,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:44:32.352Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-af2f3c25d3e0bc938ad2",
+          "file": "gesture.spec.ts",
+          "line": 283,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK dwell: Delete container requires a fresh dwell on summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7473,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:44:42.861Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-ba45368958f31e399afb",
+          "file": "gesture.spec.ts",
+          "line": 315,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK dwell: pinch cancels progress, release selects once and stays blocked until exit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7748,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('summary')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('summary')\u001b[22m\n\u001b[2m    9 × locator resolved to 0 elements\u001b[22m\n\u001b[2m      - unexpected value \"0\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('summary')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('summary')\u001b[22m\n\u001b[2m    9 × locator resolved to 0 elements\u001b[22m\n\u001b[2m      - unexpected value \"0\"\u001b[22m\n\n    at D:\\Image Processing\\Final Project\\tests\\e2e\\gesture.spec.ts:276:41",
+                    "location": {
+                      "file": "D:\\Image Processing\\Final Project\\tests\\e2e\\gesture.spec.ts",
+                      "column": 41,
+                      "line": 276
+                    },
+                    "snippet": "  274 |   await hand(page, p.x, p.y, true);\n  275 |   await hand(page, p.x, p.y, false);\n> 276 |   await expect(page.locator('summary')).toHaveCount(1);\n      |                                         ^\n  277 |   await indexHands(page, [p]);\n  278 |   await page.waitForTimeout(1400);\n  279 |   await expect(page.locator('summary')).toHaveCount(1);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Image Processing\\Final Project\\tests\\e2e\\gesture.spec.ts",
+                        "column": 41,
+                        "line": 276
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('summary')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('summary')\u001b[22m\n\u001b[2m    9 × locator resolved to 0 elements\u001b[22m\n\u001b[2m      - unexpected value \"0\"\u001b[22m\n\n\n  274 |   await hand(page, p.x, p.y, true);\n  275 |   await hand(page, p.x, p.y, false);\n> 276 |   await expect(page.locator('summary')).toHaveCount(1);\n      |                                         ^\n  277 |   await indexHands(page, [p]);\n  278 |   await page.waitForTimeout(1400);\n  279 |   await expect(page.locator('summary')).toHaveCount(1);\n    at D:\\Image Processing\\Final Project\\tests\\e2e\\gesture.spec.ts:276:41"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:44:50.351Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Image Processing\\Final Project\\test-results\\gesture-explicit-MOCK-dwel-4ff5b-nd-stays-blocked-until-exit-Edge\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Image Processing\\Final Project\\tests\\e2e\\gesture.spec.ts",
+                    "column": 41,
+                    "line": 276
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-49b5ffef393743835f3f",
+          "file": "gesture.spec.ts",
+          "line": 342,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK dwell: first hand owns the only ring; waiting hand starts fresh on takeover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4581,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:45:00.198Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-96391c3da11fad54d381",
+          "file": "gesture.spec.ts",
+          "line": 362,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK dwell: scroll and lost tracking cancel progress without submitting",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3670,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:45:05.707Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-1e2af3c6bd10dad1d349",
+          "file": "gesture.spec.ts",
+          "line": 393,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: Select node edit cancels cross-target release and recovers after tracking loss",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5382,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:45:09.397Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-dcb85cbffc2e5d8249ab",
+          "file": "gesture.spec.ts",
+          "line": 432,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: Select edits SinglyList edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "gesture-cancel-retry",
+                  "description": "已鎖定邊。在同一個物件上放開兩指以編輯。"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5849,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:45:14.795Z",
+                  "annotations": [
+                    {
+                      "type": "gesture-cancel-retry",
+                      "description": "已鎖定邊。在同一個物件上放開兩指以編輯。"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-f71959c983f58ad494f2",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: Select edits DoublyList edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "gesture-cancel-retry",
+                  "description": "已鎖定邊。在同一個物件上放開兩指以編輯。"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6154,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:45:20.666Z",
+                  "annotations": [
+                    {
+                      "type": "gesture-cancel-retry",
+                      "description": "已鎖定邊。在同一個物件上放開兩指以編輯。"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-0c3447985b8806fb235d",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: Select edits CircularList edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "gesture-cancel-retry",
+                  "description": "已鎖定邊。在同一個物件上放開兩指以編輯。"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5992,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:45:26.838Z",
+                  "annotations": [
+                    {
+                      "type": "gesture-cancel-retry",
+                      "description": "已鎖定邊。在同一個物件上放開兩指以編輯。"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-138f28e3a5e3e14e709b",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: Select edits GeneralTree edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "gesture-cancel-retry",
+                  "description": "捏合選單：先張開兩指，對準按鈕捏合，再放開確認。"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5111,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:45:32.850Z",
+                  "annotations": [
+                    {
+                      "type": "gesture-cancel-retry",
+                      "description": "捏合選單：先張開兩指，對準按鈕捏合，再放開確認。"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-11cb6b6a15534aeca4f2",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: Select edits BinaryTree edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "gesture-cancel-retry",
+                  "description": "已鎖定節點。在同一個物件上放開兩指以編輯。"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5646,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:45:37.988Z",
+                  "annotations": [
+                    {
+                      "type": "gesture-cancel-retry",
+                      "description": "已鎖定節點。在同一個物件上放開兩指以編輯。"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-a4bbcc760faccf305596",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: Select edits BST edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "gesture-cancel-retry",
+                  "description": "選取因等待影格逾時而取消；追蹤恢復後，張開兩指即可重新選取。"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5083,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:45:43.650Z",
+                  "annotations": [
+                    {
+                      "type": "gesture-cancel-retry",
+                      "description": "選取因等待影格逾時而取消；追蹤恢復後，張開兩指即可重新選取。"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-eb1ec9ba6e022063e551",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: Select edits UndirectedGraph edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "gesture-cancel-retry",
+                  "description": "已鎖定邊。在同一個物件上放開兩指以編輯。"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4690,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:45:48.755Z",
+                  "annotations": [
+                    {
+                      "type": "gesture-cancel-retry",
+                      "description": "已鎖定邊。在同一個物件上放開兩指以編輯。"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-821cf2b1f5802d865c93",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: Select edits DirectedGraph edge and node only after summary confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:45:53.462Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-12a50e23c6226ebe6172",
+          "file": "gesture.spec.ts",
+          "line": 515,
+          "column": 3
+        },
+        {
+          "title": "explicit MOCK: direct fixed Array pinch edits the locked index with summary, cancel, and identity preservation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5642,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:45:58.180Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-c3c9142db6d5ed999c62",
+          "file": "gesture.spec.ts",
+          "line": 598,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: direct Dynamic Array pinch refuses gaps and appends only at size",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3269,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:46:03.844Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-755c22374f6963727084",
+          "file": "gesture.spec.ts",
+          "line": 694,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: direct Array edit can rearm after a delayed result without opening or committing a stale editor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3279,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:46:07.136Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-71dfbf8fa2f1bc319102",
+          "file": "gesture.spec.ts",
+          "line": 730,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: camera shortcuts work inside forms, stop tracks, ignore repeat, and preserve drafts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1877,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:46:10.438Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-03d6e5b2d054cc1ee240",
+          "file": "gesture.spec.ts",
+          "line": 764,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: stopping a pending camera start cannot let its late rejection stop a newer start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2085,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:46:12.341Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-5073f608abc66d6f3250",
+          "file": "gesture.spec.ts",
+          "line": 799,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: UI pinch recovers after a late result, then selects after PINCH to unknown release",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3938,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:46:14.456Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-77e6e894d1f8dba0eabf",
+          "file": "gesture.spec.ts",
+          "line": 826,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: gesture UI priority commits exactly once, loss cancels drag",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7816,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:46:18.409Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-8c601b3aa36c460a6b0c",
+          "file": "gesture.spec.ts",
+          "line": 889,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: one-second palm/back menu, top-layer bounds, close while typing preserves draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6616,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:46:26.242Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-0af297ace46867358cf7",
+          "file": "gesture.spec.ts",
+          "line": 978,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: fist moves the whole structure as preview; valid open commits once; loss rolls back",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4160,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:46:32.869Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-e6a08268bf1cd97d0ce4",
+          "file": "gesture.spec.ts",
+          "line": 1029,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: 100ms inference results sustain Resize; loss still cancels without committing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4038,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:46:37.041Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-46d1ea2b172d7bb1e655",
+          "file": "gesture.spec.ts",
+          "line": 1119,
+          "column": 1
+        },
+        {
+          "title": "explicit MOCK: dual-hand resize preview, both releases commit; token snap only commits on release",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9300,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:46:41.093Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aac7c9e535c17c3b4bef-87af7f6c61af0bc996e4",
+          "file": "gesture.spec.ts",
+          "line": 1170,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "keyboard.spec.ts",
+      "file": "keyboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "keyboard only: guided validation, IME guard, draft resume, preview, explicit commit and single undo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1781,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:43:45.543Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "866d5cea7c69e902a1e2-a1be1a8f971495319ab4",
+          "file": "keyboard.spec.ts",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "preset is an editable topology preview, validates binary ports, and never starts traversal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1798,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:43:47.340Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "866d5cea7c69e902a1e2-0f3f7a0c49023bb83420",
+          "file": "keyboard.spec.ts",
+          "line": 70,
+          "column": 1
+        },
+        {
+          "title": "keyboard only: guided validation, IME guard, draft resume, preview, explicit commit and single undo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2388,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:46:50.425Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "866d5cea7c69e902a1e2-23a99af088ab697982b6",
+          "file": "keyboard.spec.ts",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "preset is an editable topology preview, validates binary ports, and never starts traversal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2225,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:46:52.826Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "866d5cea7c69e902a1e2-45e1e97cc81773bb80f9",
+          "file": "keyboard.spec.ts",
+          "line": 70,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "worker.spec.ts",
+      "file": "worker.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real module Worker / CPU model / OpenCV / three preprocessing modes on synthetic frames",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chrome",
+              "projectName": "Chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7287,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:43:49.183Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-preprocessing-measurements.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJyZXN1bHRzIjogWwogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAxLAogICAgICAicHJvY2Vzc2luZ01zIjogMzE4LjI5OTk5OTk5NzAxOTc3LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIk5vbmUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDIsCiAgICAgICJwcm9jZXNzaW5nTXMiOiA4Ni4xMDAwMDAwMDE0OTAxMiwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAzLAogICAgICAicHJvY2Vzc2luZ01zIjogOTcsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogNCwKICAgICAgInByb2Nlc3NpbmdNcyI6IDcxLjU5OTk5OTk5NDAzOTU0LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIk5vbmUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDUsCiAgICAgICJwcm9jZXNzaW5nTXMiOiA3NS43MDAwMDAwMDI5ODAyMywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiA2LAogICAgICAicHJvY2Vzc2luZ01zIjogODAuNzk5OTk5OTk3MDE5NzcsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogNywKICAgICAgInByb2Nlc3NpbmdNcyI6IDkyLjI5OTk5OTk5NzAxOTc3LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIk5vbmUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDgsCiAgICAgICJwcm9jZXNzaW5nTXMiOiA3Ny4yMDAwMDAwMDI5ODAyMywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiA5LAogICAgICAicHJvY2Vzc2luZ01zIjogNzguNjAwMDAwMDAxNDkwMTIsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTAsCiAgICAgICJwcm9jZXNzaW5nTXMiOiA3NC4zMDAwMDAwMDQ0NzAzNSwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAxMSwKICAgICAgInByb2Nlc3NpbmdNcyI6IDk1LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIk5vbmUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDEyLAogICAgICAicHJvY2Vzc2luZ01zIjogOTAuNjAwMDAwMDAxNDkwMTIsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDEzLAogICAgICAicHJvY2Vzc2luZ01zIjogNzMuNTk5OTk5OTk0MDM5NTQsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDE0LAogICAgICAicHJvY2Vzc2luZ01zIjogNzYuNzAwMDAwMDAyOTgwMjMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDE1LAogICAgICAicHJvY2Vzc2luZ01zIjogNzUuNjAwMDAwMDAxNDkwMTIsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDE2LAogICAgICAicHJvY2Vzc2luZ01zIjogOTMuNSwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTcsCiAgICAgICJwcm9jZXNzaW5nTXMiOiA5MC42MDAwMDAwMDE0OTAxMiwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTgsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMDYuODk5OTk5OTk4NTA5ODgsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDE5LAogICAgICAicHJvY2Vzc2luZ01zIjogODAuMjAwMDAwMDAyOTgwMjMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDIwLAogICAgICAicHJvY2Vzc2luZ01zIjogMTExLAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkdhbW1hIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAyMSwKICAgICAgInByb2Nlc3NpbmdNcyI6IDcyLjUsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDIyLAogICAgICAicHJvY2Vzc2luZ01zIjogOTUuMTk5OTk5OTk1NTI5NjUsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDIzLAogICAgICAicHJvY2Vzc2luZ01zIjogNzMuNjk5OTk5OTk1NTI5NjUsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDI0LAogICAgICAicHJvY2Vzc2luZ01zIjogODguODk5OTk5OTk4NTA5ODgsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiQ0xBSEUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDI1LAogICAgICAicHJvY2Vzc2luZ01zIjogMTI0Ljg5OTk5OTk5ODUwOTg4LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkNMQUhFIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAyNiwKICAgICAgInByb2Nlc3NpbmdNcyI6IDE0MSwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMjcsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAyMDUuNzAwMDAwMDAyOTgwMjMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiQ0xBSEUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDI4LAogICAgICAicHJvY2Vzc2luZ01zIjogMTg4Ljg5OTk5OTk5ODUwOTg4LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkNMQUhFIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAyOSwKICAgICAgInByb2Nlc3NpbmdNcyI6IDEzNiwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMzAsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxODAuMjAwMDAwMDAyOTgwMjMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiQ0xBSEUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDMxLAogICAgICAicHJvY2Vzc2luZ01zIjogMTU2Ljc5OTk5OTk5NzAxOTc3LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkNMQUhFIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAzMiwKICAgICAgInByb2Nlc3NpbmdNcyI6IDE5My4xOTk5OTk5OTU1Mjk2NSwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMzMsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxNjAuMzk5OTk5OTk4NTA5ODgsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiQ0xBSEUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDM0LAogICAgICAicHJvY2Vzc2luZ01zIjogMjAzLjY5OTk5OTk5NTUyOTY1LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkNMQUhFIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAzNSwKICAgICAgInByb2Nlc3NpbmdNcyI6IDE2NS42MDAwMDAwMDE0OTAxMiwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMzYsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxNDIuMTAwMDAwMDAxNDkwMTIsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfQogIF0sCiAgImN2U3RhdHVzIjogIkNMQUhFIGF2YWlsYWJsZSIKfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-897bd8cb56b566817c8a",
+          "file": "worker.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "real module Worker / CPU model / OpenCV / three preprocessing modes on synthetic frames",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Edge",
+              "projectName": "Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6572,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:46:55.076Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-preprocessing-measurements.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJyZXN1bHRzIjogWwogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAxLAogICAgICAicHJvY2Vzc2luZ01zIjogMjkzLjgwMDAwMDAwNDQ3MDM1LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIk5vbmUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDIsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMDkuNjAwMDAwMDAxNDkwMTIsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMywKICAgICAgInByb2Nlc3NpbmdNcyI6IDEyMC44MDAwMDAwMDQ0NzAzNSwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiA0LAogICAgICAicHJvY2Vzc2luZ01zIjogMTA3LjUsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogNSwKICAgICAgInByb2Nlc3NpbmdNcyI6IDk2LjIwMDAwMDAwMjk4MDIzLAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIk5vbmUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDYsCiAgICAgICJwcm9jZXNzaW5nTXMiOiA3Ni43OTk5OTk5OTcwMTk3NywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiA3LAogICAgICAicHJvY2Vzc2luZ01zIjogNzIuNSwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiA4LAogICAgICAicHJvY2Vzc2luZ01zIjogODAuNSwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiA5LAogICAgICAicHJvY2Vzc2luZ01zIjogMTAzLjI5OTk5OTk5NzAxOTc3LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIk5vbmUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDEwLAogICAgICAicHJvY2Vzc2luZ01zIjogNzMuNzAwMDAwMDAyOTgwMjMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiTm9uZSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTEsCiAgICAgICJwcm9jZXNzaW5nTXMiOiA3MS44OTk5OTk5OTg1MDk4OCwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJOb25lIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAxMiwKICAgICAgInByb2Nlc3NpbmdNcyI6IDk0LjUsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDEzLAogICAgICAicHJvY2Vzc2luZ01zIjogOTEuNjAwMDAwMDAxNDkwMTIsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDE0LAogICAgICAicHJvY2Vzc2luZ01zIjogNzUuNjAwMDAwMDAxNDkwMTIsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDE1LAogICAgICAicHJvY2Vzc2luZ01zIjogNzQuNSwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTYsCiAgICAgICJwcm9jZXNzaW5nTXMiOiA3Ni41OTk5OTk5OTQwMzk1NCwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTcsCiAgICAgICJwcm9jZXNzaW5nTXMiOiA3OC44OTk5OTk5OTg1MDk4OCwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTgsCiAgICAgICJwcm9jZXNzaW5nTXMiOiA4NSwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMTksCiAgICAgICJwcm9jZXNzaW5nTXMiOiA3NS4wOTk5OTk5OTQwMzk1NCwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJHYW1tYSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMjAsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMDEsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDIxLAogICAgICAicHJvY2Vzc2luZ01zIjogNzcuMjAwMDAwMDAyOTgwMjMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDIyLAogICAgICAicHJvY2Vzc2luZ01zIjogNzQuMjAwMDAwMDAyOTgwMjMsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDIzLAogICAgICAicHJvY2Vzc2luZ01zIjogNzkuMjk5OTk5OTk3MDE5NzcsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiR2FtbWEiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDI0LAogICAgICAicHJvY2Vzc2luZ01zIjogMTA5LjUsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiQ0xBSEUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDI1LAogICAgICAicHJvY2Vzc2luZ01zIjogMTMxLjg5OTk5OTk5ODUwOTg4LAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkNMQUhFIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAyNiwKICAgICAgInByb2Nlc3NpbmdNcyI6IDEwNy43OTk5OTk5OTcwMTk3NywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMjcsCiAgICAgICJwcm9jZXNzaW5nTXMiOiA4NC42OTk5OTk5OTU1Mjk2NSwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMjgsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMDguMzk5OTk5OTk4NTA5ODgsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiQ0xBSEUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDI5LAogICAgICAicHJvY2Vzc2luZ01zIjogMTA5LjcwMDAwMDAwMjk4MDIzLAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkNMQUhFIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAzMCwKICAgICAgInByb2Nlc3NpbmdNcyI6IDE5MC43OTk5OTk5OTcwMTk3NywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMzEsCiAgICAgICJwcm9jZXNzaW5nTXMiOiAxMDAuNzk5OTk5OTk3MDE5NzcsCiAgICAgICJjdkhlYXBCeXRlcyI6IDEzNDIxNzcyOAogICAgfSwKICAgIHsKICAgICAgIm1vZGUiOiAiQ0xBSEUiLAogICAgICAiaGFuZHMiOiAwLAogICAgICAiZnJhbWVJZCI6IDMyLAogICAgICAicHJvY2Vzc2luZ01zIjogMTIyLAogICAgICAiY3ZIZWFwQnl0ZXMiOiAxMzQyMTc3MjgKICAgIH0sCiAgICB7CiAgICAgICJtb2RlIjogIkNMQUhFIiwKICAgICAgImhhbmRzIjogMCwKICAgICAgImZyYW1lSWQiOiAzMywKICAgICAgInByb2Nlc3NpbmdNcyI6IDEwNC42MDAwMDAwMDE0OTAxMiwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMzQsCiAgICAgICJwcm9jZXNzaW5nTXMiOiA5NS42MDAwMDAwMDE0OTAxMiwKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMzUsCiAgICAgICJwcm9jZXNzaW5nTXMiOiA5NC4yOTk5OTk5OTcwMTk3NywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9LAogICAgewogICAgICAibW9kZSI6ICJDTEFIRSIsCiAgICAgICJoYW5kcyI6IDAsCiAgICAgICJmcmFtZUlkIjogMzYsCiAgICAgICJwcm9jZXNzaW5nTXMiOiA5MS4yOTk5OTk5OTcwMTk3NywKICAgICAgImN2SGVhcEJ5dGVzIjogMTM0MjE3NzI4CiAgICB9CiAgXSwKICAiY3ZTdGF0dXMiOiAiQ0xBSEUgYXZhaWxhYmxlIgp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-2a2203487c700eb9a2dc",
+          "file": "worker.spec.ts",
+          "line": 2,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T06:40:52.897Z",
+    "duration": 369053.75200000004,
+    "expected": 72,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

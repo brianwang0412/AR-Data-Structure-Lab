@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "timestampUtc": "2026-12-12T17:08:32.759Z",
+  "source": "Native UI on Vite.preview; no camera",
+  "realHands": "NOT RUN",
+  "fistMoveKernelSha256": "9b54b13dc9c6dfe3d829fecf391b8402736a33a0c3d245129e6f74216ef8f3d5",
+  "pageErrors": [],
+  "results": [
+    {
+      "target": "edge",
+      "before": {
+        "id": "7869402b-ace3-4426-8129-5ac925601739",
+        "fromId": "828ba8d6-b401-408a-872f-28d1429f38ce",
+        "toId": "40c891c8-3688-4694-86c6-3be63e00a86f",
+        "directed": true,
+        "manualLit": false,
+        "note": "",
+        "label": ""
+      },
+      "summary": {
+        "id": "7869402b-ace3-4426-8129-5ac925601739",
+        "fromId": "828ba8d6-b401-408a-872f-28d1429f38ce",
+        "toId": "40c891c8-3688-4694-86c6-3be63e00a86f",
+        "directed": true,
+        "manualLit": false,
+        "note": "",
+        "label": ""
+      },
+      "after": {
+        "id": "7869402b-ace3-4426-8129-5ac925601739",
+        "fromId": "828ba8d6-b401-408a-872f-28d1429f38ce",
+        "toId": "40c891c8-3688-4694-86c6-3be63e00a86f",
+        "directed": true,
+        "manualLit": false,
+        "note": "原生 UI smoke",
+        "label": "測試邊"
+      }
+    },
+    {
+      "target": "node",
+      "before": {
+        "id": "828ba8d6-b401-408a-872f-28d1429f38ce",
+        "label": "A",
+        "value": "A",
+        "manualLit": false,
+        "note": "",
+        "position": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "staging": false
+      },
+      "summary": {
+        "id": "828ba8d6-b401-408a-872f-28d1429f38ce",
+        "label": "A",
+        "value": "A",
+        "manualLit": false,
+        "note": "",
+        "position": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "staging": false
+      },
+      "after": {
+        "id": "828ba8d6-b401-408a-872f-28d1429f38ce",
+        "label": "測試節點",
+        "value": "42",
+        "manualLit": false,
+        "note": "原生 UI smoke",
+        "position": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "staging": false
+      }
+    }
+  ]
+}

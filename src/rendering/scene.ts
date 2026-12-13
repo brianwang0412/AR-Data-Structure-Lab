@@ -17,6 +17,7 @@ interface Item {
   key: string;
   object: THREE.Object3D;
   label?: HTMLDivElement;
+  labelSize?: { width: number; height: number };
   position: THREE.Vector3;
   hit: Hit;
   radius: number;
@@ -216,14 +217,20 @@ export class LabRenderer {
     this.group.add(obj);
     const label = document.createElement('div');
     label.className = 'scene-label';
+    if (key.startsWith('container:')) {
+      label.classList.add('container-title');
+      label.dataset.structureId = hit.structureId;
+    }
     if (hit.nodeId && hit.index !== undefined) label.classList.add('cell-value');
     label.textContent = text;
     this.positionLabel(label, p);
     this.labels.append(label);
+    const labelRect = key.startsWith('container:') ? label.getBoundingClientRect() : undefined;
     this.items.push({
       key,
       object: obj,
       label,
+      labelSize: labelRect ? { width: labelRect.width, height: labelRect.height } : undefined,
       position: p,
       hit,
       radius,
@@ -239,7 +246,9 @@ export class LabRenderer {
       `container:${s.id}`,
       this.rectangle,
       anchor,
-      '#31d9ed',
+      state.selection?.structureId === s.id && !state.selection.nodeId && !state.selection.edgeId
+        ? '#ffe384'
+        : '#31d9ed',
       `${s.name} · ${s.kind} ${isArray(s) ? `A${s.row} / Row ${s.row}` : ''} · ${s.size}/${s.capacity}`,
       { structureId: s.id },
       0.4,
@@ -403,7 +412,7 @@ export class LabRenderer {
   }
   hit(x: number, y: number): Hit | null {
     const nodes = this.items
-      .filter((i) => !i.points)
+      .filter((i) => !i.points && !i.key.startsWith('container:'))
       .map((i) => ({
         i,
         d: Math.hypot(this.project(i.position).x - x, this.project(i.position).y - y),
@@ -414,7 +423,44 @@ export class LabRenderer {
           (a.i.hit.nodeId || a.i.hit.tokenId ? 0 : 1) -
             (b.i.hit.nodeId || b.i.hit.tokenId ? 0 : 1) || a.d - b.d,
       );
+    const titles = this.items.filter((i) => i.key.startsWith('container:'));
+    const textHit = titles.find((item) => {
+      const size = item.labelSize;
+      const centre = this.project(item.position);
+      return (
+        size &&
+        size.width &&
+        size.height &&
+        x >= centre.x - size.width / 2 &&
+        x <= centre.x + size.width / 2 &&
+        y >= centre.y + 18 &&
+        y <= centre.y + 18 + size.height
+      );
+    });
+    // Visible title text outranks an array slot's invisible tolerance radius.
+    // An actual node glyph can still cover the title and remains selectable.
+    if (textHit) {
+      const point = screenToNdc(x, y, this.width, this.height);
+      this.camera.updateMatrixWorld();
+      this.ray.setFromCamera(new THREE.Vector2(point.x, point.y), this.camera);
+      for (const { i } of nodes.filter(({ i }) => i.hit.nodeId || i.hit.tokenId)) {
+        const mesh = i.object.children[0];
+        mesh.updateWorldMatrix(true, false);
+        if (this.ray.intersectObject(mesh, false).length) return i.hit;
+      }
+      return textHit.hit;
+    }
     if (nodes[0]) return nodes[0].i.hit;
+    // Title glyphs are wide billboards; a fixed centre radius misses their edges
+    // and visible fragments when the anchor lies outside the viewport.
+    const ndc = screenToNdc(x, y, this.width, this.height);
+    this.camera.updateMatrixWorld();
+    this.ray.setFromCamera(new THREE.Vector2(ndc.x, ndc.y), this.camera);
+    for (const item of titles) {
+      const mesh = item.object.children[0];
+      mesh.updateWorldMatrix(true, false);
+      if (this.ray.intersectObject(mesh, false).length) return item.hit;
+    }
     for (const i of this.items.filter((i) => i.points)) {
       const points = i.points!.map((p) => this.project(p));
       if (points.slice(1).some((p, k) => segmentDistance({ x, y }, points[k], p) < 10))
@@ -470,6 +516,12 @@ export class LabRenderer {
     this.renderer.setSize(this.width, this.height);
     this.camera.aspect = this.width / this.height;
     this.camera.updateProjectionMatrix();
+    // Measure only on layout changes, never while processing hand hit tests.
+    for (const item of this.items) {
+      if (!item.labelSize || !item.label) continue;
+      const rect = item.label.getBoundingClientRect();
+      item.labelSize = { width: rect.width, height: rect.height };
+    }
   }
   private loop = () => {
     this.animation = requestAnimationFrame(this.loop);

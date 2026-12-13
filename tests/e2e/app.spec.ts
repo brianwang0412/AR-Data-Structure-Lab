@@ -1,4 +1,57 @@
 import { test, expect } from '@playwright/test';
+
+for (const kind of ['FixedArray', 'DynamicArray']) {
+  test(`${kind} selection list: indexed duplicate values refresh after swap, insert and shift`, async ({
+    page,
+  }) => {
+    await page.goto('./');
+    await page.keyboard.press('F2');
+    await expect(page.getByRole('button', { name: 'Select/Edit', exact: true })).toHaveClass(
+      /active/,
+    );
+    await expect(page.getByRole('button', { name: 'Select', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Edit', exact: true })).toHaveCount(0);
+    await page.getByRole('combobox', { name: '類型', exact: true }).selectOption(kind);
+    await page.getByLabel('容量 / 格數 1–32', { exact: true }).fill('4');
+    await page.getByRole('button', { name: '建立空容器', exact: true }).click();
+    const form = page.locator('.guided-form:not([hidden])');
+    const action = async (name: string, fields: [string, string][]) => {
+      await page.getByRole('button', { name, exact: true }).click();
+      for (const [label, value] of fields) {
+        await form.getByLabel(label, { exact: true }).fill(value);
+        await page.keyboard.press('Enter');
+      }
+      await page.keyboard.press('Enter');
+      await expect(form).toHaveCount(0);
+    };
+    const entries = page.getByRole('button', { name: /^A1\[\d+\] \(/ });
+    for (const index of ['0', '1'])
+      await action('Set 空格', [
+        ['值 / BST 整數 key', '67'],
+        ['Index', index],
+      ]);
+    await expect(entries).toHaveText(['A1[0] (67)', 'A1[1] (67)']);
+    await page.getByRole('button', { name: 'A1[0] (67)', exact: true }).click();
+    const original = await page.locator('h3 + pre').textContent();
+    await action('Swap', [
+      ['Index', '0'],
+      ['另一索引', '1'],
+    ]);
+    await page.getByRole('button', { name: 'A1[1] (67)', exact: true }).click();
+    expect(await page.locator('h3 + pre').textContent()).toBe(original);
+    await action('插入 / Insert', [
+      ['值 / BST 整數 key', '99'],
+      ['Index', '0'],
+    ]);
+    await expect(entries).toHaveText(['A1[0] (99)', 'A1[1] (67)', 'A1[2] (67)']);
+    await action('Delete shift', [['Index', '0']]);
+    await expect(entries).toHaveText(['A1[0] (67)', 'A1[1] (67)']);
+    await action('刪除 / Pop / Dequeue', [['Index', '0']]);
+    await expect(entries).toHaveText([`A1[${kind === 'FixedArray' ? 1 : 0}] (67)`]);
+    await page.getByRole('button', { name: 'Undo', exact: true }).click();
+    await expect(entries).toHaveText(['A1[0] (67)', 'A1[1] (67)']);
+  });
+}
 test('T21 subpath multi-page and all local assets load', async ({ page, request }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

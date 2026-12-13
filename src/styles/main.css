@@ -388,6 +388,80 @@ summary {
   outline: 3px solid #ffe384;
   background: #21544e;
 }
+.dwell-hover {
+  outline: 3px solid #ffe384;
+  background: #21544e;
+}
+/* Show one dwell target without changing the legacy pinch hit position. */
+.gesture-menu:has(.dwell-hover) .gesture-hover:not(.dwell-hover):not(.gesture-pressed) {
+  outline: none;
+  background: #102936;
+}
+.gesture-menu:has(.dwell-hover)
+  button.active.gesture-hover:not(.dwell-hover):not(.gesture-pressed) {
+  background: #164454;
+}
+.dwell-ring {
+  position: fixed;
+  z-index: 140;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(#73ffac var(--dwell-progress, 0deg), #284753 0);
+  pointer-events: none;
+  box-shadow: 0 0 0 1px #d6fff7;
+}
+.dwell-select {
+  position: fixed;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border: 1px solid #73ffac;
+  border-radius: 8px;
+  background: #071925;
+  box-shadow: 0 6px 24px #000a;
+  overflow: hidden;
+}
+.dwell-select > p {
+  margin: 0 0 6px;
+}
+.dwell-select-nav {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex-shrink: 0;
+  margin-bottom: 6px;
+}
+.dwell-select-options {
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  gap: 4px;
+}
+.dwell-select-options button {
+  min-height: 42px;
+  text-align: left;
+  white-space: normal;
+}
+.dwell-select-options [aria-selected='true'] {
+  border-color: #73ffac;
+}
+.dwell-ring[hidden] {
+  display: none;
+}
+.dwell-ring span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #071925;
+  color: #d6fff7;
+  font:
+    11px system-ui,
+    sans-serif;
+}
 .gesture-pressed {
   outline: 3px solid #73ffac;
   box-shadow: inset 0 0 0 2px #73ffac;

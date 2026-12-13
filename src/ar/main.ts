@@ -9,11 +9,12 @@ import {
   type StructureKind,
   type Position,
 } from '../core/types';
-import { el, button, field, input, select, panel, type ActionButton } from '../ui/dom';
+import { el, button, mouseButton, field, input, select, panel, type ActionButton } from '../ui/dom';
 import { renderInspector } from '../ui/inspector';
 import { LabRenderer, type Hit } from '../rendering/scene';
 import { CameraPipeline, type VisionFrame } from '../vision/camera';
 import { HandIdentity, Pinch, distance, pinchRatio } from '../vision/features';
+import { clearHandMetrics } from '../vision/trackingMetrics';
 import { SignalFilter, type FilterMode } from '../vision/filters';
 import { landmarkToScreen } from '../interaction/mapping';
 import { SnapManager, type Candidate } from '../interaction/snap';
@@ -23,10 +24,13 @@ import { exportScene, importScene } from '../persistence/json';
 import { handPose, PoseHold, FrameFreshness, MENU_HOLD_MS, type Pose } from '../vision/gestures';
 import { CreationForm } from '../ui/creationForm';
 import { ActionForm, type ActionField } from '../ui/actionForm';
+import { canDirectObjectEdit, sameObjectEditTarget } from '../interaction/directObjectEdit';
 import { planArrayCellEdit } from '../interaction/arrayCell';
+import { DwellMenu } from '../ui/dwellMenu';
+import { nodeSelectionEntries } from '../ui/nodeSelection';
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const store = new Store();
-let mode = 'Select';
+let mode = 'Select/Edit';
 let metrics: Record<string, unknown> = {
   status: '相機尚未啟動',
   delegate: 'CPU/WASM',
@@ -83,12 +87,17 @@ let menuOpen = false;
 const menuHeading = el('div', '', 'menu-heading');
 menuHeading.append(
   el('h2', '操作選單'),
-  button('關閉選單（F2）', () => setMenu(false)),
+  mouseButton('關閉選單（F2）', () => setMenu(false)),
   button('↑ 選單捲動', () => menu.scrollBy({ top: -240, behavior: 'smooth' })),
   button('↓ 選單捲動', () => menu.scrollBy({ top: 240, behavior: 'smooth' })),
 );
 menu.append(menuHeading, left, right);
 app.append(menu);
+const dwellMenu = new DwellMenu(menu, stage, (target, perform) => {
+  uiPinchFeedback(`停留選取已觸發：${uiName(target)}。`, 'triggered');
+  const hint = perform();
+  if (hint) message(hint);
+});
 for (const sidebar of [left, right]) {
   const navigation = el('nav', '', 'grid scroll-nav');
   navigation.append(
@@ -165,7 +174,7 @@ const value = input(''),
   other = input('1', 'number'),
   port = select(['L', 'R']),
   confirmed = input('', 'checkbox');
-const editPanel = panel('02 / 輸入與確認');
+const editPanel = panel('03 / 輸入與確認');
 editPanel.append(
   field('值 / BST 整數 key', value),
   field('Label', label),
@@ -219,6 +228,7 @@ const creationForm = new CreationForm(
     preview = scene ? { mode: 'guided-form', structure: scene.structures.at(-1) } : null;
   },
   message,
+  () => creation.focus(),
 );
 const actionForm = new ActionForm(
   (c) => store.check(c),
@@ -269,6 +279,7 @@ function setMenu(open: boolean) {
   cancel();
   menuOpen = open;
   menu.hidden = !open;
+  dwellMenu.menuChanged();
   app.classList.toggle('menu-open', open);
   if (open) {
     creationForm.resume();
@@ -282,15 +293,14 @@ function setMenu(open: boolean) {
     if (renderingActive) renderer.update(store.state);
   }
 }
-const tools = panel('03 / 手勢工具');
+const tools = panel('02 / 手勢工具');
 const modeGrid = el('div', '', 'modes');
 const modeButtons = new Map<string, HTMLButtonElement>();
 for (const text of [
-  'Select',
+  'Select/Edit',
   'Move',
   'Create',
   'Connect',
-  'Edit',
   'Delete',
   'Resize',
   'Mark',
@@ -307,18 +317,16 @@ for (const text of [
     }
     if (text === 'DFS' || text === 'BFS') {
       run({ ...base(), type: 'teach', action: 'start', mode: text });
-      setMenu(false);
       return;
     }
     mode = text;
     modeButtons.forEach((b, k) => b.classList.toggle('active', k === mode));
     status.textContent = `${mode} · ${selected()?.name ?? '未選取容器'}`;
-    setMenu(false);
   });
   modeButtons.set(text, b);
   modeGrid.append(b);
 }
-modeButtons.get('Select')!.classList.add('active');
+modeButtons.get('Select/Edit')!.classList.add('active');
 tools.append(modeGrid);
 left.append(tools);
 const actions = panel('物件操作');
@@ -539,6 +547,7 @@ const orientation = select(['標準朝向', '反轉掌心／手背']);
 metricsPanel.append(field('朝向校正（真人核對後調整）', orientation));
 const camera = new CameraPipeline(onFrame, (text) => {
   if (/相機中斷|Worker 中斷|推論錯誤|Fallback 推論失敗|相機未啟動/.test(text)) {
+    clearHandMetrics(metrics);
     cancel();
     pauseRenderer();
   }
@@ -549,6 +558,7 @@ preprocessing.onchange = () => (camera.mode = preprocessing.value as 'None' | 'G
 filter.onchange = () => {
   cancel();
   hands.clear();
+  clearHandMetrics(metrics);
 };
 let cameraStarting = false;
 let cameraStartEpoch = 0;
@@ -559,6 +569,7 @@ function startCamera() {
   cancel();
   identity.reset();
   hands.clear();
+  clearHandMetrics(metrics);
   resumeRenderer();
   void camera.start().finally(() => {
     if (epoch === cameraStartEpoch) cameraStarting = false;
@@ -568,6 +579,7 @@ function stopCamera() {
   cameraStartEpoch++;
   cameraStarting = false;
   camera.stop();
+  clearHandMetrics(metrics);
   cancel();
   pauseRenderer();
   status.textContent = '相機已停止';
@@ -598,7 +610,7 @@ const openMonitor = button('Open Monitor', () => {
 });
 top.append(
   openMonitor,
-  button('選單（F2）', () => setMenu(!menuOpen)),
+  mouseButton('選單（F2）', () => setMenu(!menuOpen)),
 );
 right.append(
   monitorLink,
@@ -608,6 +620,7 @@ const persistence = panel('場景');
 const file = el('input');
 file.type = 'file';
 file.accept = '.json,application/json';
+file.setAttribute('aria-label', '匯入 JSON 檔案');
 file.onchange = async () => {
   try {
     if (file.files?.[0]) {
@@ -633,6 +646,9 @@ persistence.append(
   }),
 );
 left.append(persistence);
+// Reuse the existing controls so visual order and keyboard order agree.
+left.append(modelPanel, tools, actions, listPanel, editPanel);
+right.append(metricsPanel, persistence);
 function refresh() {
   if (renderingActive) renderer.update(store.state);
   list.replaceChildren();
@@ -655,9 +671,9 @@ function refresh() {
   teachPanel.hidden = !treeOrGraph;
   targetNode.parentElement!.hidden = !current || !(treeOrGraph || isList(current));
   if (current) {
-    for (const n of current.nodes)
+    for (const n of nodeSelectionEntries(current))
       list.append(
-        button(`選節點 ${n.label} (${n.value})`, () =>
+        button(n.text, () =>
           store.select({ structureId: current.id, nodeId: n.id }),
         ),
       );
@@ -751,11 +767,20 @@ function isArrayCellCapture(c: typeof captured) {
   return !!(
     c?.hit &&
     c.hit.index !== undefined &&
-    (c.mode === 'Select' || c.mode === 'Edit') &&
+    c.mode === 'Select/Edit' &&
     store.state.structures.some((s) => s.id === c.hit!.structureId && isArray(s))
   );
 }
+function isObjectEditCapture(c: typeof captured) {
+  if (!c?.hit || c.mode !== 'Select/Edit') return false;
+  const structure = store.state.structures.find((s) => s.id === c.hit!.structureId);
+  return !!structure && canDirectObjectEdit(structure, c.hit);
+}
+function isDirectEditCapture(c: typeof captured) {
+  return isArrayCellCapture(c) || isObjectEditCapture(c);
+}
 function cancel() {
+  dwellMenu.cancel(false);
   if (captured?.ui) {
     captured.ui.classList.remove('gesture-pressed');
     uiPinchFeedback(
@@ -779,6 +804,11 @@ function hasInputFocus() {
     document.activeElement instanceof HTMLTextAreaElement
   );
 }
+function sceneGesturesAllowed() {
+  return (
+    !(menuOpen && (creationForm.active || actionForm.active)) && (!hasInputFocus() || menuOpen)
+  );
+}
 function uiAt(x: number, y: number) {
   const rect = stage.getBoundingClientRect();
   const element = document.elementFromPoint(rect.left + x, rect.top + y);
@@ -791,8 +821,15 @@ function start(x: number, y: number, owner: string, epoch: number) {
     return;
   }
   const ui = uiAt(x, y);
-  if (menuOpen && !insideMenu(x, y)) return;
-  if (menuOpen && !ui) return;
+  if (insideMenu(x, y) && !ui) return;
+  if (!ui && !sceneGesturesAllowed()) {
+    message('請先完成或返回目前輸入表單，再操作物件。', true);
+    return;
+  }
+  if (ui?.dataset.mouseOnly === 'true') {
+    uiPinchFeedback('請用滑鼠或 F2 切換主選單；也可手背朝前維持 1 秒關閉。', 'mouse-only');
+    return;
+  }
   if (ui && (!ui.gestureAction || ui.disabled)) {
     uiPinchFeedback(
       ui.disabled
@@ -824,15 +861,26 @@ function start(x: number, y: number, owner: string, epoch: number) {
     store.select({ structureId: hit.structureId, nodeId: hit.nodeId, edgeId: hit.edgeId });
     if (isArrayCellCapture(captured))
       uiPinchFeedback(`已鎖定索引 ${hit.index}。在同一格內放開兩指以編輯內容。`, 'locked');
+    else if (isObjectEditCapture(captured))
+      uiPinchFeedback(
+        `已鎖定${hit.nodeId ? '節點' : '邊'}。在同一個物件上放開兩指以編輯。`,
+        'locked',
+      );
   }
 }
 function update(x: number, y: number) {
   if (!captured) return;
   fsm.update(performance.now());
+  if (!captured.ui && insideMenu(x, y)) {
+    preview = null;
+    snap.reset();
+    return;
+  }
   const world = renderer.world(x, y);
   const scale = stage.clientWidth / 1280;
   const candidates = renderer
     .candidates()
+    .filter((c) => !insideMenu(c.x, c.y))
     .filter((c) => {
       const s = store.state.structures.find((s) => s.id === c.structureId);
       return !!s;
@@ -885,15 +933,15 @@ function update(x: number, y: number) {
 function release(x: number, y: number, owner: string, epoch: number) {
   const c = captured;
   if (!c) {
-    if (menuOpen && !grab)
+    if (menuOpen && insideMenu(x, y) && !grab)
       uiPinchFeedback('放開時沒有有效的按鈕鎖定。請先張開兩指，再對準按鈕捏合。', 'no-capture');
     return;
   }
   if (c.owner !== owner) return;
   // A valid release result is itself a fresh observation. Suspended still cannot commit.
-  if (c.ui || isArrayCellCapture(c)) fsm.update(performance.now());
+  if (c.ui || isDirectEditCapture(c)) fsm.update(performance.now());
   if (!fsm.release(performance.now(), epoch)) {
-    if (c.ui || isArrayCellCapture(c)) {
+    if (c.ui || isDirectEditCapture(c)) {
       cancel();
       uiPinchFeedback('放開未被確認，這次選取已取消。請張開兩指後重試。', 'cancelled');
     }
@@ -921,6 +969,10 @@ function release(x: number, y: number, owner: string, epoch: number) {
     return;
   }
   const hit = c.hit;
+  if (insideMenu(x, y)) {
+    message('已取消：請在主選單外放開，不會操作選單後方的物件。', true);
+    return;
+  }
   const command = {
     ...base(),
     structureId: hit?.structureId ?? store.state.selection?.structureId,
@@ -928,7 +980,7 @@ function release(x: number, y: number, owner: string, epoch: number) {
     edgeId: hit?.edgeId,
     index: hit?.index ?? Number(index.value),
   };
-  if ((c.mode === 'Select' || c.mode === 'Edit') && hit?.index !== undefined) {
+  if (c.mode === 'Select/Edit' && hit?.index !== undefined) {
     const array = store.state.structures.find((s) => s.id === hit.structureId);
     if (array && isArray(array)) {
       const end = uiAt(x, y) ? null : renderer.hit(x, y);
@@ -939,6 +991,21 @@ function release(x: number, y: number, owner: string, epoch: number) {
       editArrayCell(hit);
       return;
     }
+  }
+  if (c.mode === 'Select/Edit' && hit && isObjectEditCapture(c)) {
+    const end = uiAt(x, y) ? null : renderer.hit(x, y);
+    if (!sameObjectEditTarget(hit, end)) {
+      message('物件編輯已取消：請在同一個節點或同一條邊上放開兩指。', true);
+      uiPinchFeedback('放開時已離開原節點／邊，這次不會開啟編輯。', 'cancelled');
+      return;
+    }
+    editSelectedObject(hit);
+    return;
+  }
+  if (c.mode === 'Select/Edit' && hit && !hit.nodeId && !hit.edgeId &&
+    hit.index === undefined && !hit.tokenId) {
+    message(`已選取整個容器：${selected()?.name ?? ''}`);
+    return;
   }
   if (c.mode === 'Move' && hit) {
     if (hit.tokenId) {
@@ -975,9 +1042,6 @@ function release(x: number, y: number, owner: string, epoch: number) {
       ...command,
       type: hit?.nodeId ? 'remove' : hit?.edgeId ? 'disconnect' : 'deleteStructure',
     });
-  } else if (c.mode === 'Edit') {
-    setMenu(true);
-    guidedAction('編輯選取物件', { ...command, type: 'edit' });
   } else if (c.mode === 'Create') {
     if (selected())
       run({
@@ -999,6 +1063,26 @@ function release(x: number, y: number, owner: string, epoch: number) {
         position: renderer.world(x, y),
       });
   }
+}
+function editSelectedObject(hit: Hit) {
+  if (creationForm.active || actionForm.active) {
+    message('目前有未完成的表單，請先完成或返回後再編輯其他物件。', true);
+    return;
+  }
+  const structure = store.state.structures.find((s) => s.id === hit.structureId);
+  if (!structure || !canDirectObjectEdit(structure, hit)) return;
+  store.select({ structureId: hit.structureId, nodeId: hit.nodeId, edgeId: hit.edgeId });
+  setMenu(true);
+  guidedAction(hit.nodeId ? '編輯節點' : '編輯邊', {
+    type: 'edit',
+    structureId: hit.structureId,
+    nodeId: hit.nodeId,
+    edgeId: hit.edgeId,
+  });
+  uiPinchFeedback(
+    `已開啟${hit.nodeId ? '節點' : '邊'}編輯。逐欄 Enter，最後摘要再 Enter 套用。`,
+    'triggered',
+  );
 }
 function editArrayCell(hit: Hit) {
   if (creationForm.active || actionForm.active) {
@@ -1035,6 +1119,7 @@ function onFrame(frame: VisionFrame) {
     return;
   }
   lastFrame = frame.frameId;
+  clearHandMetrics(metrics);
   lastCapture = frame.captureTimestampMs;
   fsm.staleAfter = freshness.timeoutMs;
   const ctx = frameCanvas.getContext('2d')!;
@@ -1068,6 +1153,8 @@ function onFrame(frame: VisionFrame) {
     fistArmed: boolean;
     pose: Pose;
     palm: { x: number; y: number };
+    index: { x: number; y: number };
+    pinching: boolean;
     held: Pose | null;
     valid: boolean;
   }[] = [];
@@ -1165,6 +1252,20 @@ function onFrame(frame: VisionFrame) {
       fistArmed: state.openArmed,
       pose,
       palm,
+      index: landmarkToScreen(
+        p[8].x,
+        p[8].y,
+        stage.clientWidth,
+        stage.clientHeight,
+        frame.width,
+        frame.height,
+      ),
+      pinching:
+        valid &&
+        pose !== 'fist' &&
+        (state.pinch.active ||
+          pinchRatio(p, frame.width, frame.height) <= Number(enter.value) ||
+          event === 'release'),
       held,
       valid,
     });
@@ -1226,27 +1327,41 @@ function onFrame(frame: VisionFrame) {
   for (const old of menu.querySelectorAll('.gesture-hover')) old.classList.remove('gesture-hover');
   renderer.highlight(null);
   if (captured?.hit?.index !== undefined) renderer.highlightHit(captured.hit);
-  if (menuOpen)
-    for (const p of points) {
-      if (insideMenu(p.x, p.y)) {
-        const target = uiAt(p.x, p.y);
-        if (target?.gestureAction && !target.disabled) target.classList.add('gesture-hover');
-      }
+  for (const p of points) {
+    if (menuOpen && insideMenu(p.x, p.y)) {
+      const target = uiAt(p.x, p.y);
+      if (target?.gestureAction && !target.disabled) target.classList.add('gesture-hover');
+    } else if (!grab && !captured && sceneGesturesAllowed()) {
+      const target = uiAt(p.x, p.y) ? null : renderer.hit(p.x, p.y);
+      const palmTarget = uiAt(p.palm.x, p.palm.y) ? null : renderer.hit(p.palm.x, p.palm.y);
+      if ((target ?? palmTarget)?.structureId) renderer.highlightHit((target ?? palmTarget)!);
     }
-  else if (!grab && !captured)
-    for (const p of points) {
-      const target = renderer.hit(p.x, p.y) ?? renderer.hit(p.palm.x, p.palm.y);
-      if (target?.structureId) renderer.highlightHit(target);
-    }
+  }
   let menuChanged = false;
-  const outsidePinch = points.some((p) => p.event === 'start' && !insideMenu(p.x, p.y));
-  if (menuOpen && (outsidePinch || points.some((p) => p.held === 'back'))) {
+  if (menuOpen && points.some((p) => p.held === 'back')) {
     setMenu(false);
     menuChanged = true;
   } else if (!menuOpen && points.some((p) => p.held === 'palm')) {
     setMenu(true);
     menuChanged = true;
   }
+  if (
+    dwellMenu.update(
+      points.map((p) => ({
+        id: p.id,
+        x: p.index.x,
+        y: p.index.y,
+        valid: p.valid,
+        pinching: p.pinching,
+        fist: p.pose === 'fist',
+      })),
+      frame.captureTimestampMs,
+      freshness.timeoutMs,
+      assigned.ambiguous || menuChanged || !!grab || !!resize || !!captured,
+    )
+  )
+    menuChanged = true;
+  metrics.dwell = dwellMenu.progress;
   const holding = [...hands.values()]
     .filter((h) => h.hold.currentPose === (menuOpen ? 'back' : 'palm'))
     .sort((a, b) => b.hold.progress - a.hold.progress)[0];
@@ -1256,12 +1371,17 @@ function onFrame(frame: VisionFrame) {
       : grab
         ? '握拳移動中；張手放置，Esc 取消'
         : `掌心朝前 ${MENU_HOLD_MS / 1000} 秒開選單；對準結構握拳移動`;
-  if (!assigned.ambiguous && !menuChanged && !menuOpen && !hasInputFocus()) {
+  if (!assigned.ambiguous && !menuChanged && sceneGesturesAllowed()) {
     if (grab) {
       const p = points.find((p) => p.id === grab!.owner);
-      if (!p?.valid || store.state.revision !== grab.revision) {
+      if (!p?.valid || store.state.revision !== grab.revision || uiAt(p.palm.x, p.palm.y)) {
         cancel();
-        message('移動取消：追蹤或場景已改變', true);
+        message(
+          p?.valid && uiAt(p.palm.x, p.palm.y)
+            ? '移動取消：請在主選單外拖曳，不會操作選單後方物件。'
+            : '移動取消：追蹤或場景已改變',
+          true,
+        );
       } else {
         const current = renderer.world(p.palm.x, p.palm.y);
         const x = current.x - grab.hand.x,
@@ -1284,6 +1404,7 @@ function onFrame(frame: VisionFrame) {
         const hit = uiAt(p.palm.x, p.palm.y) ? null : renderer.hit(p.palm.x, p.palm.y);
         if (hit?.structureId) renderer.highlight(hit.structureId);
         if (state.openArmed && state.fistFrames >= 3 && hit?.structureId) {
+          if (hasInputFocus()) (document.activeElement as HTMLElement)?.blur();
           const s = store.state.structures.find((s) => s.id === hit.structureId)!;
           store.select({ structureId: s.id });
           grab = {
@@ -1302,9 +1423,10 @@ function onFrame(frame: VisionFrame) {
   if (!assigned.ambiguous && !menuChanged && !grab && (!hasInputFocus() || menuOpen)) {
     const active = points.filter((p) => p.active);
     if (
-      !menuOpen &&
+      sceneGesturesAllowed() &&
       mode === 'Resize' &&
       active.length === 2 &&
+      active.every((p) => !insideMenu(p.x, p.y) && !uiAt(p.x, p.y)) &&
       selected() &&
       isArray(selected()!)
     ) {
@@ -1328,7 +1450,10 @@ function onFrame(frame: VisionFrame) {
       message(`Resize preview ${resize.capacity} 格；兩手有效釋放才提交`);
     }
     if (resize) {
-      if (points.length !== 2 || points.some((p) => !p.valid)) {
+      if (
+        points.length !== 2 ||
+        points.some((p) => !p.valid || insideMenu(p.x, p.y) || uiAt(p.x, p.y))
+      ) {
         cancel();
       } else if (points.every((p) => !p.active) && points.some((p) => p.event === 'release')) {
         const r = resize;
@@ -1433,13 +1558,13 @@ document.addEventListener('keydown', (e) => {
   }
   if (e.key === 'F2') {
     e.preventDefault();
-    setMenu(!menuOpen);
+    if (!e.repeat) setMenu(!menuOpen);
     return;
   }
   if (e.key === 'Tab' && menuOpen) {
-    const available = [...menu.querySelectorAll<HTMLElement>('button,input,select,a')].filter(
-      (n) => n.getClientRects().length && !n.hasAttribute('disabled'),
-    );
+    const available = [
+      ...menu.querySelectorAll<HTMLElement>('button,input,select,a,summary'),
+    ].filter((n) => n.getClientRects().length && !n.hasAttribute('disabled'));
     const current = available.indexOf(document.activeElement as HTMLElement);
     if (
       current < 0 ||
@@ -1454,7 +1579,6 @@ document.addEventListener('keydown', (e) => {
     return;
   if (e.key === 'Escape') {
     cancel();
-    if (menuOpen) setMenu(false);
   }
   if (
     e.key === 'Enter' &&
@@ -1479,6 +1603,7 @@ document.addEventListener('visibilitychange', () => {
 });
 setInterval(() => {
   if (freshness.stale(performance.now()) && captured?.owner !== 'mouse') {
+    dwellMenu.cancel(false);
     for (const h of hands.values()) h.hold.reset();
     if (grab) {
       cancel();
@@ -1489,8 +1614,8 @@ setInterval(() => {
       message('雙手影格逾期：Resize 已取消', true);
     }
     const stale = fsm.stale(performance.now());
-    if (stale && (captured?.ui || isArrayCellCapture(captured))) {
-      // Cancel only the UI capture. Otherwise restored frames can leave UI stuck in Suspended.
+    if (stale && (captured?.ui || isDirectEditCapture(captured))) {
+      // Cancel UI/direct-editor captures so restored frames cannot leave them in Suspended.
       cancel();
       uiPinchFeedback('選取因等待影格逾時而取消；追蹤恢復後，張開兩指即可重新選取。', 'cancelled');
     } else if (stale) {

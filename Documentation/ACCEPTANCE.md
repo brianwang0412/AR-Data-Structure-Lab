@@ -1,5 +1,104 @@
 # 驗收矩陣
 
+## Array 索引清單、標題選取與 Select/Edit（最新）
+
+| 要求 | 驗證 | 真人 |
+|---|---|---|
+| Array 清單名稱與目前索引一致 | Fixed／Dynamic：重複值、交換、插入、刪除補位、空洞、Undo；unit 及 Chrome／Edge PASS | NOT RUN |
+| 標題可選取整個容器 | 1280×720 框體側邊、960×540 文字中央／邊緣、裁切標題；兩瀏覽器明確 MOCK PASS，持續指向不讀取標題 DOM 尺寸 | NOT RUN |
+| 單一 Select/Edit | 預設／按鈕合併、容器只選取；節點／邊／格位及 Stack／Queue 摘要編輯 PASS | NOT RUN |
+| 保留正常操作 | 節點實際圖形優先、標題文字不被格位容錯攔截、UI 遮擋、原握拳位移核心雜湊相同；完整 111/112，token 測試調整後 2/2 補測 PASS | NOT RUN |
+
+本輪 typecheck、81 unit、build、標準 preview 與 8 項資源雜湊 PASS。112 個案例 ID 的最近通過證據合併於 array-selection-validation.json；**不是單輪 112 全綠**，原失敗與 token 由 5ms 改 100ms 合成推論的測試調整詳見 TEST-REPORT.md。產品程式於全套與補測間未變；真實相機與效能仍 NOT RUN。
+
+## 2026-12-12 手部監測資料保留上限
+
+| 要求 | 自動化驗證 | 真人 |
+|---|---|---|
+| 遺失的編號不累積 | 有效結果只含目前 hand-N；零手清空；停止／重啟清空 | NOT RUN |
+| 長時間資料大小有界 | 18,000 次模擬更新 PASS；Chrome／Edge 各 135 秒＋Monitor PASS，最多兩筆手部資料 | NOT RUN |
+| 保留正常物件操作 | 捏合、握拳位移與提交、Delete、資料結構命令維持原邏輯；78 unit、102 e2e、標準 preview PASS；握拳核心 SHA256 相同 | 本輪修正後重測 NOT RUN |
+| 真實相機卡頓改善 | 合成長測仍有 render FPS 下降；不可宣稱整體卡頓已解決。真人推論、溫度、記憶體與 FPS 尚未量測 | NOT RUN |
+
+## 2026-12-12 主選單常駐（最新）
+
+| 要求 | 驗證範圍 | 真人 |
+|---|---|---|
+| 僅明確關閉 | 手背一秒、可信滑鼠、F2；停留關閉入口、程式 click、外側捏合、Esc 不關閉 | NOT RUN |
+| 工具不收合 | 停留／滑鼠選模式保持開啟；教學與一般操作沿用原命令 | NOT RUN |
+| 外側操作 | Array 編輯與摘要、Mark、Create、握拳預覽／放置、Resize | NOT RUN |
+| UI 遮擋與原子性 | 覆蓋格位不能 Create、抓取移入 UI 回復、單手在 UI 不 Resize、表單草稿保留 | NOT RUN |
+| 拖曳手感保留 | 調整資格與交界，原位移／放下核心 SHA256 一致；完整回歸 | 實機重測 NOT RUN |
+
+最終自動化與標準 preview 結果見 TEST-REPORT.md 最新節；合成姿勢不代表真人驗收。
+
+本輪 PASS：typecheck、76 項 unit、98 項完整 e2e（Chrome 49 + Edge 49）、build、標準 preview、8 項資源 SHA256 與 diff。握拳位移／提交核心內容不變；啟用及 UI 邊界依新要求調整，未宣稱舊整段雜湊不變。真人欄仍 NOT RUN。
+
+## 2026-12-12 主選單全部控制項（最新）
+
+| 要求 | 驗證範圍 | 真人 |
+|---|---|---|
+| 下拉與選項停留 | 分類／種類連動、同值不重設、取消與停用項、方向鍵、原捏合、無關閉後點穿 | NOT RUN |
+| 輸入與 checkbox | 文字／數字聚焦但不改值、鍵盤前進、標籤命中、checkbox 僅切換一次 | NOT RUN |
+| 表單原子性 | 選項 Esc 不取消表單、依所選值新增欄位、摘要前不提交、確認後真實值正確 | NOT RUN |
+| 其他原生控制 | summary 單次展開／收合、受阻連結鍵盤備援、file 先聚焦且僅 Enter 發出 chooser 事件 | 實體 OS 選檔視窗 NOT RUN |
+| 原操作保留 | 原手勢／鍵盤／滑鼠與全部資料結構回歸；握拳區段雜湊不變 | 實機重測 NOT RUN |
+
+最終命令與標準 preview 結果見 TEST-REPORT.md 最新節，合成手勢不代表真人驗收。
+
+本輪 PASS：typecheck、76 項 unit、90 項完整 e2e（Chrome 45 + Edge 45）、build、標準 preview、8 項資源 SHA256 與 diff。真人手勢、實體 OS 選檔視窗及效能仍 NOT RUN；沒有以手勢偽造可信檔案視窗啟動。
+
+## 2026-12-12 選單區塊順序（最新）
+
+| 要求 | 驗證範圍 | 真人 |
+|---|---|---|
+| 維持單欄，上方優先放操作 | 容器 → 手勢工具 → 物件操作 → 容器清單 → 輸入與確認；標準 preview 實際 DOM 順序與畫面 | 手勢 NOT RUN |
+| 設定置底 | 最後兩個 panel 為追蹤／濾波、場景；原控制項保留 | NOT RUN |
+| 既有功能保留 | 現有原生鍵盤／滑鼠與合成手勢全套回歸、表單及摘要、返回選單；握拳區段雜湊相同 | 實機重測 NOT RUN |
+
+最終結果見 TEST-REPORT.md 最新節。
+
+本輪 PASS：76 項 unit、Chrome 38 + Edge 38 全套 e2e、typecheck、build、標準 preview 的實際八區塊順序與摘要 Tab 到 Undo、8 項資源雜湊及 diff；初次 Tab 問題與修正證據保留於 TEST-REPORT.md。
+
+## 2026-12-12 預設範例返回選單（最新）
+
+| 要求 | 驗證 | 真人 |
+|---|---|---|
+| 按一次返回即取消整份範例預覽 | 原生瀏覽器返回按鈕與 Esc；暫時收合／展開選單後亦成立；恢復選單與焦點 | 手勢觸發 NOT RUN |
+| 不提交、不破壞既有資料 | 既有容器數／inspector 不變，範例圖像清除 | NOT RUN |
+| 自訂與範例修改保留 | 自訂返回一欄、輸入保留；明確編輯範例入口、BinaryTree 連接埠非法輸入／確認測試 | NOT RUN |
+
+最終自動化結果見 TEST-REPORT.md 最新節，不將原生鍵盤／滑鼠測試當成真人手勢。
+
+本輪 PASS：76 項 unit、Chrome 38 + Edge 38 全套 e2e、typecheck、build、標準 Vite.preview 的返回按鈕與 Esc、8 項資源雜湊與 diff 檢查。真人手勢返回仍 NOT RUN。
+
+## 2026-12-12 食指停留選取（最新）
+
+| 要求 | 自動驗證範圍 | 真人 |
+|---|---|---|
+| 所有選單按鈕滿 1 秒觸發 | 999／1000ms 邊界 unit；建立、切換工具、表單下一步與確認、刪除確認 e2e | NOT RUN |
+| 移開取消及單次觸發 | 原區域防連按、相同位置換頁、停用按鈕 unit／e2e | NOT RUN |
+| 雙手單一控制 | 先進入者控制、同時進入固定排序、換按鈕保持控制、交接重新計時 unit／e2e | NOT RUN |
+| 安全取消 | 追蹤失去／無效／歧義／逾期、捲動／內容改變及捏合優先；unit／e2e | NOT RUN |
+| 保留既有操作 | 原捏合、Array／節點／邊編輯、Resize、手動教學及握拳拖曳回歸；握拳區段 SHA256 不變 | 新停留與原操作交互尚未實機重測 |
+
+最終命令結果以 TEST-REPORT.md 最新節為準，合成影格不代表真人辨識／效能通過。
+
+本輪 PASS：最終 76 項 unit、完整 Chrome 37 + Edge 37 e2e；追加有效追蹤移開保護後停留模組各 7 項複測、typecheck、build、標準 preview、8 項資源雜湊與 diff。完整回歸及追加防護後的測試順序見 TEST-REPORT.md，真人欄仍 NOT RUN。
+
+## 2026-12-10 Select 直接編輯節點／邊（最新）
+
+| 要求 | 驗證範圍 | 真人 |
+|---|---|---|
+| Linked List／Tree／Graph 節點與邊直接編輯 | 八種結構合成手勢 e2e；節點值／Label／備註、邊 Label／備註；摘要前不提交、確認後 ID 保留 | NOT RUN |
+| 精確鎖定 | 結構與節點／邊 ID 單元測試；跨節點放開取消、追蹤遺失後恢復 e2e | NOT RUN |
+| 原流程保留 | 既有 Array、相機、選單、教學與拖曳全套回歸；握拳操作區段 SHA256 不變 | 使用者先前回報握拳成功；本輪未重測 |
+| 正式預覽 | 標準 Vite.preview 原生滑鼠操作節點及邊、兩階段確認、無 pageerror；direct-object-edit-smoke.json | 不代表真人捏合 |
+
+本輪最終命令結果以 TEST-REPORT.md 最新節及 checks.json 為準；下方保留前輪驗收紀錄。
+
+本輪自動化 PASS：65 項單元測試、Chrome／Edge 各 30 項 e2e、typecheck、build、標準 preview 與 8 項資源雜湊；本輪真人新手勢仍 NOT RUN。
+
 ## 2026-12-10 新增操作與外觀
 
 | 要求 | 自動驗證範圍 | 真人 |

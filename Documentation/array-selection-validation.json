@@ -1,0 +1,817 @@
+{
+  "label": "COMBINED EVIDENCE; NOT A SINGLE CLEAN FULL-SUITE RUN",
+  "timestampUtc": "2026-12-12T17:08:20.625Z",
+  "fullSuite": {
+    "file": "array-selection-final-full-e2e.json",
+    "startTime": "2026-12-12T16:47:28.799Z",
+    "duration": 902395.389,
+    "expected": 111,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "retest": {
+    "file": "e2e-results.json",
+    "startTime": "2026-12-12T17:06:32.255Z",
+    "duration": 41018.125,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "uniqueCasesWithLatestPassingResult": 112,
+  "productSourceChangesAfterFullSuiteStart": [],
+  "currentProductSourceSha256": "12167c44b56bac69049aa233427b5678bf3f5b05e46f89a533140df2390b49a0",
+  "realHands": "NOT RUN",
+  "cases": [
+    {
+      "key": "Chrome|app.spec.ts|FixedArray selection list: indexed duplicate values refresh after swap, insert and shift",
+      "project": "Chrome",
+      "title": "FixedArray selection list: indexed duplicate values refresh after swap, insert and shift",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|app.spec.ts|DynamicArray selection list: indexed duplicate values refresh after swap, insert and shift",
+      "project": "Chrome",
+      "title": "DynamicArray selection list: indexed duplicate values refresh after swap, insert and shift",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|app.spec.ts|T21 subpath multi-page and all local assets load",
+      "project": "Chrome",
+      "title": "T21 subpath multi-page and all local assets load",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|app.spec.ts|T03/T22 two pages match snapshots and isolated sessions, monitor requests no camera",
+      "project": "Chrome",
+      "title": "T03/T22 two pages match snapshots and isolated sessions, monitor requests no camera",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|app.spec.ts|T23 safe HTML labels and atomic occupied slot rejection",
+      "project": "Chrome",
+      "title": "T23 safe HTML labels and atomic occupied slot rejection",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|app.spec.ts|T22 camera permission denial is visible and retry is available",
+      "project": "Chrome",
+      "title": "T22 camera permission denial is visible and retry is available",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|app.spec.ts|T22 popup block shows manual link",
+      "project": "Chrome",
+      "title": "T22 popup block shows manual link",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|app.spec.ts|model CPU/WASM + OpenCV run on synthetic blank frame; explicitly NOT webcam acceptance",
+      "project": "Chrome",
+      "title": "model CPU/WASM + OpenCV run on synthetic blank frame; explicitly NOT webcam acceptance",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|app.spec.ts|FixedArray selection list: indexed duplicate values refresh after swap, insert and shift",
+      "project": "Edge",
+      "title": "FixedArray selection list: indexed duplicate values refresh after swap, insert and shift",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|app.spec.ts|DynamicArray selection list: indexed duplicate values refresh after swap, insert and shift",
+      "project": "Edge",
+      "title": "DynamicArray selection list: indexed duplicate values refresh after swap, insert and shift",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|app.spec.ts|T21 subpath multi-page and all local assets load",
+      "project": "Edge",
+      "title": "T21 subpath multi-page and all local assets load",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|app.spec.ts|T03/T22 two pages match snapshots and isolated sessions, monitor requests no camera",
+      "project": "Edge",
+      "title": "T03/T22 two pages match snapshots and isolated sessions, monitor requests no camera",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|app.spec.ts|T23 safe HTML labels and atomic occupied slot rejection",
+      "project": "Edge",
+      "title": "T23 safe HTML labels and atomic occupied slot rejection",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|app.spec.ts|T22 camera permission denial is visible and retry is available",
+      "project": "Edge",
+      "title": "T22 camera permission denial is visible and retry is available",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|app.spec.ts|T22 popup block shows manual link",
+      "project": "Edge",
+      "title": "T22 popup block shows manual link",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|app.spec.ts|model CPU/WASM + OpenCV run on synthetic blank frame; explicitly NOT webcam acceptance",
+      "project": "Edge",
+      "title": "model CPU/WASM + OpenCV run on synthetic blank frame; explicitly NOT webcam acceptance",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|fallback.spec.ts|explicit synthetic camera: worker initialization failure uses real throttled main-thread CPU fallback",
+      "project": "Chrome",
+      "title": "explicit synthetic camera: worker initialization failure uses real throttled main-thread CPU fallback",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|fallback.spec.ts|explicit synthetic camera: worker initialization failure uses real throttled main-thread CPU fallback",
+      "project": "Edge",
+      "title": "explicit synthetic camera: worker initialization failure uses real throttled main-thread CPU fallback",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: tracking telemetry drops lost IDs and clears on stop/restart",
+      "project": "Chrome",
+      "title": "explicit MOCK: tracking telemetry drops lost IDs and clears on stop/restart",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: 135 second two-hand identity churn stays bounded with Monitor",
+      "project": "Chrome",
+      "title": "explicit MOCK: 135 second two-hand identity churn stays bounded with Monitor",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK unified Select/Edit: title geometry, text edges and clipped title select the entire Array",
+      "project": "Chrome",
+      "title": "explicit MOCK unified Select/Edit: title geometry, text edges and clipped title select the entire Array",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK unified Select/Edit: Stack keeps value editing and summary confirmation",
+      "project": "Chrome",
+      "title": "explicit MOCK unified Select/Edit: Stack keeps value editing and summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK unified Select/Edit: Queue keeps value editing and summary confirmation",
+      "project": "Chrome",
+      "title": "explicit MOCK unified Select/Edit: Queue keeps value editing and summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK persistent menu: only physical close click, F2 or back pose closes; outside pinch, Escape and close dwell do not",
+      "project": "Chrome",
+      "title": "explicit MOCK persistent menu: only physical close click, F2 or back pose closes; outside pinch, Escape and close dwell do not",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK persistent menu: outside Array edit and Mark work without hiding the menu",
+      "project": "Chrome",
+      "title": "explicit MOCK persistent menu: outside Array edit and Mark work without hiding the menu",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK persistent menu: fist moves outside, covered cells cannot receive Create, and UI entry rolls back a grab",
+      "project": "Chrome",
+      "title": "explicit MOCK persistent menu: fist moves outside, covered cells cannot receive Create, and UI entry rolls back a grab",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK persistent menu: Resize works outside and a hand over the menu cannot resize behind it",
+      "project": "Chrome",
+      "title": "explicit MOCK persistent menu: Resize works outside and a hand over the menu cannot resize behind it",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK all-controls: dropdown opens real options without cycling, then commits the chosen category and type",
+      "project": "Chrome",
+      "title": "explicit MOCK all-controls: dropdown opens real options without cycling, then commits the chosen category and type",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK all-controls: moving off options cancels; disabled options cannot commit; Escape closes only the picker",
+      "project": "Chrome",
+      "title": "explicit MOCK all-controls: moving off options cancels; disabled options cannot commit; Escape closes only the picker",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK all-controls: original pinch still cycles a select and closes its dwell picker without reopening",
+      "project": "Chrome",
+      "title": "explicit MOCK all-controls: original pinch still cycles a select and closes its dwell picker without reopening",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK all-controls: text and number fields focus without changing values, checkbox toggles once through its label",
+      "project": "Chrome",
+      "title": "explicit MOCK all-controls: text and number fields focus without changing values, checkbox toggles once through its label",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK all-controls: guided dropdown uses chosen value; picker Escape preserves the current form step",
+      "project": "Chrome",
+      "title": "explicit MOCK all-controls: guided dropdown uses chosen value; picker Escape preserves the current form step",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK all-controls: inspector summary toggles once and blocked monitor link offers keyboard fallback",
+      "project": "Chrome",
+      "title": "explicit MOCK all-controls: inspector summary toggles once and blocked monitor link offers keyboard fallback",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK all-controls: file dwell focuses only; trusted Enter opens the file chooser",
+      "project": "Chrome",
+      "title": "explicit MOCK all-controls: file dwell focuses only; trusted Enter opens the file chooser",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK dwell: index-tip progress cancels on exit and creates exactly once while held",
+      "project": "Chrome",
+      "title": "explicit MOCK dwell: index-tip progress cancels on exit and creates exactly once while held",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK dwell: tool switch keeps menu open and disabled buttons never count",
+      "project": "Chrome",
+      "title": "explicit MOCK dwell: tool switch keeps menu open and disabled buttons never count",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK dwell: all form buttons work; replacement next button requires leaving",
+      "project": "Chrome",
+      "title": "explicit MOCK dwell: all form buttons work; replacement next button requires leaving",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK dwell: Delete container requires a fresh dwell on summary confirmation",
+      "project": "Chrome",
+      "title": "explicit MOCK dwell: Delete container requires a fresh dwell on summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK dwell: pinch cancels progress, release selects once and stays blocked until exit",
+      "project": "Chrome",
+      "title": "explicit MOCK dwell: pinch cancels progress, release selects once and stays blocked until exit",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK dwell: first hand owns the only ring; waiting hand starts fresh on takeover",
+      "project": "Chrome",
+      "title": "explicit MOCK dwell: first hand owns the only ring; waiting hand starts fresh on takeover",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK dwell: scroll and lost tracking cancel progress without submitting",
+      "project": "Chrome",
+      "title": "explicit MOCK dwell: scroll and lost tracking cancel progress without submitting",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: Select node edit cancels cross-target release and recovers after tracking loss",
+      "project": "Chrome",
+      "title": "explicit MOCK: Select node edit cancels cross-target release and recovers after tracking loss",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: Select edits SinglyList edge and node only after summary confirmation",
+      "project": "Chrome",
+      "title": "explicit MOCK: Select edits SinglyList edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: Select edits DoublyList edge and node only after summary confirmation",
+      "project": "Chrome",
+      "title": "explicit MOCK: Select edits DoublyList edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: Select edits CircularList edge and node only after summary confirmation",
+      "project": "Chrome",
+      "title": "explicit MOCK: Select edits CircularList edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: Select edits GeneralTree edge and node only after summary confirmation",
+      "project": "Chrome",
+      "title": "explicit MOCK: Select edits GeneralTree edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: Select edits BinaryTree edge and node only after summary confirmation",
+      "project": "Chrome",
+      "title": "explicit MOCK: Select edits BinaryTree edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: Select edits BST edge and node only after summary confirmation",
+      "project": "Chrome",
+      "title": "explicit MOCK: Select edits BST edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: Select edits UndirectedGraph edge and node only after summary confirmation",
+      "project": "Chrome",
+      "title": "explicit MOCK: Select edits UndirectedGraph edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: Select edits DirectedGraph edge and node only after summary confirmation",
+      "project": "Chrome",
+      "title": "explicit MOCK: Select edits DirectedGraph edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: direct fixed Array pinch edits the locked index with summary, cancel, and identity preservation",
+      "project": "Chrome",
+      "title": "explicit MOCK: direct fixed Array pinch edits the locked index with summary, cancel, and identity preservation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: direct Dynamic Array pinch refuses gaps and appends only at size",
+      "project": "Chrome",
+      "title": "explicit MOCK: direct Dynamic Array pinch refuses gaps and appends only at size",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: direct Array edit can rearm after a delayed result without opening or committing a stale editor",
+      "project": "Chrome",
+      "title": "explicit MOCK: direct Array edit can rearm after a delayed result without opening or committing a stale editor",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: camera shortcuts work inside forms, stop tracks, ignore repeat, and preserve drafts",
+      "project": "Chrome",
+      "title": "explicit MOCK: camera shortcuts work inside forms, stop tracks, ignore repeat, and preserve drafts",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: stopping a pending camera start cannot let its late rejection stop a newer start",
+      "project": "Chrome",
+      "title": "explicit MOCK: stopping a pending camera start cannot let its late rejection stop a newer start",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: UI pinch recovers after a late result, then selects after PINCH to unknown release",
+      "project": "Chrome",
+      "title": "explicit MOCK: UI pinch recovers after a late result, then selects after PINCH to unknown release",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: gesture UI priority commits exactly once, loss cancels drag",
+      "project": "Chrome",
+      "title": "explicit MOCK: gesture UI priority commits exactly once, loss cancels drag",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: one-second palm/back menu, top-layer bounds, close while typing preserves draft",
+      "project": "Chrome",
+      "title": "explicit MOCK: one-second palm/back menu, top-layer bounds, close while typing preserves draft",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: fist moves the whole structure as preview; valid open commits once; loss rolls back",
+      "project": "Chrome",
+      "title": "explicit MOCK: fist moves the whole structure as preview; valid open commits once; loss rolls back",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: 100ms inference results sustain Resize; loss still cancels without committing",
+      "project": "Chrome",
+      "title": "explicit MOCK: 100ms inference results sustain Resize; loss still cancels without committing",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|gesture.spec.ts|explicit MOCK: dual-hand resize preview, both releases commit; token snap only commits on release",
+      "project": "Chrome",
+      "title": "explicit MOCK: dual-hand resize preview, both releases commit; token snap only commits on release",
+      "status": "expected",
+      "evidence": "targeted-retest"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: tracking telemetry drops lost IDs and clears on stop/restart",
+      "project": "Edge",
+      "title": "explicit MOCK: tracking telemetry drops lost IDs and clears on stop/restart",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: 135 second two-hand identity churn stays bounded with Monitor",
+      "project": "Edge",
+      "title": "explicit MOCK: 135 second two-hand identity churn stays bounded with Monitor",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK unified Select/Edit: title geometry, text edges and clipped title select the entire Array",
+      "project": "Edge",
+      "title": "explicit MOCK unified Select/Edit: title geometry, text edges and clipped title select the entire Array",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK unified Select/Edit: Stack keeps value editing and summary confirmation",
+      "project": "Edge",
+      "title": "explicit MOCK unified Select/Edit: Stack keeps value editing and summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK unified Select/Edit: Queue keeps value editing and summary confirmation",
+      "project": "Edge",
+      "title": "explicit MOCK unified Select/Edit: Queue keeps value editing and summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK persistent menu: only physical close click, F2 or back pose closes; outside pinch, Escape and close dwell do not",
+      "project": "Edge",
+      "title": "explicit MOCK persistent menu: only physical close click, F2 or back pose closes; outside pinch, Escape and close dwell do not",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK persistent menu: outside Array edit and Mark work without hiding the menu",
+      "project": "Edge",
+      "title": "explicit MOCK persistent menu: outside Array edit and Mark work without hiding the menu",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK persistent menu: fist moves outside, covered cells cannot receive Create, and UI entry rolls back a grab",
+      "project": "Edge",
+      "title": "explicit MOCK persistent menu: fist moves outside, covered cells cannot receive Create, and UI entry rolls back a grab",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK persistent menu: Resize works outside and a hand over the menu cannot resize behind it",
+      "project": "Edge",
+      "title": "explicit MOCK persistent menu: Resize works outside and a hand over the menu cannot resize behind it",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK all-controls: dropdown opens real options without cycling, then commits the chosen category and type",
+      "project": "Edge",
+      "title": "explicit MOCK all-controls: dropdown opens real options without cycling, then commits the chosen category and type",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK all-controls: moving off options cancels; disabled options cannot commit; Escape closes only the picker",
+      "project": "Edge",
+      "title": "explicit MOCK all-controls: moving off options cancels; disabled options cannot commit; Escape closes only the picker",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK all-controls: original pinch still cycles a select and closes its dwell picker without reopening",
+      "project": "Edge",
+      "title": "explicit MOCK all-controls: original pinch still cycles a select and closes its dwell picker without reopening",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK all-controls: text and number fields focus without changing values, checkbox toggles once through its label",
+      "project": "Edge",
+      "title": "explicit MOCK all-controls: text and number fields focus without changing values, checkbox toggles once through its label",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK all-controls: guided dropdown uses chosen value; picker Escape preserves the current form step",
+      "project": "Edge",
+      "title": "explicit MOCK all-controls: guided dropdown uses chosen value; picker Escape preserves the current form step",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK all-controls: inspector summary toggles once and blocked monitor link offers keyboard fallback",
+      "project": "Edge",
+      "title": "explicit MOCK all-controls: inspector summary toggles once and blocked monitor link offers keyboard fallback",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK all-controls: file dwell focuses only; trusted Enter opens the file chooser",
+      "project": "Edge",
+      "title": "explicit MOCK all-controls: file dwell focuses only; trusted Enter opens the file chooser",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK dwell: index-tip progress cancels on exit and creates exactly once while held",
+      "project": "Edge",
+      "title": "explicit MOCK dwell: index-tip progress cancels on exit and creates exactly once while held",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK dwell: tool switch keeps menu open and disabled buttons never count",
+      "project": "Edge",
+      "title": "explicit MOCK dwell: tool switch keeps menu open and disabled buttons never count",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK dwell: all form buttons work; replacement next button requires leaving",
+      "project": "Edge",
+      "title": "explicit MOCK dwell: all form buttons work; replacement next button requires leaving",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK dwell: Delete container requires a fresh dwell on summary confirmation",
+      "project": "Edge",
+      "title": "explicit MOCK dwell: Delete container requires a fresh dwell on summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK dwell: pinch cancels progress, release selects once and stays blocked until exit",
+      "project": "Edge",
+      "title": "explicit MOCK dwell: pinch cancels progress, release selects once and stays blocked until exit",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK dwell: first hand owns the only ring; waiting hand starts fresh on takeover",
+      "project": "Edge",
+      "title": "explicit MOCK dwell: first hand owns the only ring; waiting hand starts fresh on takeover",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK dwell: scroll and lost tracking cancel progress without submitting",
+      "project": "Edge",
+      "title": "explicit MOCK dwell: scroll and lost tracking cancel progress without submitting",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: Select node edit cancels cross-target release and recovers after tracking loss",
+      "project": "Edge",
+      "title": "explicit MOCK: Select node edit cancels cross-target release and recovers after tracking loss",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: Select edits SinglyList edge and node only after summary confirmation",
+      "project": "Edge",
+      "title": "explicit MOCK: Select edits SinglyList edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: Select edits DoublyList edge and node only after summary confirmation",
+      "project": "Edge",
+      "title": "explicit MOCK: Select edits DoublyList edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: Select edits CircularList edge and node only after summary confirmation",
+      "project": "Edge",
+      "title": "explicit MOCK: Select edits CircularList edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: Select edits GeneralTree edge and node only after summary confirmation",
+      "project": "Edge",
+      "title": "explicit MOCK: Select edits GeneralTree edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: Select edits BinaryTree edge and node only after summary confirmation",
+      "project": "Edge",
+      "title": "explicit MOCK: Select edits BinaryTree edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: Select edits BST edge and node only after summary confirmation",
+      "project": "Edge",
+      "title": "explicit MOCK: Select edits BST edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: Select edits UndirectedGraph edge and node only after summary confirmation",
+      "project": "Edge",
+      "title": "explicit MOCK: Select edits UndirectedGraph edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: Select edits DirectedGraph edge and node only after summary confirmation",
+      "project": "Edge",
+      "title": "explicit MOCK: Select edits DirectedGraph edge and node only after summary confirmation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: direct fixed Array pinch edits the locked index with summary, cancel, and identity preservation",
+      "project": "Edge",
+      "title": "explicit MOCK: direct fixed Array pinch edits the locked index with summary, cancel, and identity preservation",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: direct Dynamic Array pinch refuses gaps and appends only at size",
+      "project": "Edge",
+      "title": "explicit MOCK: direct Dynamic Array pinch refuses gaps and appends only at size",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: direct Array edit can rearm after a delayed result without opening or committing a stale editor",
+      "project": "Edge",
+      "title": "explicit MOCK: direct Array edit can rearm after a delayed result without opening or committing a stale editor",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: camera shortcuts work inside forms, stop tracks, ignore repeat, and preserve drafts",
+      "project": "Edge",
+      "title": "explicit MOCK: camera shortcuts work inside forms, stop tracks, ignore repeat, and preserve drafts",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: stopping a pending camera start cannot let its late rejection stop a newer start",
+      "project": "Edge",
+      "title": "explicit MOCK: stopping a pending camera start cannot let its late rejection stop a newer start",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: UI pinch recovers after a late result, then selects after PINCH to unknown release",
+      "project": "Edge",
+      "title": "explicit MOCK: UI pinch recovers after a late result, then selects after PINCH to unknown release",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: gesture UI priority commits exactly once, loss cancels drag",
+      "project": "Edge",
+      "title": "explicit MOCK: gesture UI priority commits exactly once, loss cancels drag",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: one-second palm/back menu, top-layer bounds, close while typing preserves draft",
+      "project": "Edge",
+      "title": "explicit MOCK: one-second palm/back menu, top-layer bounds, close while typing preserves draft",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: fist moves the whole structure as preview; valid open commits once; loss rolls back",
+      "project": "Edge",
+      "title": "explicit MOCK: fist moves the whole structure as preview; valid open commits once; loss rolls back",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: 100ms inference results sustain Resize; loss still cancels without committing",
+      "project": "Edge",
+      "title": "explicit MOCK: 100ms inference results sustain Resize; loss still cancels without committing",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|gesture.spec.ts|explicit MOCK: dual-hand resize preview, both releases commit; token snap only commits on release",
+      "project": "Edge",
+      "title": "explicit MOCK: dual-hand resize preview, both releases commit; token snap only commits on release",
+      "status": "expected",
+      "evidence": "targeted-retest"
+    },
+    {
+      "key": "Chrome|keyboard.spec.ts|keyboard only: guided validation, IME guard, draft resume, preview, explicit commit and single undo",
+      "project": "Chrome",
+      "title": "keyboard only: guided validation, IME guard, draft resume, preview, explicit commit and single undo",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|keyboard.spec.ts|preset is an editable topology preview, validates binary ports, and never starts traversal",
+      "project": "Chrome",
+      "title": "preset is an editable topology preview, validates binary ports, and never starts traversal",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|keyboard.spec.ts|preset return button and Escape immediately restore menu without creating or undoing existing data",
+      "project": "Chrome",
+      "title": "preset return button and Escape immediately restore menu without creating or undoing existing data",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|keyboard.spec.ts|keyboard only: guided validation, IME guard, draft resume, preview, explicit commit and single undo",
+      "project": "Edge",
+      "title": "keyboard only: guided validation, IME guard, draft resume, preview, explicit commit and single undo",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|keyboard.spec.ts|preset is an editable topology preview, validates binary ports, and never starts traversal",
+      "project": "Edge",
+      "title": "preset is an editable topology preview, validates binary ports, and never starts traversal",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|keyboard.spec.ts|preset return button and Escape immediately restore menu without creating or undoing existing data",
+      "project": "Edge",
+      "title": "preset return button and Escape immediately restore menu without creating or undoing existing data",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Chrome|worker.spec.ts|real module Worker / CPU model / OpenCV / three preprocessing modes on synthetic frames",
+      "project": "Chrome",
+      "title": "real module Worker / CPU model / OpenCV / three preprocessing modes on synthetic frames",
+      "status": "expected",
+      "evidence": "full-suite"
+    },
+    {
+      "key": "Edge|worker.spec.ts|real module Worker / CPU model / OpenCV / three preprocessing modes on synthetic frames",
+      "project": "Edge",
+      "title": "real module Worker / CPU model / OpenCV / three preprocessing modes on synthetic frames",
+      "status": "expected",
+      "evidence": "full-suite"
+    }
+  ],
+  "retestFixtureChanges": [
+    "Test-only: wait for actual arming; assert no partial commit on cancellation; at most three fresh gestures; actual snap required",
+    "Token composite fixture: 5ms changed to controlled 100ms synthetic inference; product timing unchanged"
+  ],
+  "originalFiveMillisecondTokenFixtureVerified": false
+}
