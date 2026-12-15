@@ -1,33 +1,6 @@
 # AR Data Structure Lab
 
-Windows 未簽章桌面測試版：安裝包位於 `release/`，可自選空白安裝目錄，使用端不需 Node.js。[安裝、相機權限、JSON 與建置說明](Documentation/DESKTOP.md)。實測結果與 NOT RUN 項目見下方驗收報告。
-
-依 `SDD.md v1.0` 建立的純前端 AR 資料結構教具。從空白場景開始，十二種結構共用原子命令；雙手 MediaPipe、OpenCV 亮度前處理、Three.js 透明場景；獨立唯讀 Monitor。DFS/BFS 完全手動，不產生或播放下一個拜訪節點。
-
-**驗收狀態：程式與自動化測試已建立；真人 Webcam、兩個實體 OS 視窗、指定筆電效能與研究實測仍為 NOT RUN。不得將 mock 截圖或測試當成真人成果。** 最新結果見 `Documentation/TEST-REPORT.md` 與 `Documentation/ACCEPTANCE.md`。
-
-## 安裝與啟動
-
-已測環境（2026-12-09）：Windows、Node **24.22.3**、專案內 npm **11.6.2**、Chrome **158.0.8127.108**、Edge **158.0.4370.61**。不假定 RAM、GPU 或相機權限。固定套件見 package.json / package-lock.json。
-
-一般已安裝 Node/npm 的環境：
-
-```powershell
-Set-Location -LiteralPath 'D:\Image Processing\Final Project'
-npm ci
-npm run dev
-```
-
-這台機器只有 Node、沒有全域 npm，已附專案內 npm；可直接：
-
-```powershell
-.\npm.cmd ci --cache .tools/npm-cache
-.\npm.cmd run dev
-```
-
-若從原始碼複製而 `.tools` 未一併帶入，先執行 `powershell -File scripts/bootstrap-npm.ps1`，會下載固定版本並核對 SHA256；不修改全域環境。開啟終端顯示的 localhost URL，在 Chrome/Edge 用 **Tab 選到 Start Camera，按 Enter**，再以鍵盤允許 video-only 權限。模型與 OpenCV 約 38MB，初次需等待 CPU/WASM 初始化。相機拒權、被占用或斷線時，檢查瀏覽器網站權限、關閉其他占用程式後重試。關閉相機會停止 tracks 與 worker，關頁另釋放場景資源。
-
-不可以 `file://` 正式操作；相機只在 localhost / HTTPS 安全來源使用。`public/models`、`wasm`、`opencv` 已隨專案提供，執行不依賴 CDN。若資源需要重建，執行 `npm run assets`，結果與授權雜湊保存在 `public/licenses/assets.json`。
+Windows 未簽章桌面測試版：安裝包位於 `release/`，可自選空白安裝目錄
 
 ## 操作
 
@@ -67,24 +40,6 @@ Select 與 Edit 已合併為唯一 **Select/Edit**。Linked List／Tree／Graph 
 
 Monitor 不開相機、不發修改命令；正/側/俯/透視、Orbit 僅改觀察。顯示容器、索引、指標、XYZ、adjacency list/matrix、degree、教學容器與順序、tracking metrics、log、revision、snapshot age。每個主頁 session 隔離，重載主頁需重新開 Monitor；兩秒沒收到 snapshot 顯 STALE。背景節流可能觸發 stale，返回後可重請。不同 origin/profile/裝置不互通。
 
-## 驗證與建置
-
-```powershell
-npm run typecheck
-npm run test
-npm run build
-npm run test:e2e
-node scripts/check-assets.mjs
-npm run preview
-```
-
-無全域 npm 時將 `npm` 改為 `.\npm.cmd`。`test:e2e` 使用已 build 的 dist，Chrome/Edge 需存在；本機均已發現。瀏覽器測試以 SwiftShader 排除對實際 GPU 的假設。Worker 測試執行真實模型與 OpenCV，但輸入是明確合成空白影格；手勢測試明確替換 camera/landmarks，不能代表真人。
-
-子路徑靜態伺服器：`node scripts/serve-dist.mjs`，網址 `http://127.0.0.1:4173/ar-lab/`。Vite preview 是另一個標準預覽方式。測試輔助檔只在 test:e2e 準備階段放到 dist/test-support；最後重新 build 會排除。
-
-## 部署
-
-`dist` 為多頁靜態交付，可用 HTTPS 靜態主機。Vite `base: './'`，model/WASM/worker/monitor URL 支援根或 repository 子路徑；已用 `/ar-lab/` 測試。GitHub Pages Source 設為 GitHub Actions，再**自行授權與手動觸發** `.github/workflows/deploy.yml`：Node 24 → npm ci → typecheck/test/build → hash check → upload dist → deploy。此工作未建立 repository、push 或發布網站；正式 HTTPS Webcam demo 仍待實機驗收。
 
 ## 資料、安全與限制
 
@@ -96,8 +51,6 @@ OpenCV runtime 失敗時顯示僅 Raw；要求增強但實際 Raw 會明確提�
 
 研究範本見 `Experiments/`。目前沒有真人實驗樣本；欄位保持空白，沒有捏造數字。IndexedDB 草稿、GPU delegate、進階動畫與光學端到端量測未交付／未驗證，屬 SDD 非必要或需外部設備項。
 
-## 原始碼與來源
-
-模組說明見 `Documentation/ARCHITECTURE.md`；開發限制見 `AGENTS.md`。十二種 domain 查詢檔與共用命令/invariant 保持純 TypeScript。模型/WASM/OpenCV 來源、版本、SHA256 在 `public/licenses/assets.json`，授權文本同目錄。
+## 來源
 
 官方技術參考：[Vite](https://vite.dev/guide/)、[MediaPipe Hand Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web)、[OpenCV.js](https://docs.opencv.org/4.10.0/d5/d10/tutorial_js_root.html)、[Three.js](https://threejs.org/docs/)。
